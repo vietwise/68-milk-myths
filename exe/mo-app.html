@@ -29,7 +29,7 @@ a{color:var(--gold);font-weight:700}
 <script>
 // ?cai=1 giữ lại trang này để thêm biểu tượng ra màn hình chính
 const url = document.getElementById("go").href;
-if (new URLSearchParams(location.search).has("cai")) document.getElementById("hint").hidden = false;
+if (new URLSearchParams(location.search).has("cai")) { document.getElementById("hint").hidden = false; history.replaceState(null, "", location.pathname); }
 else location.replace(url);
 </script>
 </body>
