@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Betibuti App</title>
+<meta name="description" content="Betibuti: Quạt Thần 9 nan và sách 68 Ngộ Nhận sữa mẹ trong một app. Betibuti - Vietwise.">
+<meta name="theme-color" content="#D0FCFC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Betibuti">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--f-tieude:"Quicksand","Nunito",system-ui,sans-serif;--f-chu:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--kem:#E9FEFE;--the:#ffffff;--hong:#111111;--hongd:#0B7FA6;--hongn:#D0FCFC;--mint:#2E9E0B;--mintn:#E3FBD9;--nau:#111111;--nau2:#4F5B5E;--vang:#FFE600;--tim:#8E5BD1;--timn:#EFE6FB;--do:#F00A00;--vien:#BDEFF2;--xanh:#4FD9FE}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kem:#0F1E20;--the:#18292C;--hongn:#123A40;--mintn:#16331A;--nau:#EFFFFF;--nau2:#A9C3C6;--timn:#33264A;--vien:#26464A;--hongd:#4FD9FE;--hong:#4FD9FE}}
+:root[data-theme="dark"]{--kem:#0F1E20;--the:#18292C;--hongn:#123A40;--mintn:#16331A;--nau:#EFFFFF;--nau2:#A9C3C6;--timn:#33264A;--vien:#26464A;--hongd:#4FD9FE;--hong:#4FD9FE}
+.chao{background:#EB5CAC!important;color:#fff}.chao h2,.chao p{color:#fff!important}.lua button.sai,.giai.no{background:rgba(217,83,79,.14)!important}.biet{background:rgba(245,185,65,.16)!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--kem);color:var(--nau);font:16px/1.5 var(--f-chu)}
+h1,h2,h3,h4,b,strong,.lui,button{font-family:var(--f-tieude)}
+#app{max-width:520px;margin:0 auto;padding:12px 16px 90px;min-height:100vh}
+h1,h2,h3{margin:.2em 0 .4em;line-height:1.25}
+button{font:inherit;cursor:pointer;border:0}
+.dau{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+.dau{display:block!important;padding:0 0 8px!important}
+.dau .banner{margin:-12px -16px 0;background:#D0FCFC;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-radius:0 0 22px 22px}
+.dau .banner img{display:block;width:100%;height:auto;max-width:520px;margin:0 auto}
+.dau .hang2{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dau .ten{font-weight:600;font-size:22px;color:var(--hongd);letter-spacing:.2px}
+.dau .phu{font-size:12px;color:var(--nau2);margin-top:-4px}
+.dau .giot{margin-left:auto;background:var(--the);border:1px solid var(--vien);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 2px 0 rgba(74,51,41,.04)}
+.chao{background:linear-gradient(150deg,#D0FCFC,#FFFBD6);border:0}
+.chao p{margin:.3em 0;color:var(--nau2)}
+.nut{display:block;width:100%;padding:14px 16px;border-radius:14px;background:var(--hong);color:#fff;font-weight:600;text-align:center;font-size:16px}
+.nut:active{transform:translateY(1px)}
+.nut.phu{background:var(--the);color:var(--hongd);border:2px solid var(--hong)}
+.nut.mint{background:var(--mint)}
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.me{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:12px;min-height:150px;color:var(--nau)}
+.me .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px}
+.me b{font-size:16px}
+.me small{color:var(--nau2);font-size:13px;line-height:1.35}
+.sao{color:#E0B800;font-size:15px;letter-spacing:1px;margin-top:auto}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.menu button{background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:14px 10px;color:var(--nau);font-weight:600;display:flex;flex-direction:column;align-items:center;gap:4px}
+.menu button span{font-size:28px}
+.quat{display:block;margin:0 auto;width:100%;max-width:340px}
+.tien{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--nau2);margin-top:-6px}
+.nhan{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--hongn);color:var(--hongd)}
+.nhan.do{background:var(--timn);color:var(--tim)}
+.canh{background:var(--kem);border-radius:14px;padding:12px;margin:10px 0;font-size:15.5px}
+.lua{display:flex;flex-direction:column;gap:10px}
+.lua button{background:var(--the);border:2px solid var(--vien);border-radius:14px;padding:12px 14px;text-align:left;color:var(--nau);font-size:15px;line-height:1.45}
+.lua button.dung{border-color:var(--mint);background:var(--mintn)}
+.lua button.sai{border-color:#FF8A84;background:#FFECEA;opacity:.85}
+.lua button:disabled{cursor:default}
+.giai{border-radius:14px;padding:12px;margin-top:12px;font-size:15px}
+.giai.ok{background:var(--mintn);border-left:5px solid var(--mint)}
+.giai.no{background:#FFECEA;border-left:5px solid var(--do)}
+.biet{background:#FFFBD6;border-radius:14px;padding:12px;margin-top:10px;font-size:14px}
+.biet b{color:#7A6A00}
+.ghichu{font-size:12.5px;color:var(--nau2)}
+.nan9 li{margin:0 0 10px}
+.nan9 .so{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EB5CAC;color:#fff;font-weight:600;font-size:13px;margin-right:6px}
+.nan9 .so.do{background:var(--tim);color:#fff}
+ol.nan9{list-style:none;padding:0}
+.lui{background:none;color:var(--hongd);font-weight:600;padding:6px 0}
+.to{font-size:44px;text-align:center;margin:4px 0;color:#E0B800}
+.ket td{padding:6px 4px;border-bottom:1px solid var(--vien);font-size:14px}
+.ket{width:100%;border-collapse:collapse}
+.dn{display:flex;gap:10px}.dn .nut{flex:1}
+.chan{position:fixed;left:0;right:0;bottom:0;background:rgba(233,254,254,.96);border-top:1px solid var(--vien);padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.chan .nut{max-width:488px;margin:0 auto}
+@keyframes rung{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.rung{animation:rung .45s}
+.vgh{display:flex;flex-direction:column;align-items:center;gap:4px;margin:22px 0 6px;font-size:12px;color:var(--nau2)}
+.dau .phu.noi{margin-top:6px;font-size:15.5px;font-weight:600;color:#EB5CAC;letter-spacing:.2px}
+.vgh .cua{font-size:16px;font-weight:600;color:#EB5CAC;letter-spacing:.3px;margin-bottom:4px}
+.vgh .hang{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.vgh a{display:block;line-height:0}.vgh .vg{height:52px;background:#fff;border-radius:14px;padding:6px 12px;box-shadow:0 0 0 1.5px #BDEFF2}.vgh .tron{width:52px;height:52px;flex:none;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 1.5px #BDEFF2}
+.o{width:100%;font:inherit;font-size:15px;color:var(--nau);background:var(--kem);border:1.5px solid var(--vien);border-radius:12px;padding:10px 12px;margin:4px 0}
+.o:focus{outline:none;border-color:var(--hong)}
+.nut.ca{background:#EB5CAC;color:#fff!important;margin-top:12px;box-shadow:inset 0 -4px 0 #C23E88}
+.hub{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.o-app{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--the);border:1px solid var(--vien);border-radius:20px;padding:14px;color:var(--nau);text-decoration:none;box-shadow:0 2px 0 rgba(74,51,41,.05)}
+.o-app:active{transform:translateY(1px)}
+.o-app .bt{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:34px;overflow:hidden}
+.o-app .bt img{width:100%;height:100%;display:block}
+.o-app b{display:block;font-size:17px;line-height:1.3}
+.o-app small{display:block;color:var(--nau2);font-size:13.5px;line-height:1.4;margin-top:2px}
+.o-app .mui{margin-left:auto;color:var(--hongd);font-size:22px;font-weight:600}
+.khung68{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--kem);z-index:5}
+.khung68 .thanh{display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--vien);background:var(--kem)}
+.khung68 iframe{flex:1;width:100%;border:0;background:#fff}
+.cai{background:var(--the);border:1px dashed var(--vien);border-radius:16px;padding:12px 14px;margin-top:14px;font-size:14px;color:var(--nau2)}
+.cai b{color:var(--nau)}
+.cai summary{cursor:pointer;list-style:none;font-size:15.5px}.cai summary::-webkit-details-marker{display:none}
+.cai .cai-nhom{margin:12px 0 4px;font-weight:600;color:#EB5CAC}
+.cai ol{margin:0;padding-left:22px}.cai li{margin:3px 0;color:var(--nau)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nut:not(.phu):not(.ca){color:#111}}
+:root[data-theme="dark"] .nut:not(.phu):not(.ca){color:#111}
+.thanh.tren{position:sticky;top:0;z-index:4;display:flex;align-items:center;gap:8px;margin:-12px -16px 12px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-bottom:1px solid var(--vien);background:var(--kem)}
+.thanh .tde,.khung68 .thanh b{font-size:15px;color:var(--hongd);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.thanh.tren .giot{margin-left:auto;background:var(--the);border:1px solid var(--vien);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.thanh .lui{white-space:nowrap;flex:0 0 auto}
+.o-app .bt.bia img{object-fit:cover;object-position:top}
+.vgh .ve{font-size:13px;color:var(--hongd);text-decoration:none;margin-top:6px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="du-lieu.js"></script>
+<script>
+(function(){
+var KHOA='betibuti-v1';
+var S=docS();
+function docS(){try{return JSON.parse(localStorage.getItem(KHOA))||{man:{},nn:{}}}catch(e){return {man:{},nn:{}}}}
+function luuS(){try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+var app=$('#app');
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// Châu Lộc (ví chung bbt-chau-loc): tính lại từ kết quả tốt nhất mỗi màn + số ngộ nhận đã gỡ. Không đổi ra tiền.
+function viCL(nguon,so){try{var v=JSON.parse(localStorage.getItem('bbt-chau-loc')||'{}')||{};if(nguon){v[nguon]=Math.max(0,+so||0);localStorage.setItem('bbt-chau-loc',JSON.stringify(v))}var t=0;for(var k in v)t+=(+v[k]||0);return t}catch(e){return +so||0}}
+function tongCL(){return viCL('quat',tongGiot())}
+function tongGiot(){var t=0;MAN.forEach(function(m){t+=(S.man[m.id]&&S.man[m.id].diem)||0});t+=Object.keys(S.nn).filter(function(k){return S.nn[k]}).length*2;if(window.CaCuaToi)t+=CaCuaToi.tongGiot();return t}
+function soSao(d){return d>=24?3:d>=18?2:d>0?1:0}
+function chuoiSao(n){return '★★★'.slice(0,n)+'<span style="color:#C9E3E5">'+'★★★'.slice(0,3-n)+'</span>'}
+
+function vgh(){return '<div class="vgh"><span class="cua">Một game-học của</span><div class="hang"><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" aria-label="Vườn Game-học Vietwise"><img class="vg" src="logo-vuon-game-hoc.png" alt="Vietwise Vườn Game-học"></a><img class="tron" src="logo-we-are-one.png" alt="We Are One · Vietwise Easy Wellness"><img class="tron" src="logo-sieu-thi.png" alt="Siêu thị Vietwise · Kinh doanh là phụng sự"><img class="tron" src="logo-easy.png" alt="EASY · Tư vấn sữa mẹ Việt Nam"></div><a class="ve" href="https://vietwise.edu.vn" target="_blank" rel="noopener">🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn</a></div>'}
+function dau(){return '<div class="thanh tren"><button class="lui" type="button" onclick="location.hash=\'\'">← Betibuti</button><b class="tde">🪭 Quạt Thần Betibuti</b><span class="giot">💎 '+tongCL()+'</span></div>'}
+function dauCong(){return '<div class="dau"><div class="banner"><img src="logo-betibuti.png" alt="Betibuti"></div><div class="hang2"><div class="phu noi" style="margin-top:0">Có thêm em bé sinh ra được bú Mẹ.</div><div class="giot">💎 '+tongCL()+'</div></div></div>'}
+
+// Quạt 9 nan: xong = vàng (nan đỏ 4-7-9 = tím), đang chơi = hồng
+function quat(xong,dang){
+  var cx=170,cy=178,R=160,r=26,s='';
+  for(var i=0;i<9;i++){
+    var a0=Math.PI+i*Math.PI/9+0.025,a1=Math.PI+(i+1)*Math.PI/9-0.025,am=(a0+a1)/2;
+    var p=function(a,rr){return (cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)};
+    var n=i+1,laDo=NAN9[i].do;
+    var mau=xong[i]===1?(laDo?'#8E5BD1':'#EB5CAC'):xong[i]===2?'#9FE88A':(i===dang?'#4FD9FE':'#E4F3F4');
+    var vien=i===dang?'#111111':'#B9D9DC';
+    s+='<path d="M'+p(a0,r)+' L'+p(a0,R)+' A'+R+','+R+' 0 0 1 '+p(a1,R)+' L'+p(a1,r)+' Z" fill="'+mau+'" stroke="'+vien+'" stroke-width="'+(i===dang?3:1.5)+'"/>';
+    s+='<text x="'+(cx+(R-22)*Math.cos(am)).toFixed(1)+'" y="'+(cy+(R-22)*Math.sin(am)+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="600" fill="'+(xong[i]===1?'#fff':'#111111')+'">'+n+'</text>';
+  }
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+4)+'" fill="#111111"/><text x="'+cx+'" y="'+(cy+7)+'" text-anchor="middle" font-size="20">💎</text>';
+  return '<svg class="quat" viewBox="0 0 340 190" role="img" aria-label="Quạt 9 nan">'+s+'</svg>';
+}
+
+// ---------- Màn hình ----------
+function home(){
+  var dsMe=MAN.map(function(m){var kq=S.man[m.id];return '<button class="me" data-me="'+m.id+'"><div class="av" style="background:'+m.mau+'">'+m.ic+'</div><b>'+esc(m.ten)+(window.Pro&&m.id!==MAN[0].id?Pro.khoa():'')+'</b><small>'+esc(m.ve)+'</small><div class="sao">'+chuoiSao(kq?soSao(kq.diem):0)+'</div></button>'}).join('');
+  app.innerHTML=dau()+
+   '<div class="the chao"><h2>Mở quạt, đồng hành cùng mẹ</h2><p>Bạn vào vai tư vấn viên Betibuti. Mỗi mẹ là một màn, đi đủ 9 nan quạt. Chọn đúng ngay lần đầu được 3 💎, lần hai được 1 💎.</p></div>'+
+   (window.Pro?Pro.banner():'')+'<h3>Chọn mẹ để bắt đầu</h3><div class="luoi">'+dsMe+'</div>'+
+   '<button class="nut ca" data-di="ca">✍️ Ca của tôi: tự nhập ca thật để tập 9 nan Quạt thần</button>'+
+   '<div class="menu"><button data-di="ngonhan"><span>🔍</span>Gỡ ngộ nhận</button><button data-di="nan9"><span>🪭</span>9 nan Quạt Thần là gì?</button></div>'+
+   '<p class="ghichu" style="margin-top:16px">💎 Châu Lộc tích chung từ mọi hoạt động trong app Betibuti, là số tạm tính; quy đổi ưu đãi do đội ngũ Vietwise xác nhận. Nhân vật và giải pháp trong game là mẫu để luyện tập. Kiến thức sữa mẹ chỉ để tham khảo, ca bệnh lý mẹ hoặc bé cần gặp bác sĩ.</p>'+vgh();
+  app.querySelectorAll('[data-me]').forEach(function(b){b.onclick=function(){batDau(b.dataset.me)}});
+  app.querySelectorAll('[data-di]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.di}});
+}
+
+var G=null; // ván đang chơi
+function batDau(id){if(window.Pro&&!Pro.co()&&MAN[0].id!==id){location.hash='pro';return}var m=MAN.filter(function(x){return x.id===id})[0];G={m:m,i:0,diem:0,xong:[0,0,0,0,0,0,0,0,0],lanSai:0,saiNan:[],thuTu:null};location.hash='choi'}
+function tron(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function choi(){
+  if(!G){location.hash='quat';return}
+  var m=G.m,b=m.buoc[G.i],nan=NAN9[G.i];
+  if(!G.thuTu)G.thuTu=tron([0,1,2]);
+  app.innerHTML=dau()+
+   '<button class="lui" id="thoat">← Quạt Thần</button>'+
+   quat(G.xong,G.i)+
+   '<div class="tien"><span>'+m.ic+' '+esc(m.ten)+'</span><span>Nan '+(G.i+1)+'/9 · 💎 '+G.diem+'</span></div>'+
+   '<div class="the"><span class="nhan'+(nan.do?' do':'')+'">Nan '+nan.n+' · '+esc(nan.ten)+'</span>'+
+   '<div class="canh">'+esc(b.canh)+'</div><b>'+esc(b.hoi)+'</b>'+
+   '<div class="lua" id="lua" style="margin-top:10px">'+G.thuTu.map(function(k){return '<button data-k="'+k+'">'+esc(b.lua[k][0])+'</button>'}).join('')+'</div>'+
+   '<div id="giai"></div></div>';
+  $('#thoat').onclick=function(){location.hash='quat'};
+  app.querySelectorAll('#lua button').forEach(function(bt){bt.onclick=function(){chon(+bt.dataset.k,bt)}});
+}
+function chon(k,bt){
+  var b=G.m.buoc[G.i],l=b.lua[k];
+  if(l[1]){
+    var cong=G.lanSai===0?3:G.lanSai===1?1:0;G.diem+=cong;G.xong[G.i]=G.lanSai===0?1:2;
+    if(G.lanSai>0)G.saiNan.push(G.i+1);
+    app.querySelectorAll('#lua button').forEach(function(x){x.disabled=true});
+    bt.classList.add('dung','rung');
+    var cuoi=G.i===8;
+    $('#giai').innerHTML='<div class="giai ok"><b>'+(cong===3?'Chuẩn! +3 💎':cong===1?'Đúng rồi. +1 💎':'Đúng rồi.')+'</b><br>'+esc(l[2])+'</div>'+
+      (b.biet?'<div class="biet"><b>💡 Biết thêm về sữa mẹ:</b> '+esc(b.biet)+'</div>':'')+
+      '<div style="margin-top:12px"><button class="nut" id="tiep">'+(cuoi?'Xem kết quả':'Mở nan '+(G.i+2)+' →')+'</button></div>';
+    $('#tiep').onclick=function(){if(cuoi){ketThuc()}else{G.i++;G.lanSai=0;G.thuTu=null;choi();window.scrollTo(0,0)}};
+    $('#tiep').scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+    G.lanSai++;bt.classList.add('sai','rung');bt.disabled=true;
+    $('#giai').innerHTML='<div class="giai no"><b>Chưa đúng, thử lại nha.</b><br>'+esc(l[2])+'</div>';
+  }
+}
+function ketThuc(){
+  var m=G.m,cu=S.man[m.id];
+  if(!cu||G.diem>cu.diem)S.man[m.id]={diem:G.diem,ngay:new Date().toISOString().slice(0,10)};
+  S.man[m.id].lan=((cu&&cu.lan)||0)+1;luuS();
+  location.hash='ket';
+}
+function ket(){
+  if(!G){location.hash='quat';return}
+  var n=soSao(G.diem);
+  var loi=G.saiNan.length?'<p>Nan cần mài thêm: <b>'+G.saiNan.join(', ')+'</b></p><ul>'+G.saiNan.map(function(i){return '<li><b>Nan '+i+' · '+esc(NAN9[i-1].ten)+':</b> '+esc(NAN9[i-1].y)+'</li>'}).join('')+'</ul>':'<p>Bạn mở trọn 9 nan ngay lần đầu. Tuyệt vời!</p>';
+  app.innerHTML=dau()+quat(G.xong,-1)+
+   '<div class="the" style="text-align:center"><div class="to">'+chuoiSao(n)+'</div><h2>'+esc(G.m.ten)+': '+G.diem+'/27 💎</h2><p class="ghichu">'+(n===3?'Quạt thần mở trọn!':n===2?'Gần trọn rồi, thêm một lượt nữa nhé.':'Mỗi lượt chơi là một lượt mài rìu.')+'</p></div>'+
+   '<div class="the"><h3>🪞 Nan 9 của chính bạn</h3>'+loi+'<p class="ghichu">Màu hồng: đúng ngay lần đầu. Màu xanh lá nhạt: đúng sau khi thử lại. Nan tím là nan đỏ 4, 7, 9.</p></div>'+
+   '<div class="dn"><button class="nut phu" id="lai">Chơi lại</button><button class="nut" id="ve">Chọn mẹ khác</button></div>'+vgh();
+  var id=G.m.id;
+  $('#lai').onclick=function(){batDau(id);choi()};
+  $('#ve').onclick=function(){G=null;location.hash='quat'};
+}
+
+// Gỡ ngộ nhận: thẻ Đúng/Sai
+var NN=null;
+function ngonhan(){
+  if(!NN)NN={ds:tron(NGO_NHAN.map(function(_,i){return i})),i:0,dung:0};
+  if(NN.i>=NN.ds.length){
+    app.innerHTML=dau()+'<div class="the" style="text-align:center"><div class="to">🔍</div><h2>Gỡ được '+NN.dung+'/'+NN.ds.length+' ngộ nhận</h2><p class="ghichu">Mỗi ngộ nhận gỡ đúng lần đầu tiên được 2 💎.</p></div><div class="dn"><button class="nut phu" id="lai">Chơi lại</button><button class="nut" id="ve">Về trang chính</button></div>';
+    $('#lai').onclick=function(){NN=null;ngonhan()};$('#ve').onclick=function(){NN=null;location.hash='quat'};return;
+  }
+  var k=NN.ds[NN.i],c=NGO_NHAN[k];
+  app.innerHTML=dau()+'<button class="lui" id="thoat">← Quạt Thần</button>'+
+   '<div class="tien"><span>🔍 Gỡ ngộ nhận sữa mẹ</span><span>Thẻ '+(NN.i+1)+'/'+NN.ds.length+'</span></div>'+
+   '<div class="the"><p style="font-size:13px;color:var(--nau2);margin:0">Mẹ nói với bạn:</p><div class="canh" style="font-size:18px;font-weight:600">“'+esc(c[0])+'”</div><b>Câu này đúng hay sai?</b>'+
+   '<div class="dn" id="dn" style="margin-top:10px"><button class="nut mint" data-v="1">Đúng</button><button class="nut" data-v="0">Sai</button></div><div id="giai"></div></div>';
+  $('#thoat').onclick=function(){NN=null;location.hash='quat'};
+  app.querySelectorAll('#dn button').forEach(function(bt){bt.onclick=function(){
+    var ok=(+bt.dataset.v)===c[1];if(ok){NN.dung++;if(!S.nn[k]){S.nn[k]=1;luuS()}}
+    app.querySelectorAll('#dn button').forEach(function(x){x.disabled=true;x.style.opacity=x===bt?1:.45});
+    $('#giai').innerHTML='<div class="giai '+(ok?'ok':'no')+'"><b>'+(ok?'Chính xác!':'Chưa đúng.')+' Câu này '+(c[1]?'ĐÚNG':'SAI')+'.</b><br>'+esc(c[2])+'</div><p class="ghichu">Ở nan 3, nghe mẹ nói một ngộ nhận thì hỏi tiếp trước, giảng sau.</p><button class="nut" id="tiep" style="margin-top:10px">Thẻ tiếp →</button>';
+    $('#tiep').onclick=function(){NN.i++;ngonhan();window.scrollTo(0,0)};
+  }});
+}
+
+function nan9(){
+  app.innerHTML=dau()+'<button class="lui" id="thoat">← Quạt Thần</button>'+quat([1,1,1,1,1,1,1,1,1],-1)+
+   '<div class="the"><h2>Quạt Thần 9 nan</h2><p class="ghichu">Phương pháp Action Selling 9 bước của Vietwise, áp dụng cho tư vấn nuôi con bằng sữa mẹ. Nan tím là 3 nan đỏ cần giữ lương tâm, ý chí tự do và vòng lặp phản hồi.</p><ol class="nan9">'+
+   NAN9.map(function(n){return '<li><span class="so'+(n.do?' do':'')+'">'+n.n+'</span><b>'+esc(n.ten)+'</b><br><span style="color:var(--nau2);font-size:15px">'+esc(n.y)+'</span></li>'}).join('')+
+   '</ol></div><div class="the"><h3>Ba điều không bao giờ làm</h3><ul><li>Không hứa “chắc chắn có sữa”, giữ chữ “hỗ trợ”, “góp phần”.</li><li>Không chẩn đoán, không khuyên thay bác sĩ. Mẹ sốt, bé sốt, bé ít tã ướt, sụt cân: khuyên đi khám.</li><li>Không doạ, không tạo khan hiếm giả, không chê bai lựa chọn của mẹ.</li></ul></div>';
+  $('#thoat').onclick=function(){location.hash='quat'};
+}
+
+
+// ---------- Cổng app: ba mục ----------
+function laApp(){try{var w=window.top;return !!(w.navigator.standalone||w.matchMedia('(display-mode: standalone)').matches)}catch(e){return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)}}
+function cong(){
+  app.innerHTML=dauCong()+
+   '<div class="the chao"><h2>Chào mẹ, chào bạn đồng hành</h2><p>Bốn góc học và hỗ trợ nuôi con bằng sữa mẹ của Betibuti, gom trong một app. Chọn một góc để bắt đầu.</p></div>'+
+   '<div class="hub">'+
+   '<button class="o-app" data-di="ncsm"><span class="bt" style="background:#FDE8F3">🤱</span><span><b>Hãy hỏi tôi về NCSM</b><small>Bản đồ các mẹ sẵn lòng giúp nhau nuôi con sữa mẹ, và chỗ báo vi phạm The Code.</small></span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="68"><span class="bt bia" style="background:#FFFBD6"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ"></span><span><b>Sách sữa: 68 Ngộ Nhận</b><small>Lật thẻ 68 ngộ nhận và giác ngộ nuôi con sữa mẹ, 11 chương. Có nút đọc bằng tiếng nước khác.</small></span><span class="mui">›</span></button>'+
+   '<a class="o-app" href="../" target="_blank" rel="noopener"><span class="bt" style="background:#fde8f0;color:#e2477f;font-size:24px;font-style:italic;font-weight:600;font-family:Georgia,serif">68</span><span><b>Đọc sách 68 Milk Myths</b><small>Đọc trọn cuốn sách bằng tiếng Việt hoặc 25 thứ tiếng khác, có mini game cuối mỗi chương. Miễn phí.</small></span><span class="mui">↗</span></a>'+
+   '<button class="o-app" data-di="quat"><span class="bt" style="background:var(--hongn)">🪭</span><span><b>Quạt Thần Betibuti</b><small>Vào vai tư vấn viên, mở đủ 9 nan quạt cùng từng mẹ.</small></span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="huychuong"><span class="bt" style="background:#FFF6D6">🏅</span><span><b>Khoe huy chương sữa mẹ</b><small>Bộ huy chương Hội Sữa Mẹ Betibuti: 72 giờ vàng, 6 đến 48 tháng và dài lâu.</small></span><span class="mui">›</span></button>'+
+   '</div>'+
+   (laApp()?'':'<details class="cai"><summary><b>📲 Cài Betibuti vào màn hình chính như một app</b></summary>'+
+     '<p class="cai-nhom">📱 iPhone, iPad (dùng Safari)</p><ol><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên chỉ lên) ở thanh dưới màn hình.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Betibuti hiện trên màn hình chính.</li></ol>'+
+     '<p class="cai-nhom">🤖 Android (dùng Chrome)</p><ol><li>Mở trang này bằng <b>Chrome</b>.</li><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (có máy ghi <b>Cài đặt ứng dụng</b>).</li><li>Bấm <b>Thêm</b> hoặc <b>Cài đặt</b>.</li></ol>'+
+     '<p class="ghichu">Nếu bạn mở link trong Zalo hoặc Facebook, bấm dấu ⋯ rồi chọn <b>Mở bằng trình duyệt</b> trước, sau đó làm theo các bước trên. Từ lần sau, chỉ cần chạm biểu tượng Betibuti là vào thẳng app.</p></details>')+vgh();
+  app.querySelectorAll('[data-di]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.di}});
+}
+function ncsm(){
+  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="veNcsm">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">🤱 Hãy hỏi tôi về NCSM</b></div><iframe src="ncsm.html" title="Hãy hỏi tôi về NCSM" allow="geolocation; clipboard-write"></iframe></div>';
+  $('#veNcsm').onclick=function(){location.hash=''};
+}
+function huychuong(){
+  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="veHC">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">🏅 Khoe huy chương sữa mẹ</b></div><iframe src="huy-chuong.html" title="Khoe huy chương sữa mẹ" allow="clipboard-write; web-share"></iframe></div>';
+  $('#veHC').onclick=function(){location.hash=''};
+}
+function sach68(){
+  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="ve68">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">📖 68 Ngộ Nhận sữa mẹ</b><a href="../" target="_blank" rel="noopener" style="margin-left:auto;flex:none;white-space:nowrap;font-size:13px;font-weight:600;color:var(--hongd);background:var(--the);border:1px solid var(--vien);border-radius:999px;padding:4px 10px;text-decoration:none">🌐 Đọc tiếng khác</a></div><iframe src="68-ngo-nhan.html" title="68 Ngộ Nhận sữa mẹ" allow="clipboard-write"></iframe></div>';
+  $('#ve68').onclick=function(){location.hash=''};
+}
+function dinhTuyen(){var h=decodeURIComponent(location.hash.slice(1));window.scrollTo(0,0);
+  if(window.Pro&&Pro.dinhTuyen(h))return;
+  if(window.CaCuaToi&&CaCuaToi.dinhTuyen(h))return;
+  if(h==='choi')choi();else if(h==='ket')ket();else if(h==='ngonhan')ngonhan();else if(h==='nan9')nan9();else if(h==='quat')home();else if(h==='68')sach68();else if(h==='ncsm')ncsm();else if(h==='huychuong')huychuong();else cong()}
+window.BB={vgh:vgh,S:S,luuS:luuS,esc:esc,dau:dau,quat:quat,app:app,chuoiSao:chuoiSao,soSao:soSao};
+window.addEventListener('hashchange',dinhTuyen);
+(function(){var ch=false;new MutationObserver(function(){if(ch)return;if(!app.querySelector('.vgh')&&!app.querySelector('.khung68')&&app.firstChild){ch=true;app.insertAdjacentHTML('beforeend',vgh());ch=false}}).observe(app,{childList:true})})();window.addEventListener('message',function(e){if(e.source&&e.data&&e.data.betibuti==='68'&&location.hash!=='#68')location.hash='68'});document.addEventListener('DOMContentLoaded',dinhTuyen);
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+  var daNap=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(daNap)return;daNap=true;location.reload()});
+}
+})();
+</script>
+<script src="ca-cua-toi.js"></script>
+<script src="goi-pro.js"></script>
+</body>
+</html>
