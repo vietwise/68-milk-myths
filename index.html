@@ -219,6 +219,15 @@ main{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px)
   background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;max-width:calc(100% - 32px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 [hidden]{display:none!important}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:46vh;overflow:auto}
+.lg{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-size:15px;font-weight:600;text-align:left}
+.lg.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-ink)}
+.course.slim{margin-top:6px}
+/* Google Dịch: ẩn thanh trên cùng, giữ nguyên bố cục */
+body{top:0!important;position:static!important}
+.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+#gt{display:none}
 
 </style>
 </head>
@@ -237,11 +246,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <header class="bar"><div class="bar-in">
   <button class="brand" id="home" aria-label="68 Milk Myths, về trang đầu"><svg><use href="#logo"/></svg><span>68 Milk Myths</span></button>
   <span class="sp"></span>
-  <button class="codebtn" id="codebtn" hidden>Nhập mã</button>
+  <button class="langbtn notranslate" id="langbtn" aria-label="Ngôn ngữ / Language"><svg><use href="#globe"/></svg><span id="langname">Tiếng Việt</span></button>
 </div></header>
 <main><div class="col" id="view"><p class="foot">Đang mở sách…</p></div></main>
 <div id="sheet" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
+<div id="gt"></div>
 <script>
 // Câu hỏi nhanh cuối mỗi chương (đáp án đúng luôn ở vị trí đầu, app tự xáo trộn).
 window.QUIZ = [
@@ -330,8 +340,8 @@ const UI = {
   nextCh: "Sang chương sau", reread: "Đọc lại chương", finishAll: "Đọc Lời kết", best: "Kỷ lục", game: "Mini game", round: "Vòng", loading: "Đang mở sách…",
 };
 
-let BOOK = null, CFG = { gateway: "", course: "" }, KEY = null;
-let lic = store.get("lic", null); // {code, tvv, zalo, key, at}
+let BOOK = null, CFG = { garden: "" }, KEY = null;
+let lic = null;
 const dev = store.get("dev", null) || (() => { const d = Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(36).padStart(2, "0")).join(""); store.set("dev", d); return d; })();
 
 /* ---------- crypto ---------- */
@@ -339,8 +349,8 @@ const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function importKey(k) { return crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]); }
 async function dec(box) { const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, KEY, b64(box.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
 async function tryKey(k) { try { KEY = await importKey(k); const c = await dec(BOOK.check); return c.ok === "68"; } catch { KEY = null; return false; } }
-const unlocked = () => !!KEY;
-const isFree = n => BOOK.free.includes(n);
+const unlocked = () => true;
+const isFree = n => true;
 
 /* ---------- text ---------- */
 function prose(text) {
@@ -377,21 +387,19 @@ const chOf = n => BOOK.chapters.findIndex(c => c.myths.includes(n));
 const chFree = i => BOOK.chapters[i].myths.every(isFree);
 const zaloOf = z => { const s = String(z || "").trim(); if (/^https:\/\//.test(s)) return s; const d = s.replace(/\D/g, ""); return d ? "https://zalo.me/" + d : ""; };
 const myZalo = () => (lic && zaloOf(lic.zalo)) || HONG_ZALO;
-const askBtn = () => `<a class="btn ghost" href="${esc(myZalo())}" target="_blank" rel="noopener">${lic?.tvv ? "Hỏi tư vấn viên " + esc(lic.tvv) : "Hỏi chuyên gia Betibuti"}</a>`;
+const askBtn = () => "";
 const LOCK = `<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>`;
 
 /* ---------- views ---------- */
 const view = $("#view");
-function giftBanner() {
-  if (!lic?.tvv) return "";
-  return `<div class="gift"><div><b>Quà từ tư vấn viên ${esc(lic.tvv)}</b><small>Có câu hỏi về nuôi con sữa mẹ, nhắn ngay cho tư vấn viên của bạn.</small></div>${askBtn()}</div>`;
+function giftBanner() { return ""; }
+function gardenCard(big) {
+  const href = CFG.garden || HONG_ZALO;
+  return `<div class="course${big ? "" : " slim"}"><b>${big ? "Bạn đã đi hết 68 giác ngộ!" : "Học mà chơi, chơi mà học"}</b>
+    <p>Mời bạn ghé <strong>Vườn Game-học</strong> của Vietwise: thêm nhiều trò chơi giúp cả nhà học điều hay mỗi ngày.</p>
+    <div class="cta"><a class="btn gold" href="${esc(href)}" target="_blank" rel="noopener">Vào Vườn Game-học</a></div></div>`;
 }
-function courseCard() {
-  const done = Object.keys(games()).length;
-  if (done < 11) return "";
-  return `<div class="course"><b>Bạn đã hoàn thành cả 11 mini game!</b><p>Bạn đã nắm vững 68 giác ngộ. Mời bạn học tiếp khoá <strong>Mẹ Sữa Lên Trình</strong> để trở thành tư vấn viên sữa mẹ, giúp thêm nhiều mẹ khác.</p>
-    <div class="cta">${CFG.course ? `<a class="btn gold" href="${esc(CFG.course)}" target="_blank" rel="noopener">Tìm hiểu khoá học</a>` : ""}<a class="btn ghost" href="${HONG_ZALO}" target="_blank" rel="noopener">Nhắn Zalo đăng ký</a></div></div>`;
-}
+const courseCard = () => Object.keys(games()).length >= 11 ? gardenCard(true) : "";
 function vHome() {
   const r = readSet(), g = games(), last = store.get("last", 0);
   let h = giftBanner();
@@ -405,7 +413,6 @@ function vHome() {
     <div class="cta">${last ? `<button class="btn" data-go="m${Math.min(last + (r.has(last) ? 1 : 0), 68)}">${esc(UI.cont)}</button>` : `<button class="btn" data-go="intro">${esc(UI.start)}</button>`}
       ${unlocked() ? "" : `<button class="btn ghost" data-act="code">Nhập mã mở khoá</button>`}</div>
   </div></section>`;
-  if (!unlocked()) h += paywall(true);
   h += courseCard();
   h += `<div class="sect">${esc(UI.contents)}</div><div class="list">`;
   h += `<button class="row" data-go="intro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.intro)}</b><small>${esc(UI.introSub)}</small></span><span class="side"></span></button>`;
@@ -416,7 +423,7 @@ function vHome() {
       <span class="side">${locked ? LOCK : starsHtml(gs)}<span>${done}/${c.myths.length}</span></span></button>`;
   });
   h += `<button class="row" data-go="outro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.outro)}</b><small>${esc(UI.outroSub)}</small></span><span class="side">${unlocked() ? "" : LOCK}</span></button></div>`;
-  h += `<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise${lic ? ` · Mã ${esc(lic.code)}` : ""}</p>`;
+  h += `${gardenCard(false)}<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise</p>`;
   return h;
 }
 function paywall(compact) {
@@ -440,7 +447,6 @@ function vChapter(i) {
   h += `</div>`;
   if (!locked) h += `<div class="playcard"><div><b>${esc(UI.play)}</b><small>${esc(UI.playSub)}</small>${g ? `<div>${starsHtml(g.stars)} <small>${esc(UI.best)}: ${g.score}/${g.max}</small></div>` : ""}</div>
     <button class="btn gold" data-go="g${i + 1}">${esc(UI.game)}</button></div>`;
-  h += `<div class="askrow">${askBtn()}</div>`;
   return h;
 }
 
@@ -465,9 +471,9 @@ async function vPlain(which) {
   const title = which === "intro" ? UI.intro : UI.outro;
   const head = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>${esc(title)}</h2></div>`;
   if (which === "outro" && !unlocked()) { view.innerHTML = head + paywall(false); return; }
-  const text = which === "intro" ? BOOK.intro : (await dec(BOOK.outroLock)).text;
+  const text = which === "intro" ? BOOK.intro : BOOK.outro;
   view.innerHTML = head + `<section class="prose">${prose(text)}</section>` +
-    (which === "intro" ? `<div class="pager"><button class="btn" data-go="c1">${esc(UI.chapter)} I →</button></div>` : courseCard() + `<div class="pager"><button class="btn ghost" data-go="home">${esc(UI.contents)}</button></div>`);
+    (which === "intro" ? `<div class="pager"><button class="btn" data-go="c1">${esc(UI.chapter)} I →</button></div>` : gardenCard(true) + `<div class="pager"><button class="btn ghost" data-go="home">${esc(UI.contents)}</button></div>`);
 }
 
 /* ---------- mini game ---------- */
@@ -585,6 +591,35 @@ function closeCode() { $("#sheet").hidden = true; $("#sheet").innerHTML = ""; }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3200); }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeCode(); });
 
+/* ---------- language (Google Dịch) ---------- */
+const LANGS = [["vi","Tiếng Việt"],["en","English"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["ja","日本語"],["ko","한국어"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],["hi","हिन्दी"],["fr","Français"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"]];
+const curLang = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/vi\/([^;]+)/); return m ? decodeURIComponent(m[1]) : "vi"; };
+function setLang(code) {
+  const exp = code === "vi" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "";
+  document.cookie = "googtrans=" + (code === "vi" ? "" : "/vi/" + code) + "; path=/" + exp;
+  store.set("lang", code); location.reload();
+}
+function loadTranslate() {
+  if (curLang() === "vi" || window.__gt) return; window.__gt = 1;
+  window.gtInit = () => { try { new google.translate.TranslateElement({ pageLanguage: "vi", autoDisplay: false }, "gt"); } catch {} };
+  const sc = document.createElement("script"); sc.src = "https://translate.google.com/translate_a/element.js?cb=gtInit"; sc.async = true;
+  sc.onerror = () => toast("Cần có mạng để dịch sang ngôn ngữ khác."); document.head.appendChild(sc);
+}
+function openLang() {
+  const cur = curLang(), sh = $("#sheet");
+  const gtLink = "https://translate.google.com/translate?sl=vi&tl=" + (cur === "vi" ? "en" : cur) + "&u=" + encodeURIComponent(location.href.split("#")[0]);
+  sh.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lh">
+    <h3 id="lh" class="notranslate">Ngôn ngữ · Language</h3><p>Sách gốc tiếng Việt. Các ngôn ngữ khác do Google Dịch tự động, cần có mạng.</p>
+    <div class="langs notranslate">${LANGS.map(([c, n]) => `<button class="lg${c === cur ? " on" : ""}" data-lang="${c}" lang="${c}">${esc(n)}</button>`).join("")}</div>
+    <p class="muted">Chưa thấy chữ đổi? <a href="${esc(gtLink)}" target="_blank" rel="noopener">Mở bằng Google Dịch</a></p>
+    <div class="cta"><button class="btn ghost" type="button" id="lclose">Đóng</button></div></div></div>`;
+  sh.hidden = false;
+  $("#lclose").onclick = closeCode; $("#scrim").onclick = e => { if (e.target.id === "scrim") closeCode(); };
+  sh.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => b.dataset.lang === cur ? closeCode() : setLang(b.dataset.lang));
+}
+{ const n = LANGS.find(l => l[0] === curLang()); $("#langname").textContent = n ? n[1] : curLang(); }
+loadTranslate();
+
 /* ---------- router ---------- */
 function route() {
   if (!BOOK) return;
@@ -594,7 +629,6 @@ function route() {
   else if ((m = h.match(/^g(\d+)$/)) && +m[1] >= 1 && +m[1] <= 11) vGame(+m[1] - 1);
   else if (h === "intro" || h === "outro") vPlain(h);
   else view.innerHTML = vHome();
-  $("#codebtn").hidden = unlocked();
 }
 function go(where, force) {
   const target = where === "home" ? "" : where;
@@ -608,7 +642,7 @@ document.addEventListener("click", e => {
   if (b.dataset.act === "code") openCode();
 });
 $("#home").onclick = () => go("home");
-$("#codebtn").onclick = () => openCode();
+$("#langbtn").onclick = () => openLang();
 
 /* ---------- boot ---------- */
 (async () => {
@@ -616,7 +650,6 @@ $("#codebtn").onclick = () => openCode();
     const [b, c] = await Promise.all([fetch("book.json").then(r => r.json()), fetch("config.json", { cache: "no-cache" }).then(r => r.json()).catch(() => null)]);
     BOOK = b; if (c) { CFG = Object.assign(CFG, c); store.set("cfg", CFG); } else CFG = Object.assign(CFG, store.get("cfg", {}));
   } catch { view.innerHTML = `<p class="foot">Không mở được sách. Bạn kiểm tra mạng rồi mở lại app.</p>`; return; }
-  if (lic?.key && !(await tryKey(lic.key))) { lic = null; store.set("lic", null); }
   route();
 })();
 
