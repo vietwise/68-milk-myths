@@ -1,4 +1,4 @@
-const C = "betibuti-v1";
+const C = "betibuti-v2";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "du-lieu.js", "ca-cua-toi.js", "goi-pro.js", "logo-betibuti.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {

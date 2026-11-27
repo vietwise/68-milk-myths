@@ -256,8 +256,7 @@ function cong(){
    '<div class="the chao"><h2>Chào mẹ, chào bạn đồng hành</h2><p>Bốn góc học và hỗ trợ nuôi con bằng sữa mẹ của Betibuti, gom trong một app. Chọn một góc để bắt đầu.</p></div>'+
    '<div class="hub">'+
    '<button class="o-app" data-di="ncsm"><span class="bt" style="background:#FDE8F3">🤱</span><span><b>Hãy hỏi tôi về NCSM</b><small>Bản đồ các mẹ sẵn lòng giúp nhau nuôi con sữa mẹ, và chỗ báo vi phạm The Code.</small></span><span class="mui">›</span></button>'+
-   '<button class="o-app" data-di="68"><span class="bt bia" style="background:#FFFBD6"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ"></span><span><b>Sách sữa: 68 Ngộ Nhận</b><small>Lật thẻ 68 ngộ nhận và giác ngộ nuôi con sữa mẹ, 11 chương. Có nút đọc bằng tiếng nước khác.</small></span><span class="mui">›</span></button>'+
-   '<a class="o-app" href="../" target="_blank" rel="noopener"><span class="bt" style="background:#fde8f0;color:#e2477f;font-size:24px;font-style:italic;font-weight:600;font-family:Georgia,serif">68</span><span><b>Đọc sách 68 Milk Myths</b><small>Đọc trọn cuốn sách bằng tiếng Việt hoặc 25 thứ tiếng khác, có mini game cuối mỗi chương. Miễn phí.</small></span><span class="mui">↗</span></a>'+
+   '<button class="o-app" data-di="sach"><span class="bt bia" style="background:#FFFBD6"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ"></span><span><b>Sách sữa: 68 Ngộ Nhận</b><small>Đọc trọn nhiều ngôn ngữ, nghe sách nói, chơi mini game ôn bài.</small></span><span class="mui">›</span></button>'+
    '<button class="o-app" data-di="quat"><span class="bt" style="background:var(--hongn)">🪭</span><span><b>Quạt Thần Betibuti</b><small>Vào vai tư vấn viên, mở đủ 9 nan quạt cùng từng mẹ.</small></span><span class="mui">›</span></button>'+
    '<button class="o-app" data-di="huychuong"><span class="bt" style="background:#FFF6D6">🏅</span><span><b>Khoe huy chương sữa mẹ</b><small>Bộ huy chương Hội Sữa Mẹ Betibuti: 72 giờ vàng, 6 đến 48 tháng và dài lâu.</small></span><span class="mui">›</span></button>'+
    '</div>'+
@@ -275,14 +274,24 @@ function huychuong(){
   app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="veHC">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">🏅 Khoe huy chương sữa mẹ</b></div><iframe src="huy-chuong.html" title="Khoe huy chương sữa mẹ" allow="clipboard-write; web-share"></iframe></div>';
   $('#veHC').onclick=function(){location.hash=''};
 }
+function sach(){
+  app.innerHTML='<div class="thanh tren"><button class="lui" type="button" onclick="location.hash=\'\'">← Betibuti</button><b class="tde">📖 Sách sữa: 68 Ngộ Nhận</b></div>'+
+   '<div class="the" style="display:flex;gap:14px;align-items:center"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ" style="width:92px;border-radius:10px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.15)"><div><b style="font-size:17px">68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ</b><p class="ghichu" style="margin:4px 0 0">Chuyên gia Betibuti · ThS Lê Nhất Phương Hồng</p></div></div>'+
+   '<div class="hub">'+
+   '<a class="o-app" href="../" target="_blank" rel="noopener"><span class="bt" style="background:#FDE8F3">🌐</span><span><b>1. Đọc trọn vẹn, nhiều ngôn ngữ</b><small>Đọc cả cuốn sách bằng tiếng Việt hoặc 25 thứ tiếng khác.</small></span><span class="mui">↗</span></a>'+
+   '<a class="o-app" href="../#nghe" target="_blank" rel="noopener"><span class="bt" style="background:#E3FBD9">🎧</span><span><b>2. Sách nói</b><small>Nghe từng ngộ nhận, tự chuyển sang bài tiếp theo.</small></span><span class="mui">↗</span></a>'+
+   '<button class="o-app" data-di="68"><span class="bt" style="background:#FFFBD6">🃏</span><span><b>3. Mini game ôn bài</b><small>Lật thẻ 68 ngộ nhận và giác ngộ, 11 chương.</small></span><span class="mui">›</span></button>'+
+   '</div>';
+  app.querySelectorAll('[data-di]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.di}});
+}
 function sach68(){
-  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="ve68">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">📖 68 Ngộ Nhận sữa mẹ</b><a href="../" target="_blank" rel="noopener" style="margin-left:auto;flex:none;white-space:nowrap;font-size:13px;font-weight:600;color:var(--hongd);background:var(--the);border:1px solid var(--vien);border-radius:999px;padding:4px 10px;text-decoration:none">🌐 Đọc tiếng khác</a></div><iframe src="68-ngo-nhan.html" title="68 Ngộ Nhận sữa mẹ" allow="clipboard-write"></iframe></div>';
-  $('#ve68').onclick=function(){location.hash=''};
+  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="ve68">← Sách sữa</button><b style="font-size:15px;color:var(--hongd)">📖 68 Ngộ Nhận sữa mẹ</b></div><iframe src="68-ngo-nhan.html" title="68 Ngộ Nhận sữa mẹ" allow="clipboard-write"></iframe></div>';
+  $('#ve68').onclick=function(){location.hash='sach'};
 }
 function dinhTuyen(){var h=decodeURIComponent(location.hash.slice(1));window.scrollTo(0,0);
   if(window.Pro&&Pro.dinhTuyen(h))return;
   if(window.CaCuaToi&&CaCuaToi.dinhTuyen(h))return;
-  if(h==='choi')choi();else if(h==='ket')ket();else if(h==='ngonhan')ngonhan();else if(h==='nan9')nan9();else if(h==='quat')home();else if(h==='68')sach68();else if(h==='ncsm')ncsm();else if(h==='huychuong')huychuong();else cong()}
+  if(h==='choi')choi();else if(h==='ket')ket();else if(h==='ngonhan')ngonhan();else if(h==='nan9')nan9();else if(h==='quat')home();else if(h==='68')sach68();else if(h==='sach')sach();else if(h==='ncsm')ncsm();else if(h==='huychuong')huychuong();else cong()}
 window.BB={vgh:vgh,S:S,luuS:luuS,esc:esc,dau:dau,quat:quat,app:app,chuoiSao:chuoiSao,soSao:soSao};
 window.addEventListener('hashchange',dinhTuyen);
 (function(){var ch=false;new MutationObserver(function(){if(ch)return;if(!app.querySelector('.vgh')&&!app.querySelector('.khung68')&&app.firstChild){ch=true;app.insertAdjacentHTML('beforeend',vgh());ch=false}}).observe(app,{childList:true})})();window.addEventListener('message',function(e){if(e.source&&e.data&&e.data.betibuti==='68'&&location.hash!=='#68')location.hash='68'});document.addEventListener('DOMContentLoaded',dinhTuyen);
