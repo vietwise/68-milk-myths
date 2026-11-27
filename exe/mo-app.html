@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exe 68 Milk Myths</title>
+<meta name="apple-mobile-web-app-title" content="Exe 68 Myths">
+<meta name="application-name" content="Exe 68 Myths">
+<meta name="theme-color" content="#b8892f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#fbf7f4;--ink:#35262e;--gold:#9c6f1e}
+@media (prefers-color-scheme: dark){:root{--bg:#1b1317;--ink:#f4eaef;--gold:#e2c06e}}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;padding:16px;box-sizing:border-box;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+a{color:var(--gold);font-weight:700}
+.hint{max-width:340px;font-size:15px;opacity:.8}
+</style>
+</head>
+<body>
+<div>
+  <img src="icon-192.png" alt="">
+  <p>Đang mở <b>Exe 68 Milk Myths</b>…</p>
+  <p><a id="go" href="https://claude.ai/artifact/U8i5rMSTzkijcmEZE3oCcG">Bấm vào đây nếu app chưa tự mở</a></p>
+  <p class="hint" id="hint" hidden>Để thêm biểu tượng: bấm nút Chia sẻ rồi chọn "Thêm vào MH chính" ngay ở trang này.</p>
+</div>
+<script>
+// ?cai=1 giữ lại trang này để thêm biểu tượng ra màn hình chính
+const url = document.getElementById("go").href;
+if (new URLSearchParams(location.search).has("cai")) document.getElementById("hint").hidden = false;
+else location.replace(url);
+</script>
+</body>
+</html>
