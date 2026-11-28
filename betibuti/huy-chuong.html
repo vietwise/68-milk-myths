@@ -277,6 +277,7 @@ var ANH={};
 // Bộ huy chương Hội Sữa Mẹ Betibuti: ngày = số ngày tuổi tối thiểu của bé để mở mốc
 var HC=[
  {k:'72h',ngay:3,moc:'72 giờ vàng sữa non',khoe:'đã được bú trọn 72 giờ vàng sữa non'},
+ {k:'1',ngay:30,moc:'1 tháng',khoe:'đã được bú sữa mẹ 1 tháng'},
  {k:'6',ngay:182,moc:'6 tháng',khoe:'đã được bú sữa mẹ 6 tháng'},
  {k:'12',ngay:365,moc:'12 tháng',khoe:'đã được bú sữa mẹ 12 tháng'},
  {k:'24',ngay:730,moc:'24 tháng',khoe:'đã được bú sữa mẹ 24 tháng'},
@@ -284,7 +285,7 @@ var HC=[
  {k:'48',ngay:1461,moc:'48 tháng',khoe:'đã được bú sữa mẹ 48 tháng'},
  {k:'vc',ngay:1461,moc:'Con vẫn bú mẹ dài lâu',khoe:'vẫn bú mẹ dài lâu'}
 ];
-var MAC_DINH={'72h':{loai:'72h',mau:'vang',nen:'hong'},'6':{loai:'thang',thang:6,mau:'vang',nen:'hong'},'12':{loai:'thang',thang:12,mau:'do',nen:'hong'},'24':{loai:'thang',thang:24,mau:'xanh',nen:'hong'},'36':{loai:'thang',thang:36,mau:'bac',nen:'hong'},'48':{loai:'thang',thang:48,mau:'vang',nen:'xanh'},'vc':{loai:'vc',mau:'vang',nen:'xanh'}};
+var MAC_DINH={'72h':{loai:'72h',mau:'vang',nen:'hong'},'1':{loai:'thang',thang:1,mau:'hong',nen:'hong'},'6':{loai:'thang',thang:6,mau:'vang',nen:'hong'},'12':{loai:'thang',thang:12,mau:'do',nen:'hong'},'24':{loai:'thang',thang:24,mau:'xanh',nen:'hong'},'36':{loai:'thang',thang:36,mau:'bac',nen:'hong'},'48':{loai:'thang',thang:48,mau:'vang',nen:'xanh'},'vc':{loai:'vc',mau:'vang',nen:'xanh'}};
 var LINK_APP='https://vietwise.edu.vn/p/betibuti';
 function luu(v){try{localStorage.setItem('bbt-huy-chuong',JSON.stringify(v))}catch(e){}}
 function viCL(nguon,so){try{var v=JSON.parse(localStorage.getItem('bbt-chau-loc')||'{}')||{};if(nguon){v[nguon]=Math.max(0,+so||0);localStorage.setItem('bbt-chau-loc',JSON.stringify(v))}var t=0;for(var k in v)t+=(+v[k]||0);return t}catch(e){return +so||0}}
