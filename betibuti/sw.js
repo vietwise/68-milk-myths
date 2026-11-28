@@ -1,6 +1,6 @@
 // Betibuti SW: mở nhanh = lấy bản trong máy ngay (cache), rồi lặng lẽ tải bản mới cho lần sau.
 // Đổi số phiên bản C mỗi lần cập nhật app để máy người dùng nhận bản mới.
-const C = "betibuti-v5";
+const C = "betibuti-v6";
 const TRUOC = ["./", "index.html", "du-lieu.js", "ca-cua-toi.js", "goi-pro.js", "manifest.webmanifest",
   "logo-betibuti.png", "logo-vuon-game-hoc.png", "logo-we-are-one.png", "logo-sieu-thi.png", "logo-easy.png",
   "bia-68.jpg", "icon-192.png", "sach-doc.html", "sach-nghe.html", "68-ngo-nhan.html", "ncsm.html", "huy-chuong.html"];
