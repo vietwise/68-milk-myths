@@ -419,7 +419,7 @@ function vHome() {
     <div class="byline">${esc(UI.author)}<br>${esc(UI.award)}</div>
     <div class="stats"><span><b>${r.size}</b>/68 ${esc(UI.mythsRead)}</span><span><b>${Object.keys(g).length}</b>/11 ${esc(UI.gamesDone)}</span></div>
     <div class="cta">${last ? `<button class="btn" data-go="m${Math.min(last + (r.has(last) ? 1 : 0), 68)}">${esc(UI.cont)}</button>` : `<button class="btn" data-go="intro">${esc(UI.start)}</button>`}
-      <button class="btn ghost" data-go="nghe">🎧 Nghe sách nói</button></div>
+      ${true ? `<button class="btn ghost" data-go="nghe">🎧 Nghe sách nói</button>` : ""}</div>
   </div></section>`;
   h += courseCard();
   h += `<div class="sect">${esc(UI.contents)}</div><div class="list">`;
@@ -469,7 +469,7 @@ async function vMyth(n) {
   if (m.lock) { try { p = await dec(m.lock); } catch { view.innerHTML = head + paywall(false); return; } }
   if (location.hash !== "#m" + n) return;
   markRead(n);
-  $("#content").innerHTML = `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button></div>` + `<section class="story prose"><h3>${esc(UI.story)}</h3>${prose(p.story)}</section>
+  $("#content").innerHTML = (true ? `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button></div>` : "") + `<section class="story prose"><h3>${esc(UI.story)}</h3>${prose(p.story)}</section>
      <section class="truth prose"><h3>${esc(UI.truth)} ${n}</h3>${prose(p.body)}</section>
      <div class="pager">${n > 1 ? `<button class="btn ghost" data-go="m${n - 1}">← ${esc(UI.prev)}</button>` : ""}
      ${last ? `<button class="btn gold" data-go="g${ci + 1}">${esc(UI.play)}</button>` : `<button class="btn" data-go="m${n + 1}">${esc(UI.next)} →</button>`}</div>`;
@@ -480,7 +480,7 @@ async function vPlain(which) {
   const head = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>${esc(title)}</h2></div>`;
   if (which === "outro" && !unlocked()) { view.innerHTML = head + paywall(false); return; }
   const text = which === "intro" ? BOOK.intro : BOOK.outro;
-  view.innerHTML = head + `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button></div>` + `<section class="prose">${prose(text)}</section>` +
+  view.innerHTML = head + (true ? `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button></div>` : "") + `<section class="prose">${prose(text)}</section>` +
     (which === "intro" ? `<div class="pager"><button class="btn" data-go="c1">${esc(UI.chapter)} I →</button></div>` : gardenCard(true) + `<div class="pager"><button class="btn ghost" data-go="home">${esc(UI.contents)}</button></div>`);
 }
 
@@ -628,61 +628,54 @@ function openLang() {
 { const n = LANGS.find(l => l[0] === curLang()); $("#langname").textContent = n ? n[1] : curLang(); }
 loadTranslate();
 
-/* ---------- sách nói (giọng đọc của máy) ---------- */
+/* ---------- sách nói: bản thu giọng đọc có sẵn (sach-noi/vi/*.mp3) ---------- */
 const Audio68 = (() => {
-  const S = window.speechSynthesis; let q = [], i = 0, playing = false, rate = store.get("rate", 1), cont = false;
+  const GOC = "sach-noi/vi/";
+  const am = new Audio(); am.preload = "none";
+  let rate = store.get("rate", 1), cont = false, cur = null;
   const bar = document.createElement("div"); bar.className = "player notranslate"; bar.hidden = true; document.body.appendChild(bar);
-  const langCode = () => { const l = curLang(); return l === "vi" ? "vi-VN" : l; };
-  const voice = () => { const L = langCode().toLowerCase(), vs = S ? S.getVoices() : []; return vs.find(v => v.lang.toLowerCase() === L) || vs.find(v => v.lang.toLowerCase().startsWith(L.split("-")[0])) || null; };
-  const label = () => { const h = location.hash.slice(1); return h === "intro" ? UI.intro : h === "outro" ? UI.outro : h.startsWith("m") ? UI.myth + " " + h.slice(1) : ""; };
+  const fileOf = h => h === "intro" ? "loi-noi-dau" : h === "outro" ? "phu-luc" : /^m\d+$/.test(h) ? "nn-" + String(+h.slice(1)).padStart(2, "0") : null;
+  const label = h => h === "intro" ? UI.intro : h === "outro" ? "Phụ lục" : UI.myth + " " + h.slice(1);
+  const nextOf = h => h === "intro" ? "m1" : /^m\d+$/.test(h) ? (+h.slice(1) < 68 ? "m" + (+h.slice(1) + 1) : "outro") : null;
+  const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
   function draw() {
-    bar.hidden = !q.length;
-    bar.innerHTML = `<span class="pl-t">🎧 ${esc(label())}<small>${Math.min(i + 1, q.length)}/${q.length}</small></span>
-      <button data-p="toggle" aria-label="${playing ? "Tạm dừng" : "Phát"}">${playing ? "⏸" : "▶"}</button>
-      <button data-p="next" aria-label="Đoạn tiếp">⏭</button>
+    bar.hidden = !cur;
+    if (!cur) return;
+    bar.innerHTML = `<span class="pl-t">🎧 ${esc(label(cur))}<small>${fmt(am.currentTime)} / ${fmt(am.duration)}</small></span>
+      <button data-p="back" aria-label="Lùi 15 giây">↺</button>
+      <button data-p="toggle" aria-label="${am.paused ? "Phát" : "Tạm dừng"}">${am.paused ? "▶" : "⏸"}</button>
+      <button data-p="next" aria-label="Bài tiếp">⏭</button>
       <button data-p="rate" aria-label="Tốc độ">${rate}x</button>
       <button data-p="stop" aria-label="Tắt">✕</button>`;
-    bar.querySelectorAll("[data-p]").forEach(b => b.onclick = () => ({ toggle, next: () => { S.cancel(); i++; say(); }, rate: () => { rate = rate >= 1.5 ? 0.75 : +(rate + 0.25).toFixed(2); store.set("rate", rate); S.cancel(); say(); }, stop: () => { cont = false; stop(); } })[b.dataset.p]());
+    bar.querySelectorAll("[data-p]").forEach(b => b.onclick = () => ({
+      back: () => { am.currentTime = Math.max(0, am.currentTime - 15); },
+      toggle: () => { am.paused ? am.play().catch(() => {}) : am.pause(); },
+      next: () => advance(),
+      rate: () => { rate = rate >= 1.5 ? 0.75 : +(rate + 0.25).toFixed(2); store.set("rate", rate); am.playbackRate = rate; draw(); },
+      stop: () => halt(),
+    })[b.dataset.p]());
   }
-  function collect() {
-    const els = [...view.querySelectorAll(".mhead .mythline, .mhead .truthline, .prose h3, .prose h4, .prose p:not(.cap), .prose li, .poem")].filter(e => !e.closest(".poem") || e.classList.contains("poem"));
-    const out = [];
-    els.forEach(e => { const t = e.innerText.replace(/\s+/g, " ").trim(); if (!t) return;
-      // câu dài thì cắt theo dấu câu để máy đọc không bị ngắt giữa chừng
-      const parts = t.length > 260 ? t.match(/[^.!?…;:]+[.!?…;:]*\s*/g) || [t] : [t]; let buf = "";
-      parts.forEach(p => { if ((buf + p).length > 260 && buf) { out.push([e, buf.trim()]); buf = ""; } buf += p; }); if (buf.trim()) out.push([e, buf.trim()]); });
-    return out;
+  let tick = 0; am.addEventListener("timeupdate", () => { const n = Date.now(); if (n - tick > 900) { tick = n; const s = bar.querySelector(".pl-t small"); if (s) s.textContent = fmt(am.currentTime) + " / " + fmt(am.duration); } });
+  am.addEventListener("play", draw); am.addEventListener("pause", draw);
+  am.addEventListener("ended", () => advance());
+  am.addEventListener("error", () => { if (!cur) return; toast("Bài này chưa có bản thu, chuyển sang bài kế."); setTimeout(advance, 1200); });
+  function play(h) {
+    const f = fileOf(h); if (!f) return;
+    cur = h; am.src = GOC + f + ".mp3"; am.playbackRate = rate;
+    am.play().catch(() => {}); draw();
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: label(h), artist: "Chuyên gia Betibuti", album: "68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ" }); } catch {} }
   }
-  function mark() { view.querySelectorAll(".reading").forEach(e => e.classList.remove("reading")); const it = q[i]; if (it) { it[0].classList.add("reading"); it[0].scrollIntoView({ block: "center", behavior: "smooth" }); } }
-  function say() {
-    if (i >= q.length) return finished();
-    playing = true; mark(); draw();
-    const u = new SpeechSynthesisUtterance(q[i][1]); u.lang = langCode(); const v = voice(); if (v) u.voice = v; u.rate = rate;
-    const my = i; u.onend = () => { if (playing && my === i) { i++; say(); } }; u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled") { i++; say(); } };
-    S.speak(u);
+  function advance() {
+    const nx = cur && nextOf(cur);
+    if (!nx) return halt();
+    // đổi trang theo bài đang nghe, giữ tiếng phát liên tục
+    cont = true; A.auto = true;
+    if (location.hash.slice(1) === cur) location.hash = nx;
+    play(nx);
   }
-  function finished() {
-    playing = false; view.querySelectorAll(".reading").forEach(e => e.classList.remove("reading"));
-    const h = location.hash.slice(1); let nx = null;
-    if (h === "intro") nx = "m1"; else if (/^m\d+$/.test(h)) nx = +h.slice(1) < 68 ? "m" + (+h.slice(1) + 1) : "outro";
-    if (nx) { cont = true; A.auto = true; location.hash = nx; } else { cont = false; q = []; draw(); }
-  }
-  function toggle() { if (!S) return; if (playing) { playing = false; S.cancel(); draw(); } else say(); }
-  function stop() { if (S) S.cancel(); playing = false; q = []; i = 0; view.querySelectorAll(".reading").forEach(e => e.classList.remove("reading")); draw(); }
-  function start() {
-    if (!S) { toast("Máy này chưa hỗ trợ đọc thành tiếng."); return; }
-    S.cancel(); q = collect(); i = 0; cont = true;
-    if (!voice()) toast(curLang() === "vi" ? "Máy chưa có giọng đọc tiếng Việt, có thể đọc bằng giọng khác. Cài thêm giọng Việt trong Cài đặt của máy." : "Máy chưa có giọng đọc cho ngôn ngữ này.");
-    say();
-  }
-  function resumeAfterNav() {
-    // đợi trang mới (và bản dịch nếu có) hiện ra rồi đọc tiếp
-    const wait = curLang() === "vi" ? 700 : 2200; let tries = 0;
-    const go = () => { if (!view.querySelector(".prose p")) { if (++tries < 20) return setTimeout(go, 300); } q = collect(); i = 0; if (q.length) say(); };
-    setTimeout(go, wait);
-  }
-  if (S && S.onvoiceschanged !== undefined) S.onvoiceschanged = () => {};
-  const A = { start, stop, halt: () => { cont = false; stop(); }, resumeAfterNav, auto: false };
+  function halt() { cont = false; am.pause(); am.removeAttribute("src"); cur = null; draw(); }
+  function start() { const h = location.hash.slice(1); if (fileOf(h)) play(h); }
+  const A = { start, stop: halt, halt: () => {}, resumeAfterNav: () => {}, auto: false };
   return A;
 })();
 
