@@ -628,54 +628,97 @@ function openLang() {
 { const n = LANGS.find(l => l[0] === curLang()); $("#langname").textContent = n ? n[1] : curLang(); }
 loadTranslate();
 
-/* ---------- sách nói: bản thu giọng đọc có sẵn (sach-noi/vi/*.mp3) ---------- */
+/* ---------- sách nói ----------
+   Tiếng Việt: phát bản thu có sẵn (sach-noi/vi/*.mp3).
+   Ngôn ngữ khác: giọng đọc của máy, chọn giọng đúng ngôn ngữ đang dịch, đọc chữ đã dịch trên trang. */
 const Audio68 = (() => {
-  const GOC = "sach-noi/vi/";
+  const GOC = "sach-noi/vi/", S = window.speechSynthesis;
   const am = new Audio(); am.preload = "none";
-  let rate = store.get("rate", 1), cont = false, cur = null;
+  let rate = store.get("rate", 1), cur = null, mode = "mp3", q = [], qi = 0, speaking = false;
   const bar = document.createElement("div"); bar.className = "player notranslate"; bar.hidden = true; document.body.appendChild(bar);
+  const isVi = () => curLang() === "vi";
   const fileOf = h => h === "intro" ? "loi-noi-dau" : h === "outro" ? "phu-luc" : /^m\d+$/.test(h) ? "nn-" + String(+h.slice(1)).padStart(2, "0") : null;
-  const label = h => h === "intro" ? UI.intro : h === "outro" ? "Phụ lục" : UI.myth + " " + h.slice(1);
+  const label = h => h === "intro" ? UI.intro : h === "outro" ? (mode === "mp3" ? "Phụ lục" : UI.outro) : UI.myth + " " + h.slice(1);
   const nextOf = h => h === "intro" ? "m1" : /^m\d+$/.test(h) ? (+h.slice(1) < 68 ? "m" + (+h.slice(1) + 1) : "outro") : null;
   const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const paused = () => mode === "mp3" ? am.paused : !speaking;
+  const prog = () => mode === "mp3" ? fmt(am.currentTime) + " / " + fmt(am.duration) : Math.min(qi + 1, q.length) + "/" + q.length;
+  // giọng máy: ưu tiên đúng mã vùng, rồi cùng ngôn ngữ, ưu tiên giọng chất lượng cao
+  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH" })[curLang()] || curLang();
+  function voice() {
+    if (!S) return null; const L = ttsLang().toLowerCase(), base = L.split("-")[0], vs = S.getVoices();
+    const ok = vs.filter(v => v.lang.toLowerCase().replace("_", "-") === L).concat(vs.filter(v => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base || (base === "tl" && /^fil/i.test(v.lang))));
+    const good = ok.find(v => /premium|enhanced|natural|neural|google/i.test(v.name)); return good || ok[0] || null;
+  }
   function draw() {
-    bar.hidden = !cur;
-    if (!cur) return;
-    bar.innerHTML = `<span class="pl-t">🎧 ${esc(label(cur))}<small>${fmt(am.currentTime)} / ${fmt(am.duration)}</small></span>
-      <button data-p="back" aria-label="Lùi 15 giây">↺</button>
-      <button data-p="toggle" aria-label="${am.paused ? "Phát" : "Tạm dừng"}">${am.paused ? "▶" : "⏸"}</button>
+    bar.hidden = !cur; if (!cur) return;
+    bar.innerHTML = `<span class="pl-t">🎧 ${esc(label(cur))}<small>${prog()}</small></span>
+      ${mode === "mp3" ? `<button data-p="back" aria-label="Lùi 15 giây">↺</button>` : ""}
+      <button data-p="toggle" aria-label="${paused() ? "Phát" : "Tạm dừng"}">${paused() ? "▶" : "⏸"}</button>
       <button data-p="next" aria-label="Bài tiếp">⏭</button>
       <button data-p="rate" aria-label="Tốc độ">${rate}x</button>
       <button data-p="stop" aria-label="Tắt">✕</button>`;
     bar.querySelectorAll("[data-p]").forEach(b => b.onclick = () => ({
       back: () => { am.currentTime = Math.max(0, am.currentTime - 15); },
-      toggle: () => { am.paused ? am.play().catch(() => {}) : am.pause(); },
+      toggle: () => { if (mode === "mp3") { am.paused ? am.play().catch(() => {}) : am.pause(); } else if (speaking) { speaking = false; S.cancel(); draw(); } else say(); },
       next: () => advance(),
-      rate: () => { rate = rate >= 1.5 ? 0.75 : +(rate + 0.25).toFixed(2); store.set("rate", rate); am.playbackRate = rate; draw(); },
+      rate: () => { rate = rate >= 1.5 ? 0.75 : +(rate + 0.25).toFixed(2); store.set("rate", rate); if (mode === "mp3") am.playbackRate = rate; else if (speaking) { S.cancel(); say(); } draw(); },
       stop: () => halt(),
     })[b.dataset.p]());
   }
-  let tick = 0; am.addEventListener("timeupdate", () => { const n = Date.now(); if (n - tick > 900) { tick = n; const s = bar.querySelector(".pl-t small"); if (s) s.textContent = fmt(am.currentTime) + " / " + fmt(am.duration); } });
+  /* --- mp3 --- */
+  let tick = 0; am.addEventListener("timeupdate", () => { const n = Date.now(); if (n - tick > 900) { tick = n; const s = bar.querySelector(".pl-t small"); if (s) s.textContent = prog(); } });
   am.addEventListener("play", draw); am.addEventListener("pause", draw);
   am.addEventListener("ended", () => advance());
-  am.addEventListener("error", () => { if (!cur) return; toast("Bài này chưa có bản thu, chuyển sang bài kế."); setTimeout(advance, 1200); });
-  function play(h) {
-    const f = fileOf(h); if (!f) return;
-    cur = h; am.src = GOC + f + ".mp3"; am.playbackRate = rate;
-    am.play().catch(() => {}); draw();
-    if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: label(h), artist: "Chuyên gia Betibuti", album: "68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ" }); } catch {} }
+  am.addEventListener("error", () => { if (!cur || mode !== "mp3" || !am.getAttribute("src")) return; toast("Bài này chưa có bản thu, chuyển sang bài kế."); setTimeout(advance, 1200); });
+  /* --- giọng máy --- */
+  function collect() {
+    const out = [];
+    view.querySelectorAll(".mhead .mythline, .mhead .truthline, .prose h3, .prose h4, .prose p:not(.cap), .prose li, .poem").forEach(e => {
+      if (e.closest(".poem") && !e.classList.contains("poem")) return;
+      const t = e.innerText.replace(/\s+/g, " ").trim(); if (!t) return;
+      const parts = t.length > 220 ? t.match(/[^.!?。！？;:]+[.!?。！？;:]*\s*/g) || [t] : [t]; let buf = "";
+      parts.forEach(x => { if ((buf + x).length > 220 && buf) { out.push([e, buf.trim()]); buf = ""; } buf += x; }); if (buf.trim()) out.push([e, buf.trim()]);
+    });
+    return out;
+  }
+  function mark() { view.querySelectorAll(".reading").forEach(e => e.classList.remove("reading")); const it = q[qi]; if (it) { it[0].classList.add("reading"); it[0].scrollIntoView({ block: "center", behavior: "smooth" }); } }
+  function say() {
+    if (qi >= q.length) { speaking = false; return advance(); }
+    speaking = true; mark(); draw();
+    const u = new SpeechSynthesisUtterance(q[qi][1]); u.lang = ttsLang(); const v = voice(); if (v) u.voice = v; u.rate = rate;
+    const my = qi; u.onend = () => { if (speaking && my === qi) { qi++; say(); } }; u.onerror = e => { if (e.error !== "interrupted" && e.error !== "canceled" && speaking && my === qi) { qi++; say(); } };
+    S.speak(u);
+  }
+  function ttsStart(wait) {
+    // đợi trang hiện ra và Google Dịch dịch xong rồi mới đọc
+    let tries = 0;
+    const go = () => { const p = view.querySelector(".prose p"); const ready = p && !/[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(p.innerText);
+      if ((!p || !ready) && ++tries < 20) return setTimeout(go, 400); q = collect(); qi = 0; if (q.length) say(); else advance(); };
+    setTimeout(go, wait);
+  }
+  /* --- chung --- */
+  function play(h, wait) {
+    cur = h; mode = isVi() ? "mp3" : "tts";
+    if (mode === "mp3") { const f = fileOf(h); am.src = GOC + f + ".mp3"; am.playbackRate = rate; am.play().catch(() => {}); }
+    else { if (!S) { toast("Máy này chưa hỗ trợ đọc thành tiếng."); return halt(); } S.cancel(); if (!voice()) toast("Máy chưa có giọng đọc cho ngôn ngữ này, sẽ đọc bằng giọng mặc định. Có thể tải thêm giọng trong Cài đặt của máy."); ttsStart(wait || 0); }
+    draw();
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: label(h), artist: "Chuyên gia Betibuti", album: "68 Milk Myths" }); } catch {} }
   }
   function advance() {
     const nx = cur && nextOf(cur);
+    if (S) S.cancel(); speaking = false;
     if (!nx) return halt();
-    // đổi trang theo bài đang nghe, giữ tiếng phát liên tục
-    cont = true; A.auto = true;
-    if (location.hash.slice(1) === cur) location.hash = nx;
-    play(nx);
+    const follow = location.hash.slice(1) === cur;
+    if (follow) { A.auto = true; location.hash = nx; }
+    // giọng máy đọc chữ trên trang nên phải theo trang; bản thu thì phát luôn
+    if (mode === "tts" && !follow) return halt();
+    play(nx, 900);
   }
-  function halt() { cont = false; am.pause(); am.removeAttribute("src"); cur = null; draw(); }
-  function start() { const h = location.hash.slice(1); if (fileOf(h)) play(h); }
-  const A = { start, stop: halt, halt: () => {}, resumeAfterNav: () => {}, auto: false };
+  function halt() { speaking = false; if (S) S.cancel(); am.pause(); am.removeAttribute("src"); cur = null; view.querySelectorAll(".reading").forEach(e => e.classList.remove("reading")); draw(); }
+  function start() { const h = location.hash.slice(1); if (fileOf(h)) play(h, 0); }
+  const A = { start, stop: halt, halt: () => { if (mode === "tts") halt(); }, resumeAfterNav: () => {}, auto: false };
+  if (S && "onvoiceschanged" in S) S.onvoiceschanged = () => {};
   return A;
 })();
 
