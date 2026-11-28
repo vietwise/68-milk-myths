@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bài giảng Chuyên gia Betibuti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--td:"Quicksand","Nunito",system-ui,sans-serif;--chu:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--kem:#E9FEFE;--the:#fff;--den:#111;--xam:#4F5B5E;--xanh:#0B7FA6;--xanhn:#D0FCFC;--hong:#EB5CAC;--hongn:#FDE8F3;--vien:#BDEFF2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kem);color:var(--den);font:16px/1.55 var(--chu)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.dau{background:linear-gradient(150deg,#D0FCFC,#FDE8F3);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}
+.dau .ic{font-size:40px;flex:none}
+h1{font:600 20px/1.3 var(--td);margin:0;color:#B0307A}
+.dau p{margin:4px 0 0;font-size:14px;color:var(--xam)}
+.ds{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.pl{background:var(--the);border:1px solid var(--vien);border-radius:18px;overflow:hidden}
+.pl button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:14px}
+.pl button:focus-visible{outline:3px solid var(--xanh);outline-offset:-3px}
+.so{flex:none;width:44px;height:44px;border-radius:14px;background:var(--hongn);display:flex;align-items:center;justify-content:center;font:600 18px var(--td);color:#B0307A}
+.pl b{display:block;font:600 16px/1.35 var(--td)}
+.pl small{display:block;font-size:13px;color:var(--xam)}
+.mui{margin-left:auto;color:var(--xanh);font-size:20px;transition:transform .2s}
+.pl.mo .mui{transform:rotate(90deg)}
+.khung{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ngoai{display:block;padding:10px 14px;font-size:14px;color:var(--xanh);text-decoration:none;font-weight:600}
+.ghichu{font-size:13px;color:var(--xam);margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="dau"><span class="ic">🎓</span><div><h1 id="tde">Bài giảng Chuyên gia Betibuti</h1><p id="phu">Thạc sĩ Lê Nhất Phương Hồng · các playlist bài giảng về nuôi con bằng sữa mẹ</p></div></div>
+<div class="ds" id="ds"></div>
+<p class="ghichu" id="gc">Video phát từ YouTube. Bấm vào một playlist để xem ngay trong app.</p>
+</main>
+<script>
+(function(){
+// Thêm hoặc đổi playlist: sửa danh sách này (id lấy từ đường link ...list=ID). ten để trống thì hiện "Playlist số N".
+var PL=[
+ {id:'PLvAS0KC14Qm7UvUFm0mW34Y2pK3rNxF6x',ten:''},
+ {id:'PLvAS0KC14Qm4y3LU6e-PiPocI4dCOqh_w',ten:''},
+ {id:'PLvAS0KC14Qm7JI9_C_9L-z5XaYe8YPBjM',ten:''},
+ {id:'PLvAS0KC14Qm6l2F_e0RJzwAZDDQ9vKbE0',ten:''},
+ {id:'PLvAS0KC14Qm75AReGRLUVSbgrJLPDbtMg',ten:''},
+ {id:'PLvAS0KC14Qm5ULDCjYkTyvd2lRTVYPkcD',ten:''}
+];
+var en=false;try{en=localStorage.getItem('bbt-ngon-ngu')==='en'}catch(e){}
+var T=en?{tde:'Betibuti Expert Lectures',phu:'MA Lê Nhất Phương Hồng · lecture playlists on breastfeeding (in Vietnamese)',pl:'Playlist',bam:'Tap to watch in the app',yt:'Open on YouTube ↗',gc:'Videos play from YouTube. Tap a playlist to watch it in the app.'}
+ :{tde:'Bài giảng Chuyên gia Betibuti',phu:'Thạc sĩ Lê Nhất Phương Hồng · các playlist bài giảng về nuôi con bằng sữa mẹ',pl:'Playlist',bam:'Bấm để xem ngay trong app',yt:'Mở trên YouTube ↗',gc:'Video phát từ YouTube. Bấm vào một playlist để xem ngay trong app.'};
+document.documentElement.lang=en?'en':'vi';
+['tde','phu','gc'].forEach(function(k){document.getElementById(k).textContent=T[k]});
+var ds=document.getElementById('ds');
+PL.forEach(function(p,i){
+  if(!/^[A-Za-z0-9_-]{10,64}$/.test(p.id))return;
+  var o=document.createElement('div');o.className='pl';
+  var b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded','false');
+  b.innerHTML='<span class="so">'+(i+1)+'</span><span><b></b><small></small></span><span class="mui">›</span>';
+  b.querySelector('b').textContent=p.ten||(T.pl+' '+(i+1));b.querySelector('small').textContent=T.bam;
+  o.appendChild(b);ds.appendChild(o);
+  b.onclick=function(){
+    var mo=o.classList.toggle('mo');b.setAttribute('aria-expanded',mo);
+    var k=o.querySelector('.khung'),a=o.querySelector('.ngoai');
+    if(mo&&!k){k=document.createElement('div');k.className='khung';
+      var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/videoseries?list='+p.id+'&rel=0';f.title=b.querySelector('b').textContent;
+      f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';k.appendChild(f);
+      a=document.createElement('a');a.className='ngoai';a.href='https://www.youtube.com/playlist?list='+p.id;a.target='_blank';a.rel='noopener';a.textContent=T.yt;
+      o.appendChild(k);o.appendChild(a)}
+    else if(k){k.hidden=!mo;a.hidden=!mo}
+  };
+});
+})();
+</script>
+</body>
+</html>
