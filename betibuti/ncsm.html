@@ -203,6 +203,7 @@ body.exe .dau .phu{color:var(--kim)}
 .nhanh2{display:flex;gap:6px;flex-wrap:wrap}.nhanh2 span{font-size:13px;background:var(--nen);border-radius:999px;padding:4px 10px}
 .code .icdong span{background:var(--nen)}.code .icdong small{color:var(--chu2)}
 .buoc small.goiy{font-weight:400;font-family:var(--f-chu)}
+.ghim{height:1.15em;width:auto;vertical-align:-.22em;display:inline-block}
 </style>
 
 <div id="app">
@@ -255,8 +256,8 @@ body.exe .dau .phu{color:var(--kim)}
 
   <!-- Thẻ đồng ý: hiện khi chưa chia sẻ -->
   <section class="the dongy" id="theDongY" aria-labelledby="tdDongY">
-    <h2 id="tdDongY">📍 Hiện lên bản đồ Mẹ sữa</h2>
-    <div class="icdong" aria-hidden="true"><span>📍<small>~1 km</small></span><span>🔒<small>Chưa đồng ý, không lưu</small></span><span>🙈<small>Ẩn lúc nào cũng được</small></span></div>
+    <h2 id="tdDongY"><img class="ghim" src="icon-ncsm.webp" alt=""> Hiện lên bản đồ Mẹ sữa</h2>
+    <div class="icdong" aria-hidden="true"><span><img class="ghim" src="icon-ncsm.webp" alt=""><small>~1 km</small></span><span>🔒<small>Chưa đồng ý, không lưu</small></span><span>🙈<small>Ẩn lúc nào cũng được</small></span></div>
     <ul class="doc">
       <li>Chỉ hiện <b>vị trí gần đúng</b>, làm tròn khoảng 1 km. Không ai thấy địa chỉ nhà bạn.</li>
       <li>Ai mở bản đồ trong app Betibuti sẽ thấy tên gọi bạn chọn, lời nhắn và cách liên hệ (nếu bạn ghi).</li>
@@ -273,7 +274,7 @@ body.exe .dau .phu{color:var(--kim)}
 
   <!-- Tìm người hỗ trợ gần mà không chia sẻ -->
   <section class="the" id="theTim" hidden aria-labelledby="tdTim">
-    <h2 id="tdTim">📍 Bạn ở gần đâu?</h2>
+    <h2 id="tdTim"><img class="ghim" src="icon-ncsm.webp" alt=""> Bạn ở gần đâu?</h2>
     <p class="goiy doc">Vị trí này chỉ dùng trên máy bạn để tìm người gần nhất, không gửi đi đâu cả.</p>
     <div class="hang">
       <button type="button" class="nut vien nho" id="btnGPSTim">Lấy vị trí của tôi</button>
@@ -352,7 +353,7 @@ body.exe .dau .phu{color:var(--kim)}
 
 
   <section aria-labelledby="tdBanDo" style="display:flex;flex-direction:column;gap:8px">
-    <h2 id="tdBanDo">🗺️ Bản đồ chung</h2><button type="button" class="nut vienhong nho" id="btnLenBanDo" hidden style="margin:0 0 10px">📍 Hiện tôi lên bản đồ</button>
+    <h2 id="tdBanDo">🗺️ Bản đồ chung</h2><button type="button" class="nut vienhong nho" id="btnLenBanDo" hidden style="margin:0 0 10px"><img class="ghim" src="icon-ncsm.webp" alt=""> Hiện tôi lên bản đồ</button>
     <div class="chuthich">
       <span><i class="cham can"></i>Cần hỗ trợ <b id="demCan">0</b></span>
       <span><i class="cham me"></i>Sẵn lòng <b id="demMe">0</b></span>
@@ -435,7 +436,7 @@ body.exe .dau .phu{color:var(--kim)}
       <h2 id="tdBC">📣 Báo một vi phạm</h2>
       <div class="nhanh2"><span>⏱️ 2 phút</span><span>🕶️ Ẩn danh</span><span>🔒 Ảnh được xóa vị trí</span></div>
 
-      <div class="buoc"><span>1</span>📍 Thấy ở đâu?</div>
+      <div class="buoc"><span>1</span><img class="ghim" src="icon-ncsm.webp" alt=""> Thấy ở đâu?</div>
       <select id="bcKenh" aria-label="Bạn thấy ở đâu">
         <option value="">Chọn nơi bạn thấy</option>
         <option>Bệnh viện, phòng khám, trạm y tế</option>
