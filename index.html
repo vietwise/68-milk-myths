@@ -411,6 +411,9 @@ function gardenCard(big) {
     <p>Mời bạn ghé <strong>Vườn Game-học</strong> của Vietwise: thêm nhiều trò chơi giúp cả nhà học điều hay mỗi ngày.</p>
     <div class="cta"><a class="btn gold" href="${esc(href)}" target="_blank" rel="noopener">Vào Vườn Game-học</a></div></div>`;
 }
+const bookCard = () => `<div class="course slim"><b>Nói có sách, mách có chứng</b>
+    <p>Mua sách bản in của <strong>NXB Phụ Nữ Việt Nam</strong> để bảo chứng cho kiến thức của bạn.</p>
+    <div class="cta"><a class="btn gold" href="https://betibuti.com" target="_blank" rel="noopener">Vào cửa hàng sách</a></div></div>`;
 const courseCard = () => Object.keys(games()).length >= 11 ? gardenCard(true) : "";
 function vHome() {
   const r = readSet(), g = games(), last = store.get("last", 0);
@@ -436,7 +439,7 @@ function vHome() {
       <span class="side">${locked ? LOCK : starsHtml(gs)}<span>${done}/${c.myths.length}</span></span></button>`;
   });
   h += `<button class="row" data-go="outro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.outro)}</b><small>${esc(UI.outroSub)}</small></span><span class="side">${unlocked() ? "" : LOCK}</span></button></div>`;
-  h += `${gardenCard(false)}<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise</p>`;
+  h += `${gardenCard(false)}${bookCard()}<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise</p>`;
   return h;
 }
 function paywall(compact) {

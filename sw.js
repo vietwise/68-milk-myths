@@ -1,4 +1,4 @@
-const C = "mm68-v10", A = "mm68-audio";
+const C = "mm68-v11", A = "mm68-audio";
 const CORE = ["./", "index.html", "book.json", "config.json", "mevabe.jpg", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== A).map(k => caches.delete(k)))).then(() => self.clients.claim())));
