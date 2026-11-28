@@ -236,6 +236,10 @@ body{top:0!important;position:static!important}
 .player .pl-t small{margin-left:8px;font-weight:500;color:var(--muted)}
 .player button{flex:none;min-width:40px;height:40px;border-radius:999px;border:0;background:var(--pink-soft);color:var(--pink-ink);font-size:16px;font-weight:700}
 body:has(.player:not([hidden])) main{padding-bottom:80px}
+/* tiếng Ả Rập: chữ phải sang trái, mũi tên và gạch đầu dòng lật theo */
+body.rtl #view{text-align:right}
+body.rtl #view .prose ul{padding-right:1.2em;padding-left:0}
+body.rtl #view .crumb,body.rtl #view .chead{text-align:right}
 
 </style>
 </head>
@@ -627,6 +631,8 @@ function openLang() {
 }
 { const n = LANGS.find(l => l[0] === curLang()); $("#langname").textContent = n ? n[1] : curLang(); }
 loadTranslate();
+// ngôn ngữ viết từ phải sang trái (Ả Rập…): lật chiều phần nội dung sách
+if (["ar", "fa", "he", "ur"].includes(curLang())) { view.dir = "rtl"; view.lang = curLang(); document.body.classList.add("rtl"); }
 
 /* ---------- sách nói ----------
    Tiếng Việt: phát bản thu có sẵn (sach-noi/vi/*.mp3).
@@ -644,7 +650,7 @@ const Audio68 = (() => {
   const paused = () => mode === "mp3" ? am.paused : !speaking;
   const prog = () => mode === "mp3" ? fmt(am.currentTime) + " / " + fmt(am.duration) : Math.min(qi + 1, q.length) + "/" + q.length;
   // giọng máy: ưu tiên đúng mã vùng, rồi cùng ngôn ngữ, ưu tiên giọng chất lượng cao
-  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH" })[curLang()] || curLang();
+  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH", ar: "ar-SA" })[curLang()] || curLang();
   function voice() {
     if (!S) return null; const L = ttsLang().toLowerCase(), base = L.split("-")[0], vs = S.getVoices();
     const ok = vs.filter(v => v.lang.toLowerCase().replace("_", "-") === L).concat(vs.filter(v => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base || (base === "tl" && /^fil/i.test(v.lang))));
@@ -677,7 +683,7 @@ const Audio68 = (() => {
     view.querySelectorAll(".mhead .mythline, .mhead .truthline, .prose h3, .prose h4, .prose p:not(.cap), .prose li, .poem").forEach(e => {
       if (e.closest(".poem") && !e.classList.contains("poem")) return;
       const t = e.innerText.replace(/\s+/g, " ").trim(); if (!t) return;
-      const parts = t.length > 220 ? t.match(/[^.!?。！？;:]+[.!?。！？;:]*\s*/g) || [t] : [t]; let buf = "";
+      const parts = t.length > 220 ? t.match(/[^.!?。！？;:؟؛]+[.!?。！？;:؟؛]*\s*/g) || [t] : [t]; let buf = "";
       parts.forEach(x => { if ((buf + x).length > 220 && buf) { out.push([e, buf.trim()]); buf = ""; } buf += x; }); if (buf.trim()) out.push([e, buf.trim()]);
     });
     return out;
