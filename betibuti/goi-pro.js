@@ -18,13 +18,13 @@ var GOI=[{t:6,gia:'660.000đ',ten:'Gói 6 tháng'},{t:12,gia:'990.000đ',ten:'G�
 function bangGoi(){return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">'+GOI.map(function(g){return '<div style="border:1.5px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:var(--the)"><b style="display:block;font-size:15px">'+g.ten+'</b><span style="display:block;font:600 20px/1.3 var(--f-tieude);color:var(--hongd);margin-top:4px">'+g.gia+'</span></div>'}).join('')+'</div>'}
 function conGio(){return Math.ceil(conThu()/3600e3)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var CAN=['ngonhan','ca','ncsm','huychuong'];
+var CAN=['ngonhan','ca','ncsm'];
 function canPro(h){var p=h.split('/')[0];return CAN.indexOf(p)>=0}
 function trang(){
   var l=lic(),het=l&&!coMa(),thu=conThu()>0;
   var app=document.getElementById('app');
   app.innerHTML=(window.BB?BB.dau():'')+
-  '<div class="the chao"><h2>💎 Pro Sữa Mẹ</h2><p>Mở đủ bản Pro Sữa Mẹ: bản đồ NCSM, Khoe huy chương, toàn bộ Quạt Thần với mọi mẹ, <b>Ca của tôi</b> và <b>Gỡ ngộ nhận</b>. Sách sữa 68 Ngộ Nhận và bài giảng luôn miễn phí.</p></div>'+
+  '<div class="the chao"><h2>💎 Pro Sữa Mẹ</h2><p>Mở đủ bản Pro Sữa Mẹ: bản đồ NCSM, toàn bộ Quạt Thần với mọi mẹ, <b>Ca của tôi</b> và <b>Gỡ ngộ nhận</b>. Sách sữa 68 Ngộ Nhận, bài giảng và Khoe huy chương luôn miễn phí.</p></div>'+
   (thu&&!coMa()?'<div class="giai">Bạn đang dùng thử miễn phí, còn khoảng '+conGio()+' giờ.</div>':'')+(!thu&&!coMa()&&daThu()?'<div class="giai no">Đã hết 72 giờ dùng thử. Chọn một gói để dùng tiếp, dữ liệu và Châu Lộc của bạn vẫn giữ nguyên.</div>':'')+
   (het?'<div class="giai no">Gói Pro của bạn đã hết hạn ngày '+esc(l.han)+'. Nhập mã mới để gia hạn.</div>':'')+
   '<div class="the"><b>Nhập mã kích hoạt</b><p class="ghichu" style="margin:4px 0 8px">Mã gồm 8 ký tự do Vietwise gửi bạn, ví dụ 7K3P-Q9X2. Cần có mạng khi nhập mã.</p>'+
