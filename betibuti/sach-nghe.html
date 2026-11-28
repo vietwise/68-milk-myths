@@ -139,6 +139,8 @@ if('mediaSession' in navigator){try{navigator.mediaSession.setActionHandler('pre
 var chon=null;try{chon=localStorage.getItem('bbt-68-nghe-chon');localStorage.removeItem('bbt-68-nghe-chon')}catch(e){}
 if(chon&&VT[chon]!=null){dang=chon}
 hienDs();
+// Tệp chưa lên máy chủ thì hiện lời báo chờ tệp, không để người nghe bấm vào lỗi
+if(GOC&&window.fetch){fetch(GOC+'nn-01.mp3',{method:'HEAD',cache:'no-store'}).then(function(r){if(!r.ok){GOC='';hienDs()}}).catch(function(){})}
 if(dang&&GOC){var x=DS[VT[dang]];$('#may').hidden=false;$('#mTen').innerHTML=esc(x.ten);if(chon)phat(VT[dang],false)}
 })();
 </script>
