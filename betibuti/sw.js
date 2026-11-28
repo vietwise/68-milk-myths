@@ -1,9 +1,20 @@
-const C = "betibuti-v3";
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "du-lieu.js", "ca-cua-toi.js", "goi-pro.js", "logo-betibuti.png", "sach-doc.html", "sach-nghe.html", "68-ngo-nhan.html"]))); });
+// Betibuti SW: mở nhanh = lấy bản trong máy ngay (cache), rồi lặng lẽ tải bản mới cho lần sau.
+// Đổi số phiên bản C mỗi lần cập nhật app để máy người dùng nhận bản mới.
+const C = "betibuti-v4";
+const TRUOC = ["./", "index.html", "du-lieu.js", "ca-cua-toi.js", "goi-pro.js", "manifest.webmanifest",
+  "logo-betibuti.png", "logo-vuon-game-hoc.png", "logo-we-are-one.png", "logo-sieu-thi.png", "logo-easy.png",
+  "bia-68.jpg", "icon-192.png", "sach-doc.html", "sach-nghe.html", "68-ngo-nhan.html", "ncsm.html", "huy-chuong.html"];
+self.addEventListener("install", e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(C).then(c => Promise.all(TRUOC.map(u => c.add(new Request(u, { cache: "reload" })).catch(() => {})))));
+});
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET" || u.origin !== location.origin || e.request.headers.has("range") || u.pathname.indexOf("/sach-noi/") >= 0) return;
-  e.respondWith(fetch(new Request(e.request, { cache: "no-cache" })).then(r => { if (r.ok) { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); } return r; })
-    .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html"))));
+  e.respondWith(caches.open(C).then(c => c.match(e.request, { ignoreSearch: true }).then(cu => {
+    const moi = fetch(new Request(e.request, { cache: "no-cache" })).then(r => { if (r.ok && r.type === "basic") c.put(e.request, r.clone()); return r; });
+    if (cu) { e.waitUntil(moi.catch(() => {})); return cu; }
+    return moi.catch(() => c.match("index.html"));
+  })));
 });
