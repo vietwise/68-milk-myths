@@ -424,6 +424,7 @@ function vHome() {
     <div class="stats"><span><b>${r.size}</b>/68 ${esc(UI.mythsRead)}</span><span><b>${Object.keys(g).length}</b>/11 ${esc(UI.gamesDone)}</span></div>
     <div class="cta">${last ? `<button class="btn" data-go="m${Math.min(last + (r.has(last) ? 1 : 0), 68)}">${esc(UI.cont)}</button>` : `<button class="btn" data-go="intro">${esc(UI.start)}</button>`}
       ${true ? `<button class="btn ghost" data-go="nghe">🎧 Nghe sách nói</button>` : ""}</div>
+    <div class="cta"><button class="btn ghost" id="dlaudio" data-act="dlaudio">${AudioDL.label()}</button></div>
   </div></section>`;
   h += courseCard();
   h += `<div class="sect">${esc(UI.contents)}</div><div class="list">`;
@@ -637,6 +638,31 @@ if (["ar", "fa", "he", "ur"].includes(curLang())) { view.dir = "rtl"; view.lang 
 /* ---------- sách nói ----------
    Tiếng Việt: phát bản thu có sẵn (sach-noi/vi/*.mp3).
    Ngôn ngữ khác: giọng đọc của máy, chọn giọng đúng ngôn ngữ đang dịch, đọc chữ đã dịch trên trang. */
+const AudioDL = (() => {
+  const C = "mm68-audio", GOC = "sach-noi/vi/", SKIP = [35, 52, 58];
+  const FILES = ["loi-noi-dau", ...Array.from({ length: 68 }, (_, i) => i + 1).filter(n => !SKIP.includes(n)).map(n => "nn-" + String(n).padStart(2, "0")), "phu-luc"];
+  let busy = false, done = 0;
+  const label = () => busy ? `⏳ Đang tải sách nói ${done}/${FILES.length}…` : store.get("audioOK", 0) ? "✓ Sách nói đã tải về máy, nghe được khi không có mạng" : "⬇️ Tải sách nói về máy (90MB, một lần)";
+  const paint = () => { const b = document.getElementById("dlaudio"); if (b) b.textContent = label(); };
+  async function run() {
+    if (busy) return;
+    if (store.get("audioOK", 0)) { toast("Sách nói đã có trên máy. Bật chế độ máy bay vẫn nghe được."); return; }
+    if (!("caches" in window)) { toast("Máy này chưa hỗ trợ tải về."); return; }
+    if (!navigator.onLine) { toast("Cần có mạng (nên dùng Wi-Fi) để tải sách nói."); return; }
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+    busy = true; done = 0; paint();
+    let fail = 0, full = false;
+    const c = await caches.open(C), q = FILES.slice();
+    const work = async () => { while (q.length && !full) { const f = q.shift(), url = new URL(GOC + f + ".mp3", location.href).href;
+      try { if (!(await c.match(url))) { const r = await fetch(url, { cache: "no-store" }); if (r.status === 200) await c.put(url, r); else fail++; } }
+      catch (e) { fail++; if (e && e.name === "QuotaExceededError") full = true; }
+      done++; paint(); } };
+    await Promise.all([work(), work(), work()]);
+    busy = false; store.set("audioOK", fail ? 0 : 1); paint();
+    toast(full ? "Máy không đủ chỗ trống để lưu sách nói." : fail ? `Còn ${fail} bài chưa tải được. Bấm lại để tải tiếp.` : "Xong! Sách nói đã lưu trên máy, nghe được cả khi không có mạng.");
+  }
+  return { label, run };
+})();
 const Audio68 = (() => {
   const GOC = "sach-noi/vi/", S = window.speechSynthesis;
   const am = new Audio(); am.preload = "none";
@@ -750,6 +776,7 @@ document.addEventListener("click", e => {
   if (b.dataset.go) return go(b.dataset.go, !!b.dataset.again);
   if (b.dataset.act === "code") openCode();
   if (b.dataset.act === "listen") Audio68.start();
+  if (b.dataset.act === "dlaudio") AudioDL.run();
 });
 $("#home").onclick = () => go("home");
 $("#langbtn").onclick = () => openLang();
