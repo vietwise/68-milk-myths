@@ -107,6 +107,22 @@ ol.nan9{list-style:none;padding:0}
 .thanh .lui{white-space:nowrap;flex:0 0 auto}
 .o-app .bt.bia img{object-fit:cover;object-position:top}
 .vgh .ve{font-size:13px;color:var(--hongd);text-decoration:none;margin-top:6px}
+.nn{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--the);border:1px solid var(--vien);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--hongd);white-space:nowrap}
+.dau .hang2 .nn{margin-left:auto}.dau .hang2 .nn+.giot{margin-left:0}
+.mang{position:fixed;inset:0;z-index:20;background:rgba(0,30,35,.45);display:flex;align-items:flex-end;justify-content:center}
+.tam{background:var(--the);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:600px){.mang{align-items:center}.tam{border-radius:22px}}
+.tam h3{margin:0 0 4px}.tam p{margin:0 0 12px;font-size:14px;color:var(--nau2)}
+.tam .chon{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--kem);border:2px solid var(--vien);border-radius:14px;padding:12px 14px;margin:8px 0;color:var(--nau);font-size:16px}
+.tam .chon[aria-pressed="true"]{border-color:#EB5CAC;background:#FDE8F3;color:#111}
+.tam .chon .co{font-size:24px}.tam .chon small{display:block;font-family:var(--f-chu);font-weight:400;color:var(--nau2);font-size:13px}
+.tam .sap{font-size:13px;color:var(--nau2);margin:10px 2px 12px}
+.nhanvi{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--hongn);color:var(--hongd)}
+.bia68{display:flex;gap:14px;align-items:center;background:linear-gradient(150deg,#D0FCFC,#FDE8F3);border-radius:20px;padding:14px;color:#111}
+.bia68 img{width:78px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.15);flex:none}
+.bia68 b{display:block;font-size:18px;color:#B0307A;line-height:1.3}.bia68 small{display:block;font-size:13px;color:#4F5B5E;line-height:1.4;margin-top:4px}
+.ba{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.dnn{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:12px;font-size:13.5px;color:var(--nau2)}
 </style>
 </head>
 <body>
@@ -120,6 +136,58 @@ function docS(){try{return JSON.parse(localStorage.getItem(KHOA))||{man:{},nn:{}
 function luuS(){try{localStorage.setItem(KHOA,JSON.stringify(S))}catch(e){}}
 var $=function(s){return document.querySelector(s)};
 var app=$('#app');
+// ---------- Ngôn ngữ của app (chung mọi mục, localStorage bbt-ngon-ngu) ----------
+var NGON_NGU=[{c:'vi',ten:'Tiếng Việt',co:'🇻🇳',phu:'Ngôn ngữ gốc của sách'},{c:'en',ten:'English',co:'🇬🇧',phu:'Sách đọc, sách nghe, mini game'}];
+var NGON=(function(){try{return localStorage.getItem('bbt-ngon-ngu')||'vi'}catch(e){return 'vi'}})();
+var TU={en:{
+ 'Có thêm em bé sinh ra được bú Mẹ.':'One more baby born and breastfed.',
+ 'Chào mẹ, chào bạn đồng hành':'Hello mothers, hello companions',
+ 'Bốn góc học và hỗ trợ nuôi con bằng sữa mẹ của Betibuti, gom trong một app. Chọn một góc để bắt đầu.':'Betibuti’s four corners for learning and support on breastfeeding, in one app. Pick one to start.',
+ 'Hãy hỏi tôi về NCSM':'Ask me about breastfeeding',
+ 'Bản đồ các mẹ sẵn lòng giúp nhau nuôi con sữa mẹ, và chỗ báo vi phạm The Code.':'A map of mothers ready to help each other breastfeed, and a place to report violations of The Code.',
+ 'Sách sữa: 68 Ngộ Nhận':'Milk book: 68 Myths',
+ 'Sách đọc, sách nghe và mini game ôn tập 68 ngộ nhận nuôi con sữa mẹ.':'Read, listen, and review the 68 breastfeeding myths with a mini game.',
+ 'Quạt Thần Betibuti':'Betibuti Magic Fan',
+ 'Vào vai tư vấn viên, mở đủ 9 nan quạt cùng từng mẹ.':'Play a breastfeeding adviser and open all 9 ribs of the fan with each mother.',
+ 'Khoe huy chương sữa mẹ':'Show off breastfeeding medals',
+ 'Bộ huy chương Hội Sữa Mẹ Betibuti: 72 giờ vàng, 6 đến 48 tháng và dài lâu.':'Betibuti breastfeeding medals: 72 golden hours, 6 to 48 months and beyond.',
+ 'Tiếng Việt':'In Vietnamese',
+ 'Ngôn ngữ':'Language',
+ 'Chọn ngôn ngữ cho app. Sách đọc, sách nghe và mini game 68 Ngộ Nhận đổi theo; các mục khác hiện vẫn bằng tiếng Việt.':'Choose the app language. The 68 Myths book, audiobook and mini game follow it; the other corners are in Vietnamese for now.',
+ 'Sắp có thêm ngôn ngữ khác.':'More languages are coming.',
+ 'Đóng':'Close',
+ '68 Ngộ Nhận & Giác Ngộ về Nuôi Con Sữa Mẹ':'68 Myths & Awakenings about Breastfeeding',
+ 'Chuyên gia Betibuti · ThS. Lê Nhất Phương Hồng · Huy chương Đồng, Sách hay Việt Nam 2016':'Betibuti expert · MSc. Lê Nhất Phương Hồng · Bronze Medal, Vietnam Good Books Award 2016',
+ 'Sách đọc':'Read the book',
+ 'Đọc trọn 68 bài trong 11 chương, có Lời tâm tình và Lời kết. Nhớ chỗ bạn đọc dở.':'All 68 parts in 11 chapters, with the opening note and closing words. Remembers where you stopped.',
+ 'Sách nghe':'Audiobook',
+ 'Nghe sách nói 70 bài, giọng đọc chuyên nghiệp. Nghe được khi khóa màn hình.':'70 recorded parts read by a professional voice. Keeps playing with the screen locked.',
+ 'Mini game ôn tập':'Review mini game',
+ 'Lật thẻ 68 ngộ nhận, nhận huy chương từng chương, tích Châu Lộc.':'Flip the 68 myth cards, earn a medal per chapter, collect Châu Lộc.',
+ 'Đang dùng:':'Language:',
+ 'Đổi ngôn ngữ':'Change language',
+ 'Bản tiếng Anh: chưa thu âm':'English: not recorded yet',
+ 'Bản tiếng Anh: tiêu đề đã dịch, toàn văn đang dịch':'English: titles translated, full text in progress',
+ 'Một game-học của':'A game-learning product by',
+ '🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn':'🌱 Vietwise Game-learning Garden · vietwise.edu.vn',
+ '📲 Cài Betibuti vào màn hình chính như một app':'📲 Add Betibuti to your home screen like an app'
+}};
+function tt(v){return NGON!=='vi'&&TU[NGON]&&TU[NGON][v]!=null?TU[NGON][v]:v}
+function tenNN(){for(var i=0;i<NGON_NGU.length;i++)if(NGON_NGU[i].c===NGON)return NGON_NGU[i];return NGON_NGU[0]}
+function nutNN(){var n=tenNN();return '<button class="nn" type="button" data-nn="1" aria-label="'+esc(tt('Ngôn ngữ'))+'">🌐 '+esc(n.ten)+' ▾</button>'}
+function moNN(){
+  var m=document.createElement('div');m.className='mang';
+  m.innerHTML='<div class="tam" role="dialog" aria-modal="true" aria-label="'+esc(tt('Ngôn ngữ'))+'"><h3>🌐 '+esc(tt('Ngôn ngữ'))+'</h3><p>'+esc(tt('Chọn ngôn ngữ cho app. Sách đọc, sách nghe và mini game 68 Ngộ Nhận đổi theo; các mục khác hiện vẫn bằng tiếng Việt.'))+'</p>'+
+   NGON_NGU.map(function(x){return '<button class="chon" data-c="'+x.c+'" aria-pressed="'+(x.c===NGON)+'"><span class="co">'+x.co+'</span><span><b>'+esc(x.ten)+'</b><small>'+esc(x.phu)+'</small></span></button>'}).join('')+
+   '<p class="sap">'+esc(tt('Sắp có thêm ngôn ngữ khác.'))+'</p><button class="nut phu" id="dongNN">'+esc(tt('Đóng'))+'</button></div>';
+  document.body.appendChild(m);
+  function dong(){m.remove()}
+  m.onclick=function(e){if(e.target===m)dong()};m.querySelector('#dongNN').onclick=dong;
+  m.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){NGON=b.dataset.c;try{localStorage.setItem('bbt-ngon-ngu',NGON)}catch(e){}document.documentElement.lang=NGON;dong();dinhTuyen()}});
+  var c=m.querySelector('[aria-pressed="true"]');if(c)c.focus();
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-nn]');if(b)moNN()});
+document.documentElement.lang=NGON;
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
 // Châu Lộc (ví chung bbt-chau-loc): tính lại từ kết quả tốt nhất mỗi màn + số ngộ nhận đã gỡ. Không đổi ra tiền.
@@ -129,9 +197,9 @@ function tongGiot(){var t=0;MAN.forEach(function(m){t+=(S.man[m.id]&&S.man[m.id]
 function soSao(d){return d>=24?3:d>=18?2:d>0?1:0}
 function chuoiSao(n){return '★★★'.slice(0,n)+'<span style="color:#C9E3E5">'+'★★★'.slice(0,3-n)+'</span>'}
 
-function vgh(){return '<div class="vgh"><span class="cua">Một game-học của</span><div class="hang"><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" aria-label="Vườn Game-học Vietwise"><img class="vg" src="logo-vuon-game-hoc.png" alt="Vietwise Vườn Game-học"></a><img class="tron" src="logo-we-are-one.png" alt="We Are One · Vietwise Easy Wellness"><img class="tron" src="logo-sieu-thi.png" alt="Siêu thị Vietwise · Kinh doanh là phụng sự"><img class="tron" src="logo-easy.png" alt="EASY · Tư vấn sữa mẹ Việt Nam"></div><a class="ve" href="https://vietwise.edu.vn" target="_blank" rel="noopener">🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn</a></div>'}
+function vgh(){return '<div class="vgh"><span class="cua">'+esc(tt('Một game-học của'))+'</span><div class="hang"><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" aria-label="Vườn Game-học Vietwise"><img class="vg" src="logo-vuon-game-hoc.png" alt="Vietwise Vườn Game-học"></a><img class="tron" src="logo-we-are-one.png" alt="We Are One · Vietwise Easy Wellness"><img class="tron" src="logo-sieu-thi.png" alt="Siêu thị Vietwise · Kinh doanh là phụng sự"><img class="tron" src="logo-easy.png" alt="EASY · Tư vấn sữa mẹ Việt Nam"></div><a class="ve" href="https://vietwise.edu.vn" target="_blank" rel="noopener">'+esc(tt('🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn'))+'</a></div>'}
 function dau(){return '<div class="thanh tren"><button class="lui" type="button" onclick="location.hash=\'\'">← Betibuti</button><b class="tde">🪭 Quạt Thần Betibuti</b><span class="giot">💎 '+tongCL()+'</span></div>'}
-function dauCong(){return '<div class="dau"><div class="banner"><img src="logo-betibuti.png" alt="Betibuti"></div><div class="hang2"><div class="phu noi" style="margin-top:0">Có thêm em bé sinh ra được bú Mẹ.</div><div class="giot">💎 '+tongCL()+'</div></div></div>'}
+function dauCong(){return '<div class="dau"><div class="banner"><img src="logo-betibuti.png" alt="Betibuti"></div><div class="hang2"><div class="phu noi" style="margin-top:0">'+esc(tt('Có thêm em bé sinh ra được bú Mẹ.'))+'</div>'+nutNN()+'<div class="giot">💎 '+tongCL()+'</div></div></div>'}
 
 // Quạt 9 nan: xong = vàng (nan đỏ 4-7-9 = tím), đang chơi = hồng
 function quat(xong,dang){
@@ -253,14 +321,14 @@ function nan9(){
 function laApp(){try{var w=window.top;return !!(w.navigator.standalone||w.matchMedia('(display-mode: standalone)').matches)}catch(e){return !!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)}}
 function cong(){
   app.innerHTML=dauCong()+
-   '<div class="the chao"><h2>Chào mẹ, chào bạn đồng hành</h2><p>Bốn góc học và hỗ trợ nuôi con bằng sữa mẹ của Betibuti, gom trong một app. Chọn một góc để bắt đầu.</p></div>'+
+   '<div class="the chao"><h2>'+esc(tt('Chào mẹ, chào bạn đồng hành'))+'</h2><p>'+esc(tt('Bốn góc học và hỗ trợ nuôi con bằng sữa mẹ của Betibuti, gom trong một app. Chọn một góc để bắt đầu.'))+'</p></div>'+
    '<div class="hub">'+
-   '<button class="o-app" data-di="ncsm"><span class="bt" style="background:#FDE8F3">🤱</span><span><b>Hãy hỏi tôi về NCSM</b><small>Bản đồ các mẹ sẵn lòng giúp nhau nuôi con sữa mẹ, và chỗ báo vi phạm The Code.</small></span><span class="mui">›</span></button>'+
-   '<button class="o-app" data-di="sach"><span class="bt bia" style="background:#FFFBD6"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ"></span><span><b>Sách sữa: 68 Ngộ Nhận</b><small>Đọc trọn nhiều ngôn ngữ, nghe sách nói, chơi mini game ôn bài.</small></span><span class="mui">›</span></button>'+
-   '<button class="o-app" data-di="quat"><span class="bt" style="background:var(--hongn)">🪭</span><span><b>Quạt Thần Betibuti</b><small>Vào vai tư vấn viên, mở đủ 9 nan quạt cùng từng mẹ.</small></span><span class="mui">›</span></button>'+
-   '<button class="o-app" data-di="huychuong"><span class="bt" style="background:#FFF6D6">🏅</span><span><b>Khoe huy chương sữa mẹ</b><small>Bộ huy chương Hội Sữa Mẹ Betibuti: 72 giờ vàng, 6 đến 48 tháng và dài lâu.</small></span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="ncsm"><span class="bt" style="background:#FDE8F3">🤱</span><span><b>'+esc(tt('Hãy hỏi tôi về NCSM'))+'</b><small>'+esc(tt('Bản đồ các mẹ sẵn lòng giúp nhau nuôi con sữa mẹ, và chỗ báo vi phạm The Code.'))+'</small>'+(NGON!=='vi'?'<span class="nhanvi">'+esc(tt('Tiếng Việt'))+'</span>':'')+'</span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="68"><span class="bt bia" style="background:#FFFBD6"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ"></span><span><b>'+esc(tt('Sách sữa: 68 Ngộ Nhận'))+'</b><small>'+esc(tt('Sách đọc, sách nghe và mini game ôn tập 68 ngộ nhận nuôi con sữa mẹ.'))+'</small></span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="quat"><span class="bt" style="background:var(--hongn)">🪭</span><span><b>'+esc(tt('Quạt Thần Betibuti'))+'</b><small>'+esc(tt('Vào vai tư vấn viên, mở đủ 9 nan quạt cùng từng mẹ.'))+'</small>'+(NGON!=='vi'?'<span class="nhanvi">'+esc(tt('Tiếng Việt'))+'</span>':'')+'</span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="huychuong"><span class="bt" style="background:#FFF6D6">🏅</span><span><b>'+esc(tt('Khoe huy chương sữa mẹ'))+'</b><small>'+esc(tt('Bộ huy chương Hội Sữa Mẹ Betibuti: 72 giờ vàng, 6 đến 48 tháng và dài lâu.'))+'</small>'+(NGON!=='vi'?'<span class="nhanvi">'+esc(tt('Tiếng Việt'))+'</span>':'')+'</span><span class="mui">›</span></button>'+
    '</div>'+
-   (laApp()?'':'<details class="cai"><summary><b>📲 Cài Betibuti vào màn hình chính như một app</b></summary>'+
+   (laApp()?'':'<details class="cai"><summary><b>'+esc(tt('📲 Cài Betibuti vào màn hình chính như một app'))+'</b></summary>'+
      '<p class="cai-nhom">📱 iPhone, iPad (dùng Safari)</p><ol><li>Mở trang này bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên chỉ lên) ở thanh dưới màn hình.</li><li>Kéo xuống, chọn <b>Thêm vào MH chính</b>.</li><li>Bấm <b>Thêm</b>. Biểu tượng Betibuti hiện trên màn hình chính.</li></ol>'+
      '<p class="cai-nhom">🤖 Android (dùng Chrome)</p><ol><li>Mở trang này bằng <b>Chrome</b>.</li><li>Bấm <b>⋮</b> ở góc trên bên phải.</li><li>Chọn <b>Thêm vào màn hình chính</b> (có máy ghi <b>Cài đặt ứng dụng</b>).</li><li>Bấm <b>Thêm</b> hoặc <b>Cài đặt</b>.</li></ol>'+
      '<p class="ghichu">Nếu bạn mở link trong Zalo hoặc Facebook, bấm dấu ⋯ rồi chọn <b>Mở bằng trình duyệt</b> trước, sau đó làm theo các bước trên. Từ lần sau, chỉ cần chạm biểu tượng Betibuti là vào thẳng app.</p></details>')+vgh();
@@ -274,27 +342,32 @@ function huychuong(){
   app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="veHC">← Betibuti</button><b style="font-size:15px;color:var(--hongd)">🏅 Khoe huy chương sữa mẹ</b></div><iframe src="huy-chuong.html" title="Khoe huy chương sữa mẹ" allow="clipboard-write; web-share"></iframe></div>';
   $('#veHC').onclick=function(){location.hash=''};
 }
-function sach(){
-  app.innerHTML='<div class="thanh tren"><button class="lui" type="button" onclick="location.hash=\'\'">← Betibuti</button><b class="tde">📖 Sách sữa: 68 Ngộ Nhận</b></div>'+
-   '<div class="the" style="display:flex;gap:14px;align-items:center"><img src="bia-68.jpg" alt="Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ" style="width:92px;border-radius:10px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.15)"><div><b style="font-size:17px">68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ</b><p class="ghichu" style="margin:4px 0 0">Chuyên gia Betibuti · ThS Lê Nhất Phương Hồng</p></div></div>'+
-   '<div class="hub">'+
-   '<a class="o-app" href="../" target="_blank" rel="noopener"><span class="bt" style="background:#FDE8F3">🌐</span><span><b>1. Đọc trọn vẹn, nhiều ngôn ngữ</b><small>Đọc cả cuốn sách bằng tiếng Việt hoặc 25 thứ tiếng khác.</small></span><span class="mui">↗</span></a>'+
-   '<a class="o-app" href="../#nghe" target="_blank" rel="noopener"><span class="bt" style="background:#E3FBD9">🎧</span><span><b>2. Sách nói</b><small>Nghe từng ngộ nhận, tự chuyển sang bài tiếp theo.</small></span><span class="mui">↗</span></a>'+
-   '<button class="o-app" data-di="68"><span class="bt" style="background:#FFFBD6">🃏</span><span><b>3. Mini game ôn bài</b><small>Lật thẻ 68 ngộ nhận và giác ngộ, 11 chương.</small></span><span class="mui">›</span></button>'+
+function sach68(){
+  var en=NGON!=='vi';
+  app.innerHTML='<div class="thanh tren"><button class="lui" type="button" id="ve68">← Betibuti</button><b class="tde">📚 '+esc(tt('Sách sữa: 68 Ngộ Nhận'))+'</b>'+nutNN()+'</div>'+
+   '<div class="bia68"><img src="bia-68.jpg" alt=""><div><b>'+esc(tt('68 Ngộ Nhận & Giác Ngộ về Nuôi Con Sữa Mẹ'))+'</b><small>'+esc(tt('Chuyên gia Betibuti · ThS. Lê Nhất Phương Hồng · Huy chương Đồng, Sách hay Việt Nam 2016'))+'</small></div></div>'+
+   '<div class="ba">'+
+   '<button class="o-app" data-di="68-doc"><span class="bt" style="background:#FFFBD6">📖</span><span><b>'+esc(tt('Sách đọc'))+'</b><small>'+esc(tt('Đọc trọn 68 bài trong 11 chương, có Lời tâm tình và Lời kết. Nhớ chỗ bạn đọc dở.'))+'</small>'+(en?'<span class="nhanvi">'+esc(tt('Bản tiếng Anh: tiêu đề đã dịch, toàn văn đang dịch'))+'</span>':'')+'</span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="68-nghe"><span class="bt" style="background:var(--hongn)">🎧</span><span><b>'+esc(tt('Sách nghe'))+'</b><small>'+esc(tt('Nghe sách nói 70 bài, giọng đọc chuyên nghiệp. Nghe được khi khóa màn hình.'))+'</small>'+(en?'<span class="nhanvi">'+esc(tt('Bản tiếng Anh: chưa thu âm'))+'</span>':'')+'</span><span class="mui">›</span></button>'+
+   '<button class="o-app" data-di="68-game"><span class="bt" style="background:#E3FBD9">🃏</span><span><b>'+esc(tt('Mini game ôn tập'))+'</b><small>'+esc(tt('Lật thẻ 68 ngộ nhận, nhận huy chương từng chương, tích Châu Lộc.'))+'</small></span><span class="mui">›</span></button>'+
    '</div>';
+  $('#ve68').onclick=function(){location.hash=''};
   app.querySelectorAll('[data-di]').forEach(function(b){b.onclick=function(){location.hash=b.dataset.di}});
 }
-function sach68(){
-  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="ve68">← Sách sữa</button><b style="font-size:15px;color:var(--hongd)">📖 68 Ngộ Nhận sữa mẹ</b></div><iframe src="68-ngo-nhan.html" title="68 Ngộ Nhận sữa mẹ" allow="clipboard-write"></iframe></div>';
-  $('#ve68').onclick=function(){location.hash='sach'};
+function khung68(tde,ifr){
+  app.innerHTML='<div class="khung68"><div class="thanh"><button class="lui" id="ve68">← '+esc(tt('Sách sữa: 68 Ngộ Nhận'))+'</button><b style="font-size:15px;color:var(--hongd)">'+tde+'</b></div>'+ifr+'</div>';
+  $('#ve68').onclick=function(){location.hash='68'};
 }
+function sachDoc(){khung68('📖 '+esc(tt('Sách đọc')),'<iframe src="sach-doc.html" title="'+esc(tt('Sách đọc'))+'" allow="clipboard-write"></iframe>')}
+function sachNghe(){khung68('🎧 '+esc(tt('Sách nghe')),'<iframe src="sach-nghe.html" title="'+esc(tt('Sách nghe'))+'" allow="autoplay"></iframe>')}
+function game68(){khung68('🃏 '+esc(tt('Mini game ôn tập')),'<iframe src="68-ngo-nhan.html" title="'+esc(tt('Mini game ôn tập'))+'" allow="clipboard-write"></iframe>')}
 function dinhTuyen(){var h=decodeURIComponent(location.hash.slice(1));window.scrollTo(0,0);
   if(window.Pro&&Pro.dinhTuyen(h))return;
   if(window.CaCuaToi&&CaCuaToi.dinhTuyen(h))return;
-  if(h==='choi')choi();else if(h==='ket')ket();else if(h==='ngonhan')ngonhan();else if(h==='nan9')nan9();else if(h==='quat')home();else if(h==='68')sach68();else if(h==='sach')sach();else if(h==='ncsm')ncsm();else if(h==='huychuong')huychuong();else cong()}
+  if(h==='choi')choi();else if(h==='ket')ket();else if(h==='ngonhan')ngonhan();else if(h==='nan9')nan9();else if(h==='quat')home();else if(h==='68'||h==='sach')sach68();else if(h==='68-doc')sachDoc();else if(h==='68-nghe')sachNghe();else if(h==='68-game')game68();else if(h==='ncsm')ncsm();else if(h==='huychuong')huychuong();else cong()}
 window.BB={vgh:vgh,S:S,luuS:luuS,esc:esc,dau:dau,quat:quat,app:app,chuoiSao:chuoiSao,soSao:soSao};
 window.addEventListener('hashchange',dinhTuyen);
-(function(){var ch=false;new MutationObserver(function(){if(ch)return;if(!app.querySelector('.vgh')&&!app.querySelector('.khung68')&&app.firstChild){ch=true;app.insertAdjacentHTML('beforeend',vgh());ch=false}}).observe(app,{childList:true})})();window.addEventListener('message',function(e){if(e.source&&e.data&&e.data.betibuti==='68'&&location.hash!=='#68')location.hash='68'});document.addEventListener('DOMContentLoaded',dinhTuyen);
+(function(){var ch=false;new MutationObserver(function(){if(ch)return;if(!app.querySelector('.vgh')&&!app.querySelector('.khung68')&&app.firstChild){ch=true;app.insertAdjacentHTML('beforeend',vgh());ch=false}}).observe(app,{childList:true})})();window.addEventListener('message',function(e){if(!e.source||!e.data)return;if(e.data.betibuti==='68'&&location.hash!=='#68-doc')location.hash='68-doc';if(typeof e.data.bbtDi==='string'&&/^68(-doc|-nghe|-game)?$/.test(e.data.bbtDi))location.hash=e.data.bbtDi});document.addEventListener('DOMContentLoaded',dinhTuyen);
 
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('sw.js').catch(function(){});
@@ -306,3 +379,5 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="goi-pro.js"></script>
 </body>
 </html>
+
+</body></html>

@@ -660,6 +660,221 @@ button,input,select,textarea{font-family:inherit}
 </div>
 
 <script>
+/* Ngôn ngữ chung của app Betibuti (localStorage bbt-ngon-ngu) */
+window.BBT_NN=(function(){try{return localStorage.getItem('bbt-ngon-ngu')||'vi'}catch(e){return 'vi'}})();
+/* Bản tiếng Anh cho mini game 68 Ngộ Nhận (27/11/2026). Dịch từ bản tiếng Việt của game, chờ chị Hồng duyệt. */
+window.EN68 = {
+chapters: [
+  {roman:"I", title:"Truths That Are Hard to Hear", medal:"Brave Enough for the Truth", items:[
+    {n:1,myth:"My milk is so low, I need pig trotters to boost it!",truth:"Pig trotters do not boost milk. Milk “comes in” through hormonal shifts across the “4 seasons of milk making”, not because of pig trotters."},
+    {n:2,myth:"Any species' milk is fine, borrowing another animal's milk is OK.",truth:"Each kind of milk carries its own species traits. Human milk suits human babies best."},
+    {n:3,myth:"Formula is scientific progress, and the pricier the better.",truth:"However hard it tries, formula still cannot replace breast milk (UNICEF)."},
+    {n:4,myth:"Breastfeeding is a personal choice, not a social issue.",truth:"Vietnam's exclusive breastfeeding rate (19.6% in 2010) was among the lowest in the world."},
+    {n:5,myth:"Asking for donor milk means asking for disease, other mothers' milk is dangerous.",truth:"Human milk (through a human milk bank) is always preferred over formula."},
+    {n:6,myth:"Breast milk is only perfect when the mother is perfectly healthy.",truth:"Breast milk is perfect in almost every everyday situation, even when the mother is ill."},
+    {n:7,myth:"Saying “formula is not good” hurts mothers who use formula.",truth:"It is an evidence-based wake-up call, not a personal criticism."}
+  ]},
+  {roman:"II", title:"Preparing from Pregnancy", medal:"Early Seed Planter", items:[
+    {n:8,myth:"Pregnant women must tiptoe around and avoid exercise.",truth:"There are exercises just for the breasts that help the milk glands develop fully."},
+    {n:9,myth:"Pregnant women must not touch their breasts.",truth:"Breast and nipple care is needed. There is the 3-minute Betibuti massage."},
+    {n:10,myth:"Mothers who give birth early or by C-section have no milk right away.",truth:"“First golden milk” is ready from mid-pregnancy and flows at 5–10 ml per hour right after birth."},
+    {n:11,myth:"You should not and cannot express milk before birth.",truth:"Expressing and storing first golden milk from week 36 is safe when done correctly."}
+  ]},
+  {roman:"III", title:"The First Hours", medal:"72 Golden Hours Medalist", items:[
+    {n:12,myth:"A newborn is a little adult.",truth:"A newborn is “a fetus” that has just been born."},
+    {n:13,myth:"A newborn needs 30 ml of formula right away to stop hunger and sleep well.",truth:"A baby needs only 5–7 ml of first golden milk per feed, up to 14 feeds a day, to fit a tiny stomach."},
+    {n:14,myth:"Clamping the cord quickly is good for mother and baby.",truth:"Waiting 3 minutes to clamp gives the baby more blood and iron stores."},
+    {n:15,myth:"The first feed can be breast milk or formula, it makes no difference.",truth:"A first feed of formula causes a “leaky gut” in newborns."},
+    {n:16,myth:"Babies cry from hunger, and newborn weight loss means not enough milk.",truth:"Babies need biological nurturing (skin to skin, feeding on demand) to sleep well and cry less."},
+    {n:17,myth:"Skin-to-skin contact is hard to do in real life.",truth:"Skin to skin steadies the baby's temperature, breathing, heartbeat and mood."}
+  ]},
+  {roman:"IV", title:"Latching Well", medal:"Right Latch Finder", items:[
+    {n:18,myth:"A newborn must be taught how to breastfeed.",truth:"Finding the breast and latching well is the baby's instinct."},
+    {n:19,myth:"A baby only needs to master one feeding position.",truth:"Feeding in several positions keeps milk plentiful and flowing."},
+    {n:20,myth:"Small breasts mean not enough milk.",truth:"Milk supply does not depend on breast size."},
+    {n:21,myth:"Large, flat or inverted nipples mean the baby cannot latch.",truth:"Babies can latch onto nipples of every shape and size."},
+    {n:22,myth:"Baby chokes because milk flows fast, so pinch the breast.",truth:"A correct latch stops choking, even when milk flows fast."},
+    {n:23,myth:"Using a feeding bottle now and then does not affect breastfeeding later.",truth:"Early bottle teats confuse the baby's latch on the breast."},
+    {n:24,myth:"A feeding bottle is a must-have for the hospital bag.",truth:"There are many ways to feed a baby without a bottle."},
+    {n:25,myth:"Start bottle practice early and express milk to measure how much baby drinks.",truth:"Feeding directly at the breast is always best for the baby."}
+  ]},
+  {roman:"V", title:"Quality and Quantity of Breast Milk", medal:"Breast Milk Believer", items:[
+    {n:26,myth:"Some mothers are just low on milk, nothing can be done.",truth:"98% of mothers have enough milk to breastfeed exclusively, even with twins."},
+    {n:27,myth:"For more milk you need medicine or herbs.",truth:"Milk-boosting medicine and herbs are not a “rescue”."},
+    {n:28,myth:"A breast pump makes more milk, or makes milk dry up faster.",truth:"A breast pump is a helper tool that must be used correctly."},
+    {n:29,myth:"Leaking breasts mean the milk ducts are “empty”.",truth:"Leaking is a good sign that milk making works as it should."},
+    {n:30,myth:"Breasts that are not full before a feed mean low milk.",truth:"After week 6, breasts may not feel full yet still have enough milk."},
+    {n:31,myth:"Once weaned or dried up, milk can never come back.",truth:"Milk can be brought back (relactation) to breastfeed fully."},
+    {n:32,myth:"Frozen milk loses its goodness and is worse than formula.",truth:"Thawed frozen milk is still the second-best choice after direct breastfeeding."},
+    {n:33,myth:"A fast feeder only gets the “first milk”, not the “last milk”.",truth:"There is no “first/last milk”, only “foremilk/hindmilk”."},
+    {n:34,myth:"Breast milk is only perfect if the mother eats lots of rich food.",truth:"Milk quality is naturally stable. Mothers need varied food, not special feeding up."},
+    {n:35,myth:"Slow weight gain is caused by “hot breast milk”.",truth:"There is no such thing as “hot” or “cool” milk. Weight depends on many factors."},
+    {n:36,myth:"Exclusively breastfed babies still need water, especially in hot countries.",truth:"Exclusively breastfed babies need no extra water, even in hot countries."}
+  ]},
+  {roman:"VI", title:"Breast Milk and Baby's Health", medal:"Protector Guided by Science", items:[
+    {n:37,myth:"Cow colostrum boosts a baby's immunity.",truth:"Cow colostrum can weaken a baby's immunity."},
+    {n:38,myth:"Babies with newborn jaundice must have formula.",truth:"In every kind of jaundice, the baby needs to breastfeed even more."},
+    {n:39,myth:"Breastfeeding can cause metabolic disorders, even death.",truth:"Metabolic disorders cause reactions to every milk, breast milk included. Breastfeeding does not cause them."},
+    {n:40,myth:"Breastfed babies are less chubby, and chubby means healthy.",truth:"“Chubby” does not mean “healthy”."},
+    {n:41,myth:"Babies understand nothing before age 2, only weight and height matter.",truth:"Babies can “learn” in the womb and need the right care from birth."}
+  ]},
+  {roman:"VII", title:"Vitamins and Minerals", medal:"No Random Supplements", items:[
+    {n:42,myth:"Western children need vitamin D, so Vietnamese children do too.",truth:"How much vitamin D the body makes depends a lot on geography and skin colour."},
+    {n:43,myth:"Light sleep, night sweats and hair loss mean a lack of calcium or vitamin D.",truth:"Do not give supplements unless the baby truly lacks them."},
+    {n:44,myth:"Add DHA-rich formula to make the baby smarter.",truth:"Breast milk is already rich in the nutrients that formula only tries to “copy”."}
+  ]},
+  {roman:"VIII", title:"Signs of a Child's Health", medal:"Mother, the Expert on Her Child", items:[
+    {n:45,myth:"Spitting up milk is normal for babies.",truth:"Frequent spitting up can be an early sign of reflux."},
+    {n:46,myth:"Sleep grows the brain, so babies must sleep deeply.",truth:"The baby's brain still gets all it needs from breast milk during “active sleep”."},
+    {n:47,myth:"Night feeds rot teeth, and babies over 6 kg should sleep through without feeding.",truth:"Night breastfeeding does not cause tooth decay. Keep it up as long as possible."},
+    {n:48,myth:"Ever-changing poo means an upset tummy caused by the mother's diet.",truth:"Changing poo is normal for breastfed babies. Sometimes “ugly” poo means a healthy baby."},
+    {n:49,myth:"Several days without a poo is constipation from lack of fibre in breast milk.",truth:"For a mainly breastfed baby, several days without a poo is not constipation."}
+  ]},
+  {roman:"IX", title:"Solid Food and Weaning", medal:"Natural Weaning", items:[
+    {n:50,myth:"Start solids early because breast milk runs out of goodness after a few months.",truth:"WHO has 9 complementary feeding principles just for breastfed children."},
+    {n:51,myth:"Starting solids or going back to work means not enough milk.",truth:"There is a “magic number” that keeps milk production going for the long term."},
+    {n:52,myth:"Weaning quickly brings many benefits to mother and baby.",truth:"The best weaning is gradual, after the baby is 2 years old."},
+    {n:53,myth:"Teething means weaning, because the baby will bite.",truth:"With a correct latch, a feeding baby will not bite the breast."}
+  ]},
+  {roman:"X", title:"Breastfeeding and the Mother's Health", medal:"Mother Receives Her Reward", items:[
+    {n:54,myth:"A thin mother who breastfeeds a lot wears herself out.",truth:"Breastfeeding is a “health reward” for the mother, now and for life."},
+    {n:55,myth:"Breastfeeding “ruins” the mother's breasts.",truth:"Feeding, breast care and weaning done right keep the breasts fuller."},
+    {n:56,myth:"Cracked nipples, engorgement or mastitis mean you cannot breastfeed.",truth:"These can be treated, and you can keep breastfeeding."},
+    {n:57,myth:"New and breastfeeding mothers must avoid hard exercise.",truth:"Breastfeeding mothers can exercise freely."},
+    {n:58,myth:"Breastfeeding mothers must not take medicine.",truth:"Many medicines are safe. Mothers need quick treatment so milk does not drop."},
+    {n:59,myth:"Breastfeeding mothers must not be vaccinated.",truth:"Mothers can have most vaccines when needed while breastfeeding."},
+    {n:60,myth:"Breastfeeding mothers must not do beauty care.",truth:"Self-care and beauty care are good things to do."},
+    {n:61,myth:"No need to worry about pregnancy while breastfeeding.",truth:"You can still get pregnant. Use family planning."},
+    {n:62,myth:"When pregnant again, you must stop breastfeeding the older child.",truth:"A pregnant mother can keep breastfeeding her older child as normal."},
+    {n:63,myth:"Mothers with HIV must not breastfeed because it spreads faster.",truth:"There is a new, humane view on HIV and breastfeeding."}
+  ]},
+  {roman:"XI", title:"Not Only the Mother's Job", medal:"Bringing the Whole Family In", items:[
+    {n:64,myth:"Exclusive breastfeeding is the mother's job, the father cannot help much.",truth:"It is the duty of both parents, and the father's support matters."},
+    {n:65,myth:"Parenting needs no learning, just do what everyone does.",truth:"Parents must learn so they can claim their child's rightful benefits."},
+    {n:66,myth:"Just follow the doctor, they surely know enough.",truth:"Breastfeeding science is still new to Vietnamese medicine. Parents need to learn for themselves."},
+    {n:67,myth:"Online information cannot be trusted.",truth:"Rely on information from trusted international bodies such as WHO and UNICEF."},
+    {n:68,myth:"Just reading this book is enough to breastfeed exclusively.",truth:"Your child's blessings are in your hands. Knowing the theory is not enough, action decides."}
+  ]}
+],
+sprite: [
+  "This chapter is a bit hard to hear. I was hurt to learn pig trotters don't boost milk, like my grandma always said. But hearing the truth beats believing a myth for life. Come along with me.",
+  "My breasts quietly started making milk from week 16–20 of pregnancy, much earlier than I thought. In this stage we learn to care for the breasts the right way.",
+  "The first 72 hours are as precious as gold, literally, because this milk is called “first golden milk”. Don't let anyone throw it away.",
+  "Babies don't need lessons to breastfeed. The instinct to find the breast is there from birth. This stage untangles the latch.",
+  "98% of mothers have enough milk to breastfeed exclusively, even with twins! That number surprised me the first time. Now it's your turn to explore.",
+  "Even when a baby has jaundice, the answer is more breastfeeding, not less. This stage is about breast milk and your baby's health.",
+  "Just because Western babies get a supplement doesn't mean yours needs it. Every place is different. Let's take a close look.",
+  "Baby poo changes colour and habits every day, and that is a sign of health, not illness. This stage helps us panic less.",
+  "Solids are not because breast milk runs out of goodness. WHO has 9 principles just for this. Let's find out together.",
+  "Breastfeeding doesn't take away the mother's health. It's a reward for both of you. Don't forget to care for yourself too.",
+  "The breastfeeding journey is never a solo trip. It's complete when the whole family joins in. This is the last stage, almost there!"
+],
+levels: {
+  "Mẹ Sữa Tân Binh":"Breastfeeding Rookie",
+  "Chưa lật thẻ nào — cứ chơi thử một chương xem sao!":"No cards flipped yet. Try one chapter and see!",
+  "Mẹ Sữa Đang Dò Đường":"Breastfeeding Pathfinder",
+  "Mới bắt đầu hành trình — còn nhiều điều thú vị phía trước.":"Just starting the journey, lots more fun ahead.",
+  "Mẹ Sữa Vừa Tỉnh Ngộ":"Newly Awakened Mother",
+  "Bạn từng tin khá nhiều lời truyền miệng — giờ thì đã rõ hơn rồi!":"You used to believe quite a few old sayings. Now things are clearer!",
+  "Mẹ Sữa Đã Giác Ngộ Trọn Vẹn":"Fully Awakened Mother",
+  "Bạn đã đi hết cả 68 ngộ nhận — một hành trình đáng tự hào!":"You went through all 68 myths, a journey to be proud of!",
+  "Mẹ Sữa Tỉnh Táo":"Clear-Minded Mother",
+  "Bạn đã khá vững kiến thức — tiếp tục khám phá để chắc chắn hơn nữa.":"You know quite a lot already. Keep exploring to be even surer."
+},
+dict: {
+  "68 Ngộ Nhận":"68 Milk Myths",
+  "Sữa mẹ · Betibuti":"Breast milk · Betibuti",
+  "🏅 Sách Huy chương Đồng — Sách Hay Việt Nam 2016":"🏅 Bronze Medal book, Vietnam Good Books Award 2016",
+  "68 Ngộ Nhận &":"68 Myths &",
+  "Giác Ngộ":"Awakenings",
+  "Nuôi Con Sữa Mẹ":"about Breastfeeding",
+  "Sữa Mẹ #1":"Breast Milk #1",
+  "Thạc sĩ Nhất Phương Hồng":"MSc. Nhất Phương Hồng",
+  "Bao nhiêu điều trong số này bạn từng tin là thật? Lật từng thẻ, thú nhận thật lòng, rồi xem khoa học nói gì — đúc kết từ sách của Chuyên gia Betibuti.":"How many of these did you once believe? Flip each card, answer honestly, then see what science says. Drawn from the book by the Betibuti expert.",
+  "🍄 Người bạn đồng hành":"🍄 Your companion",
+  "Chào mình! Mình từng ôm con qua không biết bao đêm mất ngủ vì tin nhầm những điều tưởng như \"ai cũng biết\". Đi cùng mình lật từng thẻ nhé — có thẻ mình cũng từng tin đó, thú thật luôn!":"Hi there! I spent so many sleepless nights holding my baby because I believed things “everyone knows”. Flip the cards with me. Honestly, I believed some of them too!",
+  "Tên của bạn, để mình gọi cho thân nhé":"Your name, so I can call you by it",
+  "💎 Chơi để tích":"💎 Play to collect",
+  "Châu Lộc":"Châu Lộc gems",
+  "— có giá trị quy đổi ưu đãi thật trong hệ sinh thái":", which can be exchanged for real offers in the",
+  "Vietwise Easy Tỉnh Thức":"Vietwise Easy Tỉnh Thức ecosystem",
+  "Bắt đầu hành trình →":"Start the journey →",
+  "ngộ nhận phổ biến":"common myths",
+  "chương chủ đề":"chapters",
+  "thành viên Betibuti":"Betibuti members",
+  "3 phút":"3 minutes",
+  "mỗi chương":"per chapter",
+  "Bản đồ 11 chương":"Map of 11 chapters",
+  "🏅 Xem bộ huy chương 11 chặng":"🏅 See the 11 stage medals",
+  "Chơi xong ít nhất 1 chương là xem được \"chân dung mẹ sữa\" của bạn.":"Finish at least 1 chapter to see your “breastfeeding portrait”.",
+  "Xem kết quả của tôi":"See my results",
+  "Nội dung đúc kết từ sách":"Content drawn from the book",
+  "\"68 Ngộ Nhận & Giác Ngộ Về Nuôi Con Sữa Mẹ\"":"“68 Myths & Awakenings about Breastfeeding”",
+  "— Chuyên gia Betibuti, Lê Nhất Phương Hồng.":"by the Betibuti expert, Lê Nhất Phương Hồng.",
+  "TỪNG TIN":"BELIEVED",
+  "KHÔNG TIN":"NEVER",
+  "Ngộ nhận":"Myth",
+  "Giác ngộ":"Awakening",
+  "Bạn từng tin điều này là thật không?":"Did you ever believe this was true?",
+  "Mình từng tin":"I believed it",
+  "Chưa tin bao giờ":"Never believed it",
+  "Tiếp theo →":"Next →",
+  "Bạn vừa khám phá xong một chương trong hành trình giác ngộ.":"You just finished a chapter of the awakening journey.",
+  "Huy chương mở khóa":"Medal unlocked",
+  "💎 châu lộc chặng này":"💎 Châu Lộc this stage",
+  "từng tin":"believed",
+  "đã rõ từ đầu":"knew already",
+  "Chương tiếp theo →":"Next chapter →",
+  "Về bản đồ":"Back to map",
+  "Chơi thêm vài chương nữa để lộ diện \"chân dung mẹ sữa\" đầy đủ của bạn nhé.":"Play a few more chapters to reveal your full “breastfeeding portrait”.",
+  "Đây chỉ mới là game dạo đầu thôi — kiến thức nuôi con sữa mẹ, sống thuận tự nhiên, sống hạnh phúc thịnh vượng... còn chờ bạn ở những chặng game nâng cao. Hãy để lại thông tin để nhận Voucher Châu Lộc, quy đổi thành ưu đãi cho các khóa học, sản phẩm dịch vụ trong Siêu Thị Vietwise nhé.":"This is just the warm-up game. More on breastfeeding, natural living and a happy, abundant life waits in the advanced stages. Leave your details to get a Châu Lộc Voucher, which you can exchange for offers on courses, products and services at Siêu Thị Vietwise.",
+  "💎 châu lộc":"💎 Châu Lộc",
+  "/11 huy chương":"/11 medals",
+  "Tên của bạn (*)":"Your name (*)",
+  "Nhận PDF Chứng nhận Châu Lộc":"Get the Châu Lộc certificate PDF",
+  "Voucher Châu Lộc tạm tính — chị Hồng và đội ngũ sẽ xác nhận qua Zalo/email bạn để lại trước khi quy đổi thành ưu đãi thật trong Siêu Thị Vietwise. Không spam.":"Provisional Châu Lộc voucher. Hồng and the team will confirm by Zalo or email before exchanging it for a real offer at Siêu Thị Vietwise. No spam.",
+  "Voucher Châu Lộc · Tạm tính":"Châu Lộc Voucher · Provisional",
+  "Mẹ Bống":"Mum Bống",
+  "Số kiểm tra":"Check number",
+  "Hoàn thành lúc":"Completed at",
+  "Voucher này chị Hồng sẽ xác nhận thủ công qua Zalo/email bạn vừa để lại, rồi quy đổi thành ưu đãi thật trong Siêu Thị Vietwise. Hẹn gặp lại ở những chặng game nâng cao nhé!":"Hồng will confirm this voucher by hand through the Zalo or email you left, then exchange it for a real offer at Siêu Thị Vietwise. See you in the advanced stages!",
+  "Đóng":"Close",
+  "Bộ huy chương 11 chặng":"The 11 stage medals",
+  "Đi hết mỗi chặng là mở một huy chương riêng, đặt tên theo đúng bài học của chặng đó.":"Each stage you finish unlocks its own medal, named after that stage's lesson.",
+  "Bật/tắt âm thanh":"Sound on/off",
+  "Người bạn đồng hành":"Your companion",
+  "Ví dụ: Mẹ Bống":"For example: Mum Bống",
+  "Số Zalo":"Zalo number",
+  "Chưa mở":"Locked",
+  "Xem kết quả tổng →":"See overall results →",
+  "Vườn Game-học Vietwise":"Vietwise Game-learning Garden",
+  "Vietwise Vườn Game-học":"Vietwise Game-learning Garden",
+  "Bạn:":"You:",
+  "Một game-học của":"A game-learning product by",
+  "🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn":"🌱 Vietwise Game-learning Garden · vietwise.edu.vn",
+  "từng tin điều này 😳":"believed this 😳",
+  "chưa từng tin đâu 💪":"never believed it 💪",
+  "Bìa sách 68 Ngộ Nhận và Giác Ngộ về Nuôi Con Sữa Mẹ, Thạc sĩ Lê Nhất Phương Hồng":"Cover of the book 68 Myths and Awakenings about Breastfeeding, MSc. Lê Nhất Phương Hồng"
+},
+rules: [
+  [/^(\d+)\/68 đã khám phá$/, "$1/68 explored"],
+  [/^Chương ([IVX]+)$/, "Chapter $1"],
+  [/^Chặng ([IVX]+)$/, "Stage $1"],
+  [/^Xong chương ([IVX]+)!$/, "Chapter $1 done!"],
+  [/^(\d+)\/(\d+) thẻ$/, "$1/$2 cards"],
+  [/^Chơi chương ([IVX]+)$/, "Play chapter $1"],
+  [/^Bạn từng tin (\d+)\/(\d+) ngộ nhận$/, "You believed $1/$2 myths"],
+  [/^#(\d+) \/ 68$/, "#$1 / 68"],
+  [/^Chương ([IVX]+) · (.+)$/, "Chapter $1 · $2"],
+  [/^(#[\d–]+) · (\d+)\/(\d+) thẻ$/, "$1 · $2/$3 cards"],
+  [/^“(.+)” — bạn vừa lật hết (\d+) thẻ trong chương này\.$/, "“$1”: you flipped all $2 cards in this chapter."],
+  [/^Mẹ Sữa đã chạm (\d+) Sự thật!$/, "You have met $1 truths!"],
+  [/^Bạn từng ngộ nhận (\d+) điều!$/, "You once believed $1 myths!"]
+]
+};
+
+</script>
+<script>
 (function(){
   "use strict";
 
@@ -755,6 +970,7 @@ button,input,select,textarea{font-family:inherit}
       {n:68,myth:"Chỉ cần đọc sách này thì sẽ nuôi con sữa mẹ hoàn toàn được.",truth:"Phúc lộc của con nằm trong tay bố mẹ — hiểu lý thuyết thôi chưa đủ, quyết định là ở hành động."}
     ]}
   ];
+  if(window.BBT_NN==='en'&&window.EN68)CHAPTERS=EN68.chapters;
 
   var TOTAL = CHAPTERS.reduce(function(s,c){return s+c.items.length;},0);
   var CL_PER_CARD = 1;
@@ -775,6 +991,7 @@ button,input,select,textarea{font-family:inherit}
     "Cho con bú không lấy đi sức khỏe của mẹ — ngược lại, nó là phần thưởng cho cả hai đó. Đừng quên chăm mình nữa nha.",
     "Hành trình sữa mẹ chưa bao giờ là chuyện một mình — cả nhà cùng vào cuộc mới trọn vẹn. Đây là chặng cuối, mình sắp xong rồi!"
   ];
+  if(window.BBT_NN==='en'&&window.EN68)SPRITE_LINES=EN68.sprite;
 
   var STORAGE_KEY = "ngonhan68_progress_v1";
   var progress = {};
@@ -1315,6 +1532,26 @@ button,input,select,textarea{font-family:inherit}
   } else {
     renderGlobalProgress();
   }
+})();
+</script>
+<script>
+/* Lớp dịch cho mini game: đổi chữ tiếng Việt còn lại trên trang sang ngôn ngữ đã chọn (EN68.dict + EN68.levels + EN68.rules). */
+(function(){
+  if(window.BBT_NN!=='en'||!window.EN68)return;
+  document.documentElement.lang='en';
+  var D={},k;for(k in EN68.dict)D[k]=EN68.dict[k];for(k in EN68.levels)D[k]=EN68.levels[k];
+  var R=EN68.rules,VI=/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i;
+  function t(s){var k=s.replace(/\s+/g,' ').trim();if(!k)return s;var v=D[k];
+    if(v==null)for(var i=0;i<R.length;i++){if(R[i][0].test(k)){v=k.replace(R[i][0],R[i][1]);break}}
+    if(v==null)return s;var a=s.indexOf(k);return a>=0?s.slice(0,a)+v+s.slice(a+k.length):v}
+  function di(n){
+    if(n.nodeType===3){var v=n.nodeValue;if(v&&v.trim()&&(VI.test(v)||/^\s*#\d/.test(v))){var r=t(v);if(r!==v)n.nodeValue=r}return}
+    if(n.nodeType!==1||n.nodeName==='SCRIPT'||n.nodeName==='STYLE')return;
+    ['placeholder','aria-label','alt','title'].forEach(function(a){var x=n.getAttribute(a);if(x&&VI.test(x)){var r=t(x);if(r!==x)n.setAttribute(a,r)}});
+    for(var c=n.firstChild;c;c=c.nextSibling)di(c)}
+  var ban=false,hen=0;function chay(){hen=0;ban=true;try{di(document.body||document.documentElement)}catch(e){}ban=false}
+  new MutationObserver(function(){if(!ban&&!hen)hen=setTimeout(chay,0)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',chay);else chay();
 })();
 </script>
 <footer class="vgh-chan" style="text-align:center;width:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;margin:28px auto 18px;padding:0 16px;max-width:520px;font-family:'Quicksand','Nunito',system-ui,sans-serif"><span style="font-size:16px;font-weight:600;color:#EB5CAC;letter-spacing:.3px">Một game-học của</span><div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap"><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" aria-label="Vườn Game-học Vietwise" style="display:block;line-height:0"><img src="data:image/webp;base64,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" alt="Vietwise Vườn Game-học" style="height:44px;width:auto;background:#fff;border-radius:14px;padding:5px 10px;box-shadow:0 0 0 1.5px #BDEFF2;box-sizing:content-box"></a><img src="data:image/webp;base64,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" alt="We Are One · Vietwise Easy Wellness" style="width:46px;height:46px;flex:none;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 1.5px #BDEFF2"><img src="data:image/webp;base64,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" alt="Siêu thị Vietwise" style="width:46px;height:46px;flex:none;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 1.5px #BDEFF2"><img src="data:image/webp;base64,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" alt="EASY · Tư vấn sữa mẹ Việt Nam" style="width:46px;height:46px;flex:none;border-radius:50%;background:#fff;object-fit:cover;box-shadow:0 0 0 1.5px #BDEFF2"></div><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" style="font-size:13px;color:#0B7FA6;text-decoration:none;font-family:'Nunito',system-ui,sans-serif">🌱 Về Vườn Game-học Vietwise · vietwise.edu.vn</a></footer>
