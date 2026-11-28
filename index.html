@@ -608,7 +608,7 @@ function toast(t) { const el = $("#toast"); el.textContent = t; el.hidden = fals
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet").hidden) closeCode(); });
 
 /* ---------- language (Google Dịch) ---------- */
-const LANGS = [["vi","Tiếng Việt"],["en","English"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["ja","日本語"],["ko","한국어"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],["hi","हिन्दी"],["fr","Français"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"]];
+const LANGS = [["vi","Tiếng Việt"],["en","English"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["yue","粵語 (廣東話)"],["ja","日本語"],["ko","한국어"],["mn","Монгол"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],["hi","हिन्दी"],["ne","नेपाली"],["fr","Français"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],["uk","Українська"]];
 const curLang = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/vi\/([^;]+)/); return m ? decodeURIComponent(m[1]) : "vi"; };
 function setLang(code) {
   const exp = code === "vi" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "";
@@ -679,7 +679,7 @@ const Audio68 = (() => {
   const paused = () => mode === "mp3" ? am.paused : !speaking;
   const prog = () => mode === "mp3" ? fmt(am.currentTime) + " / " + fmt(am.duration) : Math.min(qi + 1, q.length) + "/" + q.length;
   // giọng máy: ưu tiên đúng mã vùng, rồi cùng ngôn ngữ, ưu tiên giọng chất lượng cao
-  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH", ar: "ar-SA" })[curLang()] || curLang();
+  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH", ar: "ar-SA", yue: "zh-HK", ne: "ne-NP", mn: "mn-MN" })[curLang()] || curLang();
   function voice() {
     if (!S) return null; const L = ttsLang().toLowerCase(), base = L.split("-")[0], vs = S.getVoices();
     const ok = vs.filter(v => v.lang.toLowerCase().replace("_", "-") === L).concat(vs.filter(v => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base || (base === "tl" && /^fil/i.test(v.lang))));
