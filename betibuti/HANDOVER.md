@@ -13,7 +13,7 @@
 
 Chọn lần đầu mở app, lưu ở localStorage `bbt-vai`:
 
-- **Mẹ Sữa**: chỉ Sách sữa.
+- **Mẹ Sữa**: Sách sữa, Bài giảng, Huy chương và bản đồ NCSM (định vị), đều miễn phí.
 - **Pro Sữa Mẹ**: đủ 4 mục.
 
 Không dùng chữ "Lite" hay "người đồng hành".
@@ -23,7 +23,7 @@ Không dùng chữ "Lite" hay "người đồng hành".
 Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gia (6 playlist YouTube).
 
 - Miễn phí cả hai bản: Sách, Bài giảng, Huy chương (8 mốc).
-- Cần Pro: NCSM và Quạt Thần đầy đủ.
+- Cần Pro: Quạt Thần đầy đủ; NCSM cần Pro ở bản Pro Sữa Mẹ, nhưng mở miễn phí ở bản Mẹ Sữa (từ 29/11).
 
 ## Giá
 

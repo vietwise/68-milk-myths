@@ -19,7 +19,9 @@ function bangGoi(){return '<div style="display:grid;grid-template-columns:1fr 1f
 function conGio(){return Math.ceil(conThu()/3600e3)}
 function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var CAN=['ngonhan','ca','ncsm'];
-function canPro(h){var p=h.split('/')[0];return CAN.indexOf(p)>=0}
+// Bản Mẹ Sữa: bản đồ NCSM (định vị) mở miễn phí, không cần Pro.
+function laMeSua(){try{return localStorage.getItem('bbt-vai')==='me'}catch(e){return false}}
+function canPro(h){var p=h.split('/')[0];if(p==='ncsm'&&laMeSua())return false;return CAN.indexOf(p)>=0}
 function trang(){
   var l=lic(),het=l&&!coMa(),thu=conThu()>0;
   var app=document.getElementById('app');
