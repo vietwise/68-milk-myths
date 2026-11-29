@@ -157,6 +157,8 @@ input[type=date],input[type=url],input[type=email],input[type=tel]{background:va
 /* Exe Betibuti: trang Ban điều hành, tông vàng kim */
 :root{--kim:#B8860B;--kimnhat:#FFF6D6;--kimtoi:#16120A}
 .tabs.ba{grid-template-columns:1fr 1fr 1fr}
+/* Mở từ trang đầu Betibuti (?mot=1): mỗi ô là một phần riêng, ẩn thanh chọn phần (trừ khi Ban điều hành) */
+body.mot:not(.coDH) .tabs{display:none}
 .tabs button#tDieuHanh[aria-selected=true]{background:linear-gradient(180deg,#E8C054,#A87B14);color:#16120A}
 body.exe .dau img{background:transparent;padding:0;height:52px;border-radius:12px}
 body.exe h1{color:var(--kim)}
@@ -1036,7 +1038,7 @@ KhoBC.moTong=async function(){
   if(Kho.che!=='db'||!Kho.user)return;
   var la=false;try{la=await Kho.user.canEdit()}catch(e){}
   if(!la)return;
-  laDH=true;$('tDieuHanh').hidden=false;document.querySelector('.tabs').classList.add('ba');
+  laDH=true;document.body.classList.add('coDH');$('tDieuHanh').hidden=false;document.querySelector('.tabs').classList.add('ba');
   $('nhDieuHanh').appendChild($('bcTong'));$('bcTong').classList.add('exe-the');
   Kho.db.collection('ket').onSnapshot(function(s3){var m={};s3.docs.forEach(function(d){var v=d.data();if(v&&v.tvv)m[d.id]=v});dsKet=m;veDH()},function(){});
   $('dbCSV').onclick=async function(){try{var dl=await window.claude.use('downloads');if(!dl)throw 0;await dl.save({filename:'doi-ban-me-sua-tvvsm-'+homNay()+'.csv',data:csvDoiBan()})}catch(e){hienTB('Chưa tải được tệp. Chị thử lại nhé.',true)}};
@@ -1216,6 +1218,7 @@ function moNhanh(k){if(k==='dieu-hanh'&&!laDH)k='ban-do';var bc=k==='bao-cao',dh
   $('thongBao').hidden=true}
 $('tBanDo').onclick=function(){location.hash='ban-do'};$('tBaoCao').onclick=function(){location.hash='bao-cao'};$('tDieuHanh').onclick=function(){location.hash='dieu-hanh'};
 function theoHash(){var h=location.hash.slice(1);moNhanh(h==='bao-cao'||h==='dieu-hanh'?h:'ban-do')}
+if(/[?&]mot=1/.test(location.search))document.body.classList.add('mot');
 window.addEventListener('hashchange',theoHash);theoHash();
 
 if(window.self!==window.top){var hd=document.querySelector('header.dau');if(hd)hd.hidden=true}
