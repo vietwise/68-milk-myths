@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo cáo vi phạm Luật Quảng cáo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* Module Báo cáo vi phạm Luật QC: dựa trên tab "Báo vi phạm The Code" của ncsm.html, đứng riêng, chạy không cần máy chủ. */
+:root{--nen:#E9FEFE;--the:#fff;--chu:#12282B;--chu2:#4F5B5E;--vien:#BDEFF2;--cyan:#D0FCFC;--xanh:#0B7FA6;--hong:#EB5CAC;--hongnhat:#FDE8F3;--la:#2E9E0B;--lanhat:#E3FBD9;--do:#C2150C;--vangnhat:#FFF6D6;
+  --f-td:"Quicksand","Nunito",system-ui,sans-serif;--f-chu:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nen:#0F1E20;--the:#18292C;--chu:#EFFFFF;--chu2:#A9C3C6;--vien:#26464A;--cyan:#123A40;--xanh:#4FD9FE;--hongnhat:#3D1F31;--lanhat:#16331A;--vangnhat:#3A3214;color-scheme:dark}}
+:root[data-theme="dark"]{--nen:#0F1E20;--the:#18292C;--chu:#EFFFFF;--chu2:#A9C3C6;--vien:#26464A;--cyan:#123A40;--xanh:#4FD9FE;--hongnhat:#3D1F31;--lanhat:#16331A;--vangnhat:#3A3214;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--nen);color:var(--chu);font:400 16px/1.55 var(--f-chu)}
+main{max-width:560px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:var(--f-td);font-weight:600;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:18px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--hong);outline-offset:2px}
+.dau{background:linear-gradient(150deg,#FDE8F3,#D0FCFC);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center;color:#12282B}
+.dau .ic{font-size:40px;flex:none}
+.dau h1{font-size:20px;color:#B0307A}
+.dau p{font-size:14px;color:#4F5B5E;margin-top:4px}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--the);border:1px solid var(--vien);border-radius:16px;padding:5px}
+.tabs button{padding:9px 4px;border-radius:12px;background:transparent;font-family:var(--f-td);font-weight:600;font-size:14px;color:var(--chu2)}
+.tabs button[aria-selected=true]{background:var(--xanh);color:#fff}
+.tabs b{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:var(--hong);color:#fff;font-size:12px;margin-left:3px}
+.icdong{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.icdong span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:26px;background:var(--nen);border-radius:14px;padding:8px 4px}
+.icdong small{font-size:12.5px;line-height:1.3;color:var(--chu2)}
+.luat ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.luat details summary{cursor:pointer;color:var(--xanh);font-weight:600}
+.luat h2{color:var(--xanh)}
+.nho{font-size:13px;color:var(--chu2)}
+.buoc{font-family:var(--f-td);font-weight:600;font-size:15px}
+.buoc span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hong);color:#fff;font-size:13px;margin-right:6px}
+.buoc small{font-weight:400;font-family:var(--f-chu);color:var(--chu2)}
+.nhanh2{display:flex;gap:6px;flex-wrap:wrap}.nhanh2 span{font-size:13px;background:var(--nen);border-radius:999px;padding:4px 10px}
+label{font-size:14px;color:var(--chu2);display:flex;flex-direction:column;gap:4px}
+input[type=text],input[type=url],input[type=date],select,textarea{background:var(--nen);border:1.5px solid var(--vien);border-radius:12px;padding:10px 12px;font-size:16px;width:100%;color:var(--chu)}
+textarea{resize:vertical;min-height:80px}
+.luoi2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.luoi2{grid-template-columns:1fr}}
+.hv{display:flex;flex-direction:column;gap:8px}
+.hv label{flex-direction:row;align-items:flex-start;gap:10px;background:var(--nen);border:1.5px solid var(--vien);border-radius:12px;padding:10px 12px;color:var(--chu);font-size:15px;cursor:pointer}
+.hv label:has(input:checked){border-color:var(--hong);background:var(--hongnhat)}
+.hv input{margin-top:4px;accent-color:var(--hong);flex:none;width:18px;height:18px}
+.hv small{display:block;color:var(--chu2);font-size:12.5px;margin-top:2px}
+.chon{display:flex;gap:8px;flex-wrap:wrap}
+.chon button{flex:1 1 140px;padding:10px;border-radius:14px;border:2px solid var(--vien);background:var(--nen);font-size:15px}
+.chon button[aria-pressed=true]{border-color:var(--la);color:var(--la);background:var(--lanhat)}
+.anhxem{display:flex;gap:8px;flex-wrap:wrap}
+.anhxem figure{margin:0;position:relative}
+.anhxem img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--vien)}
+.anhxem button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--do);color:#fff;font-size:14px;line-height:24px}
+.dongythat{display:flex;flex-direction:column;gap:8px}
+.dongythat label{flex-direction:row;align-items:flex-start;gap:10px;color:var(--chu);font-size:14.5px}
+.dongythat input{margin-top:3px;accent-color:var(--hong);width:18px;height:18px;flex:none}
+.nut{display:block;width:100%;padding:13px 16px;border-radius:14px;font-weight:600;text-align:center;font-size:16px;background:var(--hong);color:#fff;font-family:var(--f-td);text-decoration:none}
+.nut.vien{background:transparent;color:var(--xanh);border:2px solid var(--xanh)}
+.nut.xanh{background:var(--xanh)}
+.nut.zalo{background:#0068FF}
+.nut.nhe{padding:9px 12px;font-size:14px;border-radius:12px}
+.nut:disabled{opacity:.5;cursor:default}
+.hang{display:flex;gap:8px;flex-wrap:wrap}.hang>*{flex:1 1 140px}
+.loi{font-size:14px;padding:10px 12px;border-radius:12px;background:#FFECEA;color:#9B1C14}
+.ok{background:var(--lanhat);border-color:var(--la)}
+.ok h2{color:var(--la)}
+pre.ban{white-space:pre-wrap;word-break:break-word;background:var(--nen);border-radius:12px;padding:12px;font:14px/1.5 var(--f-chu);margin:0;max-height:260px;overflow:auto}
+.ds{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.ds li{background:var(--nen);border:1px solid var(--vien);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;overflow-wrap:anywhere}
+.ds .ten{font-family:var(--f-td);font-weight:600;font-size:15.5px}
+.ds .mo{color:var(--chu2);font-size:13.5px}
+.ds .tt{align-self:flex-start;font-size:12.5px;border-radius:99px;padding:2px 10px;background:var(--vangnhat)}
+.ds .tt.da{background:var(--lanhat);color:var(--la)}
+.trong{font-size:14px;color:var(--chu2);text-align:center}
+.noi li{margin-bottom:6px}
+a{color:var(--xanh)}
+.vui{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--chu);color:var(--nen);padding:11px 16px;border-radius:16px;font-size:14.5px;max-width:min(92vw,460px);z-index:50;transition:opacity .3s,transform .3s;pointer-events:none;text-align:center}
+.vui.hien{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.vui{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="dau"><span class="ic" aria-hidden="true">📣</span><div><h1>Báo cáo vi phạm Luật Quảng cáo</h1><p>Thấy quảng cáo sữa cho bé sai luật? Ghi lại trong 2 phút, Betibuti giúp bạn gửi đi.</p></div></header>
+
+  <nav class="tabs" role="tablist" aria-label="Chọn phần">
+    <button role="tab" id="tBao" aria-controls="nhBao" aria-selected="true">📣 Báo cáo</button>
+    <button role="tab" id="tLuat" aria-controls="nhLuat" aria-selected="false">📜 Luật nói gì</button>
+    <button role="tab" id="tCua" aria-controls="nhCua" aria-selected="false">🗂️ Của tôi <b id="soCua" hidden>0</b></button>
+  </nav>
+
+  <!-- ===== Báo cáo ===== -->
+  <div id="nhBao" role="tabpanel" aria-labelledby="tBao" style="display:flex;flex-direction:column;gap:14px">
+    <section class="the" style="gap:10px">
+      <div class="icdong"><span>📢<small>Cấm quảng cáo sữa cho bé dưới 24 tháng</small></span><span>🎁<small>Cấm khuyến mại, tặng quà, mẫu thử</small></span><span>🏥<small>Cấm quảng bá ở cơ sở y tế</small></span></div>
+      <p class="nho">Không cấm bán sữa công thức. Luật cấm quảng bá, dụ dỗ để mẹ bỏ bú mẹ. Xem thêm ở phần <a href="#luat">Luật nói gì</a>.</p>
+    </section>
+
+    <section class="the" id="theForm" aria-labelledby="tdForm">
+      <h2 id="tdForm">📣 Báo một vi phạm</h2>
+      <div class="nhanh2"><span>⏱️ 2 phút</span><span>🕶️ Ẩn danh được</span><span>🔒 Ảnh được xóa vị trí</span></div>
+
+      <div class="buoc"><span>1</span>📍 Thấy ở đâu?</div>
+      <select id="bcKenh" aria-label="Bạn thấy ở đâu">
+        <option value="">Chọn nơi bạn thấy</option>
+        <option>Mạng xã hội, livestream, người nổi tiếng (KOL, KOC)</option>
+        <option>Website, ứng dụng, sàn thương mại điện tử</option>
+        <option>Tivi, báo, đài, biển quảng cáo, màn hình nơi công cộng</option>
+        <option>Cửa hàng, siêu thị, nhà thuốc</option>
+        <option>Bệnh viện, phòng khám, trạm y tế</option>
+        <option>Tin nhắn, cuộc gọi, nhóm hoặc câu lạc bộ mẹ bé</option>
+        <option>Sự kiện, hội thảo, lớp tiền sản</option>
+        <option>Nơi khác</option>
+      </select>
+
+      <div class="buoc"><span>2</span>🥛 Sản phẩm nào?</div>
+      <select id="bcSP" aria-label="Loại sản phẩm">
+        <option value="">Chọn loại sản phẩm</option>
+        <option>Sữa công thức cho bé dưới 6 tháng</option>
+        <option>Sữa công thức tiếp theo (6 đến 12 tháng)</option>
+        <option>Sữa cho bé 12 đến 24 tháng</option>
+        <option>Sữa tăng trưởng trên 24 tháng (quảng cáo chéo)</option>
+        <option>Sữa cho bà bầu hoặc mẹ cho con bú (quảng cáo chéo)</option>
+        <option>Bình bú, núm vú, vú ngậm nhân tạo</option>
+        <option>Bột, thức ăn bổ sung cho bé dưới 6 tháng</option>
+        <option>Sản phẩm khác</option>
+      </select>
+      <div class="luoi2">
+        <label for="bcHang">Hãng hoặc nhãn hàng<input type="text" id="bcHang" maxlength="60" placeholder="Ví dụ: tên hãng sữa"></label>
+        <label for="bcTenSP">Tên sản phẩm (nếu biết)<input type="text" id="bcTenSP" maxlength="80"></label>
+      </div>
+
+      <div class="buoc"><span>3</span>👀 Chuyện gì? <small>chọn nhiều được</small></div>
+      <div class="hv" id="bcHV"></div>
+
+      <div class="buoc"><span>4</span>📅 Khi nào, ở đâu?</div>
+      <div class="luoi2">
+        <label for="bcNgay">Ngày bạn thấy<input type="date" id="bcNgay"></label>
+        <label for="bcTinh">Tỉnh, thành phố<select id="bcTinh"><option value="">Chọn tỉnh, thành</option></select></label>
+      </div>
+      <label for="bcNoi">Nơi cụ thể <small>(nếu muốn)</small><input type="text" id="bcNoi" maxlength="120" placeholder="Ví dụ: nhà thuốc ở phường Y, trang Facebook Z, kênh TikTok W"></label>
+
+      <div class="buoc"><span>5</span>✍️ Kể ngắn</div>
+      <textarea aria-label="Bạn thấy, nghe gì" id="bcMoTa" maxlength="800" placeholder="Ví dụ: Một người nổi tiếng livestream giới thiệu sữa công thức cho bé 0 đến 6 tháng, nói uống sữa này bé thông minh hơn, kèm mã giảm giá."></textarea>
+      <p class="nho">Đừng ghi họ tên người khác. Hãy ghi vai trò, như "nhân viên bán hàng" hoặc "một người nổi tiếng". Tên trang, tên kênh công khai thì ghi được.</p>
+
+      <div class="buoc"><span>6</span>📸 Bằng chứng <small>nếu có</small></div>
+      <label for="bcLink">🔗 Link bài, video, trang bán hàng<input type="url" id="bcLink" maxlength="300" placeholder="https://..."></label>
+      <label for="bcAnh">🖼️ Ảnh chụp, tối đa 3<input type="file" id="bcAnh" accept="image/*" multiple></label>
+      <div class="anhxem" id="bcAnhXem"></div>
+      <p class="nho">App tự thu nhỏ ảnh và xóa thông tin vị trí, máy chụp trong ảnh. Nếu ảnh có mặt người hoặc em bé, bạn cắt bớt trước nhé. Bài trên mạng hay bị xóa, nên chụp màn hình ngay khi thấy.</p>
+
+      <div class="buoc"><span>7</span>🙋 Để lại liên hệ?</div>
+      <div class="chon" role="group" aria-label="Ẩn danh hay để lại liên hệ">
+        <button type="button" id="bcAnDanh" aria-pressed="true">🕶️ Ẩn danh</button>
+        <button type="button" id="bcCoTen" aria-pressed="false">📞 Để lại liên hệ</button>
+      </div>
+      <div id="bcLienHeO" hidden class="luoi2">
+        <label for="bcTen">Tên gọi<input type="text" id="bcTen" maxlength="40"></label>
+        <label for="bcLH">SĐT, Zalo hoặc email<input type="text" id="bcLH" maxlength="60"></label>
+      </div>
+
+      <div class="dongythat">
+        <label><input type="checkbox" id="bcThat">Tôi tự thấy và kể đúng.</label>
+        <label><input type="checkbox" id="bcChoPhep">Đồng ý để Betibuti tổng hợp và chuyển tới cơ quan chức năng, nhóm giám sát (không kèm liên hệ của tôi).</label>
+      </div>
+      <div id="bcLoi" class="loi" hidden></div>
+      <button class="nut" id="bcGui">📣 Lập báo cáo</button>
+    </section>
+
+    <section class="the ok" id="theXong" hidden aria-live="polite" aria-labelledby="tdXong">
+      <h2 id="tdXong">💗 Cảm ơn bạn đã lên tiếng</h2>
+      <p id="xongMo">Báo cáo đã lưu trên máy bạn. Bước cuối: gửi cho Betibuti để tổng hợp.</p>
+      <pre class="ban" id="xongBan"></pre>
+      <div class="hang">
+        <button class="nut" id="xongChiaSe">📤 Chia sẻ báo cáo</button>
+        <button class="nut xanh" id="xongChep">📋 Chép nội dung</button>
+      </div>
+      <a class="nut zalo" id="xongZalo" href="https://zalo.me/0931041091" target="_blank" rel="noopener">💬 Gửi Zalo Tư vấn sữa mẹ EASY 0931 041 091</a>
+      <p class="nho">Bấm Chép nội dung, mở Zalo rồi dán vào khung chat. Có ảnh thì gửi kèm ảnh trong Zalo. Bạn cũng có thể tự gửi cho cơ quan chức năng, xem phần <a href="#luat-noi">Gửi ở đâu</a>.</p>
+      <button class="nut vien" id="xongMoi">Báo thêm một vi phạm</button>
+    </section>
+  </div>
+
+  <!-- ===== Luật nói gì ===== -->
+  <div id="nhLuat" role="tabpanel" aria-labelledby="tLuat" hidden style="display:flex;flex-direction:column;gap:14px">
+    <section class="the luat" aria-labelledby="tdLuat">
+      <h2 id="tdLuat">📜 Luật Việt Nam nói gì?</h2>
+      <ul>
+        <li><b>Luật Quảng cáo</b> (2012, sửa đổi 2025) cấm quảng cáo sữa dùng cho trẻ dưới 24 tháng tuổi, sản phẩm dinh dưỡng bổ sung cho trẻ dưới 6 tháng tuổi, bình bú và vú ngậm nhân tạo.</li>
+        <li><b>Nghị định 100/2014/NĐ-CP</b> về kinh doanh, sử dụng sản phẩm dinh dưỡng cho trẻ nhỏ, bình bú và vú ngậm nhân tạo: cấm khuyến mại các sản phẩm này, cấm tặng mẫu thử, quà; cấm hãng quảng bá trong cơ sở y tế và tài trợ hoạt động của nhân viên y tế; nhãn không được dùng hình ảnh, lời lẽ lý tưởng hóa sữa thay thế sữa mẹ.</li>
+        <li><b>Nghị định 38/2021/NĐ-CP</b> quy định xử phạt vi phạm hành chính trong lĩnh vực văn hóa và quảng cáo, gồm cả lỗi quảng cáo sản phẩm bị cấm.</li>
+        <li>Luật áp dụng cho mọi kênh: tivi, báo, biển bảng, điểm bán, website, sàn thương mại điện tử, mạng xã hội, livestream và người có ảnh hưởng.</li>
+      </ul>
+      <details><summary>Bộ quy tắc quốc tế The Code (WHO, 1981)</summary>
+        <ul style="margin-top:8px">
+          <li>Áp dụng cho mọi loại sữa và đồ uống tiếp thị cho trẻ đến 36 tháng tuổi, kể cả sữa tăng trưởng, cùng bình bú, núm vú.</li>
+          <li>Cấm quảng cáo tới mẹ và gia đình, tặng mẫu thử, quà, phiếu giảm giá (Điều 5).</li>
+          <li>Cấm dùng cơ sở y tế để quảng bá, cấm phát sữa miễn phí (Điều 6).</li>
+          <li>Cấm tặng quà, tiền cho nhân viên y tế (Điều 7). Nhãn không có hình em bé, lời lý tưởng hóa (Điều 9).</li>
+          <li>Các nghị quyết sau này cấm cả lời quảng cáo về sức khỏe, trí thông minh, quảng cáo chéo qua sữa bầu, sữa tăng trưởng, và tiếp thị số.</li>
+        </ul>
+      </details>
+      <p class="nho">Phần tóm tắt này để mẹ dễ nhận ra vi phạm, không thay cho văn bản luật. Khi gửi cơ quan chức năng, Betibuti sẽ dẫn đúng điều khoản.</p>
+    </section>
+    <section class="the" id="luat-noi" aria-labelledby="tdNoi">
+      <h2 id="tdNoi">📮 Gửi ở đâu?</h2>
+      <ul class="noi" style="margin:0;padding-left:20px;font-size:15px">
+        <li><b>Betibuti, Tư vấn sữa mẹ EASY</b>: Zalo 0931 041 091. Betibuti tổng hợp bằng chứng của nhiều mẹ rồi gửi một lượt, nên có sức nặng hơn.</li>
+        <li><b>Quảng cáo trên báo, đài, biển bảng, mạng</b>: Sở Văn hóa, Thể thao (và Du lịch) tỉnh, thành nơi bạn thấy, hoặc Bộ Văn hóa, Thể thao và Du lịch.</li>
+        <li><b>Quảng cáo, khuyến mại ở bệnh viện, phòng khám</b>: Sở Y tế tỉnh, thành, hoặc ban giám đốc cơ sở y tế đó.</li>
+        <li><b>Khuyến mại ở cửa hàng, sàn thương mại điện tử</b>: cơ quan quản lý thị trường của tỉnh, thành, hoặc nút Báo cáo của chính sàn.</li>
+        <li><b>Bài trên Facebook, TikTok, YouTube</b>: bấm Báo cáo ngay trên bài, chọn quảng cáo sai luật hoặc lừa đảo.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- ===== Báo cáo của tôi ===== -->
+  <div id="nhCua" role="tabpanel" aria-labelledby="tCua" hidden style="display:flex;flex-direction:column;gap:14px">
+    <section class="the" aria-labelledby="tdCua">
+      <h2 id="tdCua">🗂️ Báo cáo của tôi</h2>
+      <p class="nho">Chỉ nằm trên máy này. Bấm Gửi lại nếu bạn chưa gửi, đánh dấu Đã gửi khi gửi xong.</p>
+      <ul class="ds" id="dsCua"></ul>
+      <p class="trong" id="dsTrong">Bạn chưa lập báo cáo nào.</p>
+    </section>
+  </div>
+</main>
+<div class="vui" id="vui" role="status"></div>
+<script>
+(function(){
+// Khi có Google Apps Script nhận báo cáo, dán URL vào đây (cùng dạng a:'baocao' với ncsm.html). Để trống: chỉ lưu trên máy và gửi qua chia sẻ, Zalo.
+var APPS_SCRIPT_URL='';
+var KHOA='bbt-baocao-qc';
+var $=function(id){return document.getElementById(id)};
+function docMay(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function luuMay(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function loc(s,n){return String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)}
+function homNay(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function ngayVN(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+'/'+m[2]+'/'+m[1]:s}
+var tVui;function vui(t){var v=$('vui');v.textContent=t;v.classList.add('hien');clearTimeout(tVui);tVui=setTimeout(function(){v.classList.remove('hien')},2600)}
+
+/* Hành vi: mã, lời dễ hiểu, căn cứ */
+var HV=[
+ ['qc','Quảng cáo sữa cho bé dưới 24 tháng (tivi, báo, biển, mạng, livestream)','Luật Quảng cáo, Điều 7 · NĐ 100/2014'],
+ ['kol','Người nổi tiếng, KOL, KOC, mẹ bỉm giới thiệu, review, gắn link mua sữa cho bé','Luật Quảng cáo (sửa đổi 2025) · NĐ 100/2014'],
+ ['km','Khuyến mại, giảm giá, mua kèm, tích điểm, quà tặng khi mua sữa cho bé','NĐ 100/2014'],
+ ['qua','Tặng mẫu thử, quà, phiếu giảm giá cho mẹ, gia đình','NĐ 100/2014 · Code Điều 5'],
+ ['binh','Quảng cáo, khuyến mại bình bú, núm vú, vú ngậm nhân tạo','Luật Quảng cáo, Điều 7 · NĐ 100/2014'],
+ ['nv','Nhân viên hãng tiếp cận, tư vấn, xin số điện thoại, lập nhóm Zalo với mẹ','NĐ 100/2014 · Code Điều 5.5'],
+ ['yte','Áp phích, tờ rơi, quà có nhãn sữa trong bệnh viện, phòng khám','NĐ 100/2014 · Code Điều 6'],
+ ['nvyt','Nhân viên y tế nhận quà, tài trợ, hoặc khuyên dùng một nhãn sữa','NĐ 100/2014 · Code Điều 7'],
+ ['taitro','Hãng tài trợ hội thảo, sự kiện, lớp tiền sản, câu lạc bộ mẹ bé','NĐ 100/2014 · WHA 69.9'],
+ ['suckhoe','Lời quảng cáo: thông minh, tăng đề kháng, cao lớn, "gần giống sữa mẹ"','NĐ 100/2014 · WHA 58.32'],
+ ['nhan','Nhãn hoặc bao bì có hình em bé, lời lý tưởng hóa sữa công thức','NĐ 100/2014 · Code Điều 9'],
+ ['cheo','Sữa bầu, sữa tăng trưởng dùng logo, màu, linh vật giống sữa cho bé','Quảng cáo chéo · WHA 69.9'],
+ ['khac','Chuyện khác mà bạn thấy chưa đúng','']
+];
+var hvMap={};HV.forEach(function(h){hvMap[h[0]]=h[1]});
+HV.forEach(function(h){
+  var l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.value=h[0];
+  var d=document.createElement('div');d.textContent=h[1];if(h[2]){var s=document.createElement('small');s.textContent=h[2];d.appendChild(s)}
+  l.appendChild(i);l.appendChild(d);$('bcHV').appendChild(l);
+});
+// 34 tỉnh, thành từ 1/7/2025 (cùng danh sách với ncsm.html)
+['An Giang','Bắc Ninh','Cà Mau','Cao Bằng','Cần Thơ','Đà Nẵng','Đắk Lắk','Điện Biên','Đồng Nai','Đồng Tháp','Gia Lai','Hà Nội','Hà Tĩnh','Hải Phòng','Hưng Yên','Huế','Khánh Hòa','Lai Châu','Lâm Đồng','Lạng Sơn','Lào Cai','Nghệ An','Ninh Bình','Phú Thọ','Quảng Ngãi','Quảng Ninh','Quảng Trị','Sơn La','Tây Ninh','Thái Nguyên','Thanh Hóa','TP. Hồ Chí Minh','Tuyên Quang','Vĩnh Long'].forEach(function(t){var o=document.createElement('option');o.value=t;o.textContent=t;$('bcTinh').appendChild(o)});
+$('bcNgay').value=homNay();$('bcNgay').max=homNay();
+
+/* Tab */
+function theoHash(){
+  var h=location.hash.slice(1),p=h==='luat'||h==='luat-noi'?'Luat':h==='cua'?'Cua':'Bao';
+  ['Bao','Luat','Cua'].forEach(function(k){$('nh'+k).hidden=k!==p;$('t'+k).setAttribute('aria-selected',k===p)});
+  if(p==='Cua')veCua();
+  if(h==='luat-noi')setTimeout(function(){$('luat-noi').scrollIntoView({behavior:'smooth'})},30);else window.scrollTo(0,0);
+}
+$('tBao').onclick=function(){location.hash='bao'};$('tLuat').onclick=function(){location.hash='luat'};$('tCua').onclick=function(){location.hash='cua'};
+window.addEventListener('hashchange',theoHash);
+
+var anDanh=true;
+function datAnDanh(v){anDanh=v;$('bcAnDanh').setAttribute('aria-pressed',v);$('bcCoTen').setAttribute('aria-pressed',!v);$('bcLienHeO').hidden=v}
+$('bcAnDanh').onclick=function(){datAnDanh(true)};$('bcCoTen').onclick=function(){datAnDanh(false)};
+
+/* Ảnh: vẽ lại qua canvas để thu nhỏ và bỏ EXIF (vị trí GPS, máy chụp) */
+var anhs=[];
+function thuNho(file){return new Promise(function(ok,loi){
+  if(!/^image\//.test(file.type)||file.size>25e6){loi(new Error('anh'));return}
+  var u=URL.createObjectURL(file),im=new Image();
+  im.onload=function(){var m=900,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,m/Math.max(w,h));
+    var c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.62))};
+  im.onerror=function(){URL.revokeObjectURL(u);loi(new Error('anh'))};im.src=u;
+})}
+function veAnh(){var x=$('bcAnhXem');x.textContent='';anhs.forEach(function(a,i){var f=document.createElement('figure'),im=document.createElement('img');im.src=a;im.alt='Ảnh bằng chứng '+(i+1);var b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Bỏ ảnh '+(i+1));b.onclick=function(){anhs.splice(i,1);veAnh()};f.appendChild(im);f.appendChild(b);x.appendChild(f)})}
+$('bcAnh').onchange=async function(){var fs=Array.from(this.files||[]);for(var i=0;i<fs.length&&anhs.length<3;i++){try{anhs.push(await thuNho(fs[i]))}catch(e){}}this.value='';veAnh()};
+
+/* Văn bản báo cáo để chia sẻ, chép, gửi Zalo */
+function banChu(d){
+  var L=['📣 BÁO CÁO VI PHẠM LUẬT QUẢNG CÁO (sản phẩm cho trẻ nhỏ)','Gửi qua app Betibuti · mã '+d.id,'',
+    '• Ngày thấy: '+ngayVN(d.ngay)+(d.tinh?' · '+d.tinh:''),'• Nơi thấy: '+d.kenh+(d.noi?' · '+d.noi:''),
+    '• Sản phẩm: '+d.sp+(d.hang?' · Hãng: '+d.hang:'')+(d.tenSP?' · '+d.tenSP:''),
+    '• Hành vi:'];
+  d.hv.forEach(function(k){L.push('   - '+(hvMap[k]||k))});
+  L.push('• Mô tả: '+d.moTa);
+  if(d.link)L.push('• Link: '+d.link);
+  if(d.anh&&d.anh.length)L.push('• Có '+d.anh.length+' ảnh chụp kèm theo');
+  if(!d.anDanh&&d.lienHe)L.push('• Người báo: '+(d.ten||'')+' · '+d.lienHe);else L.push('• Người báo: ẩn danh');
+  return L.join('\n');
+}
+function anhThanhFile(d){try{return (d.anh||[]).map(function(s,i){var b=atob(s.split(',')[1]),a=new Uint8Array(b.length);for(var j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return new File([a],'bang-chung-'+d.id+'-'+(i+1)+'.jpg',{type:'image/jpeg'})})}catch(e){return []}}
+async function chiaSe(d){
+  var text=banChu(d);
+  if(navigator.share){
+    var files=anhThanhFile(d),goi={title:'Báo cáo vi phạm Luật Quảng cáo',text:text};
+    if(files.length&&navigator.canShare&&navigator.canShare({files:files}))goi.files=files;
+    try{await navigator.share(goi);return}catch(e){if(e&&e.name==='AbortError')return}
+  }
+  chep(text);
+}
+async function chep(text){
+  try{await navigator.clipboard.writeText(text);vui('Đã chép. Mở Zalo rồi dán vào khung chat nhé.');return}catch(e){}
+  var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();
+  var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);
+  vui(ok?'Đã chép. Mở Zalo rồi dán vào khung chat nhé.':'Máy chưa cho chép tự động. Bạn giữ tay trên khung chữ để chép nhé.');
+}
+
+/* Lưu: trên máy; nếu có Apps Script thì gửi luôn */
+function dsCua(){var d=docMay(KHOA);return Array.isArray(d)?d:[]}
+function luuCua(ds){
+  // giữ tối đa 30 báo cáo; nếu bộ nhớ đầy thì bỏ ảnh của báo cáo cũ
+  ds=ds.slice(0,30);
+  if(luuMay(KHOA,ds))return true;
+  for(var i=ds.length-1;i>0;i--){if(ds[i].anh&&ds[i].anh.length){ds[i].anh=[];ds[i].boAnh=true;if(luuMay(KHOA,ds))return true}}
+  return luuMay(KHOA,ds.map(function(x,i){return i?x:Object.assign({},x,{anh:[],boAnh:true})}));
+}
+function congChauLoc(){try{var v=JSON.parse(localStorage.getItem('bbt-chau-loc')||'{}')||{};v.baocaoqc=Math.min(100,dsCua().length*5);localStorage.setItem('bbt-chau-loc',JSON.stringify(v))}catch(e){}}
+function maNgauNhien(){var d=new Date();return 'QC'+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Array.from(crypto.getRandomValues(new Uint8Array(2))).map(function(b){return b.toString(16).padStart(2,'0')}).join('').toUpperCase()}
+
+var hienTai=null;
+$('bcGui').onclick=async function(){
+  var e=$('bcLoi'),hv=Array.from(document.querySelectorAll('#bcHV input:checked')).map(function(i){return i.value});
+  var link=loc($('bcLink').value,300);
+  var thieu=!$('bcKenh').value?'Bạn chọn nơi bạn thấy (bước 1) nhé.':!$('bcSP').value?'Bạn chọn loại sản phẩm (bước 2) nhé.':!hv.length?'Bạn chọn ít nhất một chuyện bạn thấy (bước 3) nhé.':
+    loc($('bcMoTa').value,800).length<10?'Bạn kể ngắn vài câu ở bước 5 nhé.':(link&&!/^https?:\/\/[^\s]+\.[^\s]+/i.test(link))?'Đường link cần bắt đầu bằng https://':
+    (!anDanh&&!loc($('bcLH').value,60))?'Bạn ghi SĐT, Zalo hoặc email, hoặc chọn Ẩn danh.':(!$('bcThat').checked||!$('bcChoPhep').checked)?'Bạn đánh dấu hai ô xác nhận ở cuối nhé.':'';
+  if(thieu){e.textContent=thieu;e.hidden=false;e.scrollIntoView({behavior:'smooth',block:'center'});return}
+  e.hidden=true;var b=$('bcGui');b.disabled=true;b.textContent='Đang lập...';
+  var d={id:maNgauNhien(),kenh:loc($('bcKenh').value,80),sp:loc($('bcSP').value,80),hang:loc($('bcHang').value,60),tenSP:loc($('bcTenSP').value,80),hv:hv,
+    ngay:/^\d{4}-\d{2}-\d{2}$/.test($('bcNgay').value)?$('bcNgay').value:homNay(),tinh:loc($('bcTinh').value,30),noi:loc($('bcNoi').value,120),
+    moTa:loc($('bcMoTa').value,800),link:link,anh:anhs.slice(0,3),anDanh:anDanh,ten:anDanh?'':loc($('bcTen').value,40),lienHe:anDanh?'':loc($('bcLH').value,60),
+    t:Date.now(),daGui:false};
+  var daLenMay=false;
+  if(APPS_SCRIPT_URL){try{var r=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'baocao',loai:'luat-qc',d:Object.assign({},d,{hv:d.hv.map(function(k){return hvMap[k]||k})})})});var j=await r.json();if(j&&j.ok){daLenMay=true;d.daGui=true}}catch(err){}}
+  var ds=dsCua();ds.unshift(d);luuCua(ds);congChauLoc();
+  hienTai=d;
+  $('xongMo').textContent=daLenMay?'Báo cáo đã gửi tới Betibuti và lưu trên máy bạn. Bạn có thể chia sẻ thêm cho cơ quan chức năng.':'Báo cáo đã lưu trên máy bạn (+5 💎 Châu Lộc). Bước cuối: gửi cho Betibuti để tổng hợp.';
+  $('xongBan').textContent=banChu(d);
+  $('theForm').hidden=true;$('theXong').hidden=false;$('theXong').scrollIntoView({behavior:'smooth',block:'start'});
+  b.disabled=false;b.textContent='📣 Lập báo cáo';demCua();
+};
+$('xongChiaSe').onclick=function(){if(hienTai){chiaSe(hienTai);danhDauGui(hienTai.id)}};
+$('xongChep').onclick=function(){if(hienTai){chep(banChu(hienTai));danhDauGui(hienTai.id)}};
+$('xongZalo').addEventListener('click',function(){if(hienTai){chep(banChu(hienTai));danhDauGui(hienTai.id)}});
+$('xongMoi').onclick=function(){
+  ['bcKenh','bcSP','bcHang','bcTenSP','bcTinh','bcNoi','bcMoTa','bcLink','bcTen','bcLH'].forEach(function(id){$(id).value=''});
+  document.querySelectorAll('#bcHV input').forEach(function(i){i.checked=false});$('bcThat').checked=false;$('bcChoPhep').checked=false;
+  $('bcNgay').value=homNay();anhs=[];veAnh();datAnDanh(true);hienTai=null;$('theXong').hidden=true;$('theForm').hidden=false;window.scrollTo(0,0);
+};
+function danhDauGui(id){var ds=dsCua();ds.forEach(function(x){if(x.id===id)x.daGui=true});luuCua(ds)}
+
+/* Báo cáo của tôi */
+function demCua(){var n=dsCua().length;$('soCua').textContent=n;$('soCua').hidden=!n}
+function veCua(){
+  var ds=dsCua(),ul=$('dsCua');ul.textContent='';$('dsTrong').hidden=ds.length>0;
+  ds.forEach(function(d){
+    var li=document.createElement('li');
+    var h=document.createElement('div');h.className='ten';h.textContent=(d.hang||'Không rõ hãng')+' · '+ngayVN(d.ngay)+(d.tinh?' · '+d.tinh:'');li.appendChild(h);
+    var m=document.createElement('div');m.className='mo';m.textContent=(d.hv||[]).map(function(k){return hvMap[k]||k}).join('; ');li.appendChild(m);
+    var mt=document.createElement('div');mt.textContent=d.moTa;li.appendChild(mt);
+    var tt=document.createElement('span');tt.className='tt'+(d.daGui?' da':'');tt.textContent=(d.daGui?'✓ Đã gửi':'Chưa gửi')+' · mã '+d.id+(d.boAnh?' · ảnh đã bỏ do máy đầy':'');li.appendChild(tt);
+    var hg=document.createElement('div');hg.className='hang';
+    var b1=document.createElement('button');b1.type='button';b1.className='nut nhe';b1.textContent='📤 Gửi lại';b1.onclick=function(){chiaSe(d);danhDauGui(d.id);setTimeout(veCua,300)};
+    var b2=document.createElement('button');b2.type='button';b2.className='nut vien nhe';b2.textContent=d.daGui?'Xóa khỏi máy':'Đánh dấu đã gửi';
+    b2.onclick=function(){var ds2=dsCua();if(d.daGui){ds2=ds2.filter(function(x){return x.id!==d.id})}else ds2.forEach(function(x){if(x.id===d.id)x.daGui=true});luuCua(ds2);congChauLoc();demCua();veCua()};
+    hg.appendChild(b1);hg.appendChild(b2);li.appendChild(hg);ul.appendChild(li);
+  });
+}
+demCua();theoHash();
+})();
+</script>
+</body>
+</html>

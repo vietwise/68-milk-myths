@@ -25,6 +25,12 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 - Miễn phí cả hai bản: Sách, Bài giảng, Huy chương (8 mốc).
 - Cần Pro: NCSM và Quạt Thần đầy đủ.
 
+## Báo cáo vi phạm Luật QC
+
+- Trang `bao-cao-qc.html`, ô trang chủ `#bao-cao-qc`, có ở cả hai bản, miễn phí. Chuyển từ tab Báo vi phạm The Code của NCSM, đổi căn cứ sang Luật Quảng cáo, NĐ 100/2014, NĐ 38/2021.
+- Báo cáo lưu trên máy (`bbt-baocao-qc`, +5 Châu Lộc mỗi báo cáo, nguồn `baocaoqc`), gửi đi bằng Chia sẻ, Chép hoặc Zalo EASY 0931 041 091.
+- Muốn báo cáo về thẳng Google Sheet: dán URL Apps Script vào `APPS_SCRIPT_URL` đầu script (gửi `a:'baocao', loai:'luat-qc'`).
+
 ## Giá
 
 - Dùng thử 72 giờ mỗi thiết bị (localStorage `bbt-thu`).
