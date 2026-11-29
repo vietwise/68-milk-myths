@@ -241,6 +241,48 @@ body.rtl #view{text-align:right}
 body.rtl #view .prose ul{padding-right:1.2em;padding-left:0}
 body.rtl #view .crumb,body.rtl #view .chead{text-align:right}
 
+/* đợt 1: công cụ, tìm kiếm, con số, lộ trình, phiếu */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:520px){.tools{grid-template-columns:1fr}}
+.tool{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tool span{grid-row:span 2;font-size:26px}
+.tool b{font-size:16px;line-height:1.3}
+.tool small{color:var(--muted);font-size:13px;line-height:1.35}
+.tool:hover,.stage:hover,.numc:hover{border-color:var(--pink);background:var(--pink-soft)}
+.sbox input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.sbox input:focus{outline:none;border-color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px}
+.snip{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:6px}
+mark{background:color-mix(in srgb,var(--gold-hi) 60%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.numc{display:grid;gap:2px;align-content:start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
+.numc b{font-size:22px;line-height:1.15;color:var(--pink);font-variant-numeric:tabular-nums}
+.numc span{font-size:15px;line-height:1.4}
+.numc small{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.stage{display:grid;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stage .ico{font-size:28px}
+.stage b{font-size:17px}
+.stage small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.pathcard{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--pink-soft);border-radius:18px;padding:14px 18px}
+.pathcard>div{flex:1 1 220px;min-width:0}
+.pathcard b{display:block;color:var(--pink-ink)}
+.pathcard small{display:block;color:var(--muted);font-size:14px;line-height:1.45}
+.pathnext{display:grid;gap:2px;text-align:left;background:var(--pink-soft);border:0;border-radius:16px;padding:12px 16px}
+.pathnext span{font-size:13px;color:var(--muted)}
+.pathnext b{color:var(--pink-ink)}
+.poll{background:var(--surface);border:1.5px solid var(--gold);border-radius:18px;padding:18px;display:grid;gap:12px}
+.poll>b{font-size:19px;color:var(--pink-ink)}
+.pq,.pr{border-top:1px solid var(--line);padding-top:10px}
+.pq p,.pr p{margin:0 0 8px;font-weight:600;color:var(--myth)}
+.pa{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pa button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 6px;font-weight:700;font-size:15px}
+.pa button[aria-pressed="true"]{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-ink)}
+.pr span{font-size:14px;color:var(--muted)}
+.pr i{font-style:normal;font-weight:700}
+.pr i.sai{color:var(--ok)} .pr i.dung{color:var(--bad)}
+.listenrow{gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -424,12 +466,12 @@ function vHome() {
     <h1>${esc(UI.subtitle)}</h1>
     <div class="tag"><s>${esc(UI.wrong)}</s><span aria-hidden="true">→</span><strong>${esc(UI.right)}</strong></div>
     <div class="byline">${esc(UI.author)}<br>${esc(UI.award)}</div>
-    <div class="stats"><span><b>${r.size}</b>/68 ${esc(UI.mythsRead)}</span><span><b>${Object.keys(g).length}</b>/11 ${esc(UI.gamesDone)}</span></div>
+    <div class="stats"><span><b>${r.size}</b>/68 ${esc(UI.mythsRead)}</span><span><b>${Object.keys(g).length}</b>/11 ${esc(UI.gamesDone)}</span>${totalChanged() ? `<span><b>${totalChanged()}</b> điều đã đổi ý</span>` : ""}</div>
     <div class="cta">${last ? `<button class="btn" data-go="m${Math.min(last + (r.has(last) ? 1 : 0), 68)}">${esc(UI.cont)}</button>` : `<button class="btn" data-go="intro">${esc(UI.start)}</button>`}
       ${true ? `<button class="btn ghost" data-go="nghe">🎧 Nghe sách nói</button>` : ""}</div>
     <div class="cta"><button class="btn ghost" id="dlaudio" data-act="dlaudio">${AudioDL.label()}</button></div>
   </div></section>`;
-  h += courseCard();
+  h += pathCard() + tools() + courseCard();
   h += `<div class="sect">${esc(UI.contents)}</div><div class="list">`;
   h += `<button class="row" data-go="intro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.intro)}</b><small>${esc(UI.introSub)}</small></span><span class="side"></span></button>`;
   BOOK.chapters.forEach((c, i) => {
@@ -454,6 +496,7 @@ function vChapter(i) {
   let h = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button>
     <span class="eyebrow">${esc(UI.chapter)} ${ROMAN[i]}</span><h2>${esc(c.title)}</h2></div>`;
   if (locked) h += paywall(false);
+  if (!locked && pollPending(i)) return h + `<div id="pollbox"></div>`;
   h += `<div class="list">`;
   for (const n of c.myths) {
     const m = BOOK.myths[n - 1];
@@ -463,7 +506,7 @@ function vChapter(i) {
   h += `</div>`;
   if (!locked) h += `<div class="playcard"><div><b>${esc(UI.play)}</b><small>${esc(UI.playSub)}</small>${g ? `<div>${starsHtml(g.stars)} <small>${esc(UI.best)}: ${g.score}/${g.max}</small></div>` : ""}</div>
     <button class="btn gold" data-go="g${i + 1}">${esc(UI.game)}</button></div>`;
-  return h;
+  return h + pollResult(i);
 }
 
 async function vMyth(n) {
@@ -476,11 +519,15 @@ async function vMyth(n) {
   let p = m;
   if (m.lock) { try { p = await dec(m.lock); } catch { view.innerHTML = head + paywall(false); return; } }
   if (location.hash !== "#m" + n) return;
+  if (c.myths[0] === n && pollPending(ci)) {
+    view.innerHTML = `<div class="chead"><button class="crumb" data-go="c${ci + 1}">← ${esc(UI.chapter)} ${ROMAN[ci]} · ${esc(c.title)}</button></div><div id="pollbox"></div>`;
+    pollCard(ci, "before", $("#pollbox"), () => { vMyth(n); window.scrollTo(0, 0); }); return;
+  }
   markRead(n);
-  $("#content").innerHTML = (true ? `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button></div>` : "") + `<section class="story prose"><h3>${esc(UI.story)}</h3>${prose(p.story)}</section>
+  $("#content").innerHTML = (true ? `<div class="listenrow"><button class="btn ghost listen" data-act="listen">🎧 Nghe sách nói</button><button class="btn ghost listen" data-act="share" data-n="${n}">📤 Gửi cho người thân</button></div>` : "") + `<section class="story prose"><h3>${esc(UI.story)}</h3>${prose(p.story)}</section>
      <section class="truth prose"><h3>${esc(UI.truth)} ${n}</h3>${prose(p.body)}</section>
      <div class="pager">${n > 1 ? `<button class="btn ghost" data-go="m${n - 1}">← ${esc(UI.prev)}</button>` : ""}
-     ${last ? `<button class="btn gold" data-go="g${ci + 1}">${esc(UI.play)}</button>` : `<button class="btn" data-go="m${n + 1}">${esc(UI.next)} →</button>`}</div>`;
+     ${last ? `<button class="btn gold" data-go="g${ci + 1}">${esc(UI.play)}</button>` : `<button class="btn" data-go="m${n + 1}">${esc(UI.next)} →</button>`}</div>${pathNextRow(n)}`;
 }
 
 async function vPlain(which) {
@@ -560,7 +607,10 @@ function vGame(ci) {
     g.innerHTML = `<div class="gcard result"><div class="bigstars">${[1,2,3].map(k => k <= stars ? "★" : `<span class="off">★</span>`).join("")}</div>
       <h3>${esc(UI.done)} ${ROMAN[ci]}</h3><div class="score">${score}/${max} ${esc(UI.points)}</div>
       <div class="keys"><b>${esc(UI.keyPoints)}</b><ul>${c.myths.map(n => `<li>${esc(T(n).truth)}</li>`).join("")}</ul></div>
-      <div class="cta" style="justify-content:center">${nextCh}<button class="btn ghost" data-go="g${ci + 1}" data-again="1">${esc(UI.again)}</button>${askBtn()}</div></div>` + courseCard();
+      <div class="cta" style="justify-content:center">${nextCh}<button class="btn ghost" data-go="g${ci + 1}" data-again="1">${esc(UI.again)}</button>${askBtn()}</div></div><div id="pollafter"></div>` + courseCard();
+    const p = polls()[ci + 1], pa = $("#pollafter");
+    if (p && p.before && !p.after) pollCard(ci, "after", pa, () => { pa.innerHTML = pollResult(ci); });
+    else if (p && p.after) pa.innerHTML = pollResult(ci);
   };
   round1(0);
 }
@@ -757,12 +807,234 @@ const Audio68 = (() => {
   return A;
 })();
 
+/* ---------- đợt 1: tìm kiếm, con số cần nhớ, lộ trình, phiếu trước–sau, thiệp chia sẻ ---------- */
+// Bỏ dấu từng ký tự (giữ 1:1 vị trí) để gõ không dấu vẫn tìm ra, và tô sáng đúng chỗ trên chữ gốc.
+const fold1 = ch => { const n = ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d"); return n.length === 1 ? n : (n[0] || " "); };
+const fold = s => Array.from(String(s || "").normalize("NFC"), fold1).join("");
+const clean = s => String(s || "").replace(/\[\[POEM\]\]|§CAP§/g, "").replace(/\t/g, " ");
+let IDX = null;
+function buildIdx() {
+  if (IDX) return IDX;
+  IDX = BOOK.myths.map(m => { const head = m.myth + " · " + m.truth, text = clean(m.story + "\n" + m.body).normalize("NFC");
+    return { key: "m" + m.n, n: m.n, m, nhead: fold(head), text, ntext: fold(text) }; });
+  [["intro", UI.intro, BOOK.intro], ["outro", UI.outro, BOOK.outro]].forEach(([key, title, t]) => { const text = clean(t).normalize("NFC"); IDX.push({ key, title, nhead: fold(title), text, ntext: fold(text) }); });
+  return IDX;
+}
+const reEsc = w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Đếm lần xuất hiện, bắt đầu ở đầu một từ ("da" không khớp giữa chữ "dang"); whole = phải trọn từ.
+const rx = (w, whole) => new RegExp("(?:^|[^a-z0-9])(" + reEsc(w) + ")" + (whole ? "(?![a-z0-9])" : ""), "g");
+const countRx = (hay, r) => { r.lastIndex = 0; let c = 0; while (r.exec(hay) && c < 50) c++; return c; };
+function snippet(d, terms) {
+  let at = -1; const rs = terms.map(t => rx(t.w, t.whole));
+  for (const r of rs) { r.lastIndex = 0; const m = r.exec(d.ntext); if (m) { const i = m.index + m[0].length - m[1].length; if (at < 0 || i < at) at = i; } }
+  if (at < 0) return "";
+  let s = Math.max(0, at - 60), e = Math.min(d.text.length, at + 140);
+  while (s > 0 && !/\s/.test(d.text[s - 1])) s--; while (e < d.text.length && !/\s/.test(d.text[e])) e++;
+  const raw = d.text.slice(s, e).replace(/\n/g, " "), nraw = d.ntext.slice(s, e);
+  const hit = new Array(raw.length).fill(false);
+  for (const r of rs) { r.lastIndex = 0; let m; while ((m = r.exec(nraw))) { const i = m.index + m[0].length - m[1].length; for (let k = i; k < i + m[1].length; k++) hit[k] = true; } }
+  let h = "", open = false;
+  for (let k = 0; k < raw.length; k++) { if (hit[k] !== open) { h += hit[k] ? "<mark>" : "</mark>"; open = hit[k]; } h += esc(raw[k]); }
+  if (open) h += "</mark>";
+  return (s > 0 ? "…" : "") + h + (e < d.text.length ? "…" : "");
+}
+function search(q) {
+  const words = fold(q).split(/[^a-z0-9%,]+/).map(w => w.replace(/^[,]+|[,]+$/g, "")).filter(w => w.length >= 2 || /\d/.test(w));
+  if (!words.length) return { terms: [], hits: [] };
+  const score = terms => { const out = [];
+    for (const d of buildIdx()) { let sc = 0, ok = true;
+      for (const t of terms) { const a = countRx(d.nhead, rx(t.w, t.whole)), b = countRx(d.ntext, rx(t.w, t.whole)); if (!a && !b) { ok = false; break; } sc += a * 20 + Math.min(b, 12); }
+      if (ok) out.push({ d, score: sc }); }
+    return out; };
+  // Nhiều chữ: ưu tiên bài có nguyên cụm ("vàng da"), không có thì mới tìm bài có đủ từng chữ.
+  let terms = words.length > 1 ? [{ w: words.join(" "), whole: true }] : [{ w: words[0], whole: false }];
+  let hits = score(terms);
+  if (!hits.length && words.length > 1) { terms = words.map((w, i) => ({ w, whole: i < words.length - 1 })); hits = score(terms); }
+  hits.sort((x, y) => y.score - x.score || (x.d.n || 99) - (y.d.n || 99));
+  return { terms, hits };
+}
+const QUICK = ["móng giò", "vàng da", "tắc tia", "bú đêm", "nứt đầu vú", "máy hút sữa", "trữ đông", "đi làm", "ăn dặm", "táo bón", "vitamin D", "uống nước", "sinh mổ", "cai sữa"];
+let lastQ = "";
+function vSearch() {
+  view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Tìm trong sách</h2></div>
+    <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Gõ điều bạn đang lo, ví dụ: vàng da" aria-label="Tìm trong sách" value="${esc(lastQ)}"></div>
+    <div class="chips">${QUICK.map(w => `<button class="chip" data-q="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+    ${curLang() !== "vi" ? `<p class="muted">Ô tìm kiếm dò trên bản tiếng Việt gốc. Bạn có thể bấm các gợi ý ở trên.</p>` : ""}
+    <div id="sres"></div>`;
+  const inp = $("#q"), out = $("#sres");
+  const run = () => {
+    lastQ = inp.value; const { terms, hits } = search(inp.value);
+    if (!terms.length) { out.innerHTML = `<p class="muted">Gõ không dấu cũng được. Kết quả hiện ngay khi bạn gõ.</p>`; return; }
+    if (!hits.length) { out.innerHTML = `<p class="muted">Chưa thấy bài nào có “${esc(inp.value)}”. Bạn thử từ ngắn hơn, hoặc xem <button class="linkbtn" data-go="so">Con số cần nhớ</button>.</p>`; return; }
+    out.innerHTML = `<p class="muted">${hits.length} bài có nhắc tới</p><div class="list">` + hits.slice(0, 40).map(({ d }) => d.m
+      ? `<button class="row" data-go="${d.key}"><span class="num">${d.n}</span><span class="row-t"><small class="m">${esc(d.m.myth)}</small><b>${esc(d.m.truth)}</b><span class="snip">${snippet(d, terms)}</span></span><span class="side"><span class="dot${readSet().has(d.n) ? " on" : ""}"></span></span></button>`
+      : `<button class="row" data-go="${d.key}"><span class="num">✦</span><span class="row-t"><b>${esc(d.title)}</b><span class="snip">${snippet(d, terms)}</span></span><span class="side"></span></button>`).join("") + `</div>`;
+  };
+  let t; inp.oninput = () => { clearTimeout(t); t = setTimeout(run, 120); };
+  view.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { inp.value = b.dataset.q; run(); });
+  run(); if (!lastQ) inp.focus();
+}
+
+// Con số cần nhớ: mỗi con số lấy nguyên văn từ bài trong sách, bấm để mở bài gốc.
+const NUMS = [
+  ["Dạ dày và cữ bú của bé", [
+    ["5–7 ml", "mỗi cữ ngày đầu tiên, bằng 1–1,5 thìa nhỏ", 13], ["25 ml", "mỗi cữ ngày thứ 3", 13], ["50 ml", "mỗi cữ ngày thứ 7", 13],
+    ["75 ml", "mỗi cữ ngày thứ 10", 13], ["100 ml", "mỗi cữ từ 1 đến 6 tháng", 13], ["14 → 10 → 8 cữ", "mỗi ngày: ngày đầu, sau tuần đầu, sau tháng đầu", 13]]],
+  ["Các mốc tạo sữa", [
+    ["Tuần 16–20", "của thai kỳ, sữa vàng đầu tiên bắt đầu được tạo", 1], ["72 giờ", "sau sinh, sữa già bắt đầu về", 1],
+    ["Tuần thứ 6", "sau sinh, vú có thể không còn căng mà mẹ vẫn đủ sữa", 30]]],
+  ["Trước và ngay sau sinh", [
+    ["Tuần 20–36", "chăm sóc bầu vú, massage “3 bước, 3 phút Betibuti”", 9], ["Tuần 36", "có thể bắt đầu vắt trữ sữa vàng đầu tiên, nếu làm đúng cách", 11],
+    ["3 phút", "chờ ít nhất trước khi kẹp cắt dây nhau, bé nhận thêm máu và sắt", 14]]],
+  ["Bảo quản sữa mẹ vắt ra", [
+    ["1 giờ", "phòng nóng trên 29°C", 32], ["6 giờ", "phòng máy lạnh dưới 26°C", 32], ["24 giờ", "túi đá khô khi vận chuyển", 32],
+    ["48 giờ", "ngăn mát tủ lạnh", 32], ["2 tuần", "ngăn đá tủ lạnh nhỏ 1 cửa", 32], ["3 tháng", "ngăn đá có cửa riêng (tủ 2 cửa)", 32],
+    ["12 tháng", "tủ đông chuyên dụng −18°C", 32], ["24 giờ", "rã đông trong ngăn mát, dùng hết trong 24 giờ tiếp theo", 32],
+    ["1 giờ", "sữa đã làm ấm phải dùng hết, không trữ đông lại", 32]]],
+  ["Những con số tiếp sức", [
+    ["98%", "bà mẹ có thể nuôi con sữa mẹ hoàn toàn", 26], ["0 ml nước", "cho bé bú mẹ hoàn toàn 6 tháng đầu, kể cả trời nóng", 36],
+    ["23 ml → 64 ml", "bé uống 23 ml nước thì bú giảm 64 ml sữa mẹ trong 8 giờ", 36], ["4–5 đến 9–10 cữ", "bú hoặc hút mỗi ngày để giữ sữa, “con số kỳ diệu” khác nhau ở mỗi mẹ", 51],
+    ["9 nguyên tắc", "ăn dặm cho trẻ bú mẹ của WHO", 50], ["Ngoài 2 tuổi", "cai sữa dần dần, không cai đột ngột", 52],
+    ["19,6%", "trẻ dưới 6 tháng ở Việt Nam bú mẹ hoàn toàn (số liệu 2010)", 4]]],
+];
+function vNums() {
+  let h = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Con số cần nhớ</h2></div>
+    <p class="muted">Mỗi con số lấy từ một bài trong sách. Chạm vào để đọc bài gốc.</p>`;
+  for (const [title, rows] of NUMS) {
+    h += `<div class="sect">${esc(title)}</div><div class="nums">` + rows.map(([v, t, n]) =>
+      `<button class="numc" data-go="m${n}"><b>${esc(v)}</b><span>${esc(t)}</span><small>Giác ngộ ${n}</small></button>`).join("") + `</div>`;
+  }
+  view.innerHTML = h;
+}
+
+// Lộ trình theo giai đoạn (bản gợi ý, tác giả duyệt lại).
+const STAGES = [
+  ["mangthai", "🤰", "Đang mang thai", "Chuẩn bị bầu vú, sữa non, giờ đầu sau sinh", [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 24, 1, 26]],
+  ["moisinh", "👶", "Bé từ 0 đến 6 tuần", "Ngậm bắt vú, cữ bú, vàng da, đau vú", [13, 16, 17, 18, 19, 21, 22, 23, 25, 26, 29, 38, 48, 56]],
+  ["6thang", "🍼", "Bé từ 6 tuần đến 6 tháng", "Vú hết căng, ngủ, trớ, phân, nước, vitamin", [30, 33, 34, 35, 36, 40, 45, 46, 47, 49, 27, 28, 32, 43]],
+  ["dilam", "💼", "Sắp ăn dặm hoặc đi làm lại", "Giữ sữa lâu dài, trữ sữa, cai sữa", [50, 51, 28, 32, 31, 47, 52, 53]],
+  ["me", "💗", "Sức khỏe của mẹ", "Thuốc, tiêm chủng, làm đẹp, có thai tiếp", [54, 55, 56, 57, 58, 59, 60, 61, 62, 6]],
+  ["nguoithan", "👨‍👩‍👧", "Bố, ông bà, người thân", "Những điều cả nhà nên cùng biết", [64, 1, 36, 47, 16, 40, 3, 65]],
+];
+const stageNow = () => STAGES.find(s => s[0] === store.get("stage", ""));
+function pathNext(st) { const r = readSet(); return st[4].find(n => !r.has(n)); }
+function vPath() {
+  const st = stageNow();
+  if (!st) {
+    view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Lộ trình của tôi</h2></div>
+      <p class="muted">Bạn đang ở giai đoạn nào? App xếp sẵn những bài nên đọc trước.</p>
+      <div class="stages">${STAGES.map(s => `<button class="stage" data-stage="${s[0]}"><span class="ico" aria-hidden="true">${s[1]}</span><b>${esc(s[2])}</b><small>${esc(s[3])} · ${s[4].length} bài</small></button>`).join("")}</div>`;
+    view.querySelectorAll("[data-stage]").forEach(b => b.onclick = () => { store.set("stage", b.dataset.stage); vPath(); window.scrollTo(0, 0); });
+    return;
+  }
+  const r = readSet(), done = st[4].filter(n => r.has(n)).length, nx = pathNext(st);
+  view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button>
+      <span class="eyebrow">Lộ trình của tôi</span><h2>${st[1]} ${esc(st[2])}</h2></div>
+    <div class="stats"><span><b>${done}</b>/${st[4].length} bài đã đọc</span></div><div class="meter"><i style="width:${Math.round(done / st[4].length * 100)}%"></i></div>
+    <div class="cta">${nx ? `<button class="btn" data-go="m${nx}">Đọc bài tiếp theo</button>` : `<span class="muted">Bạn đã đọc hết lộ trình này. Chọn giai đoạn khác hoặc đọc trọn sách.</span>`}
+      <button class="btn ghost" id="restage">Đổi giai đoạn</button></div>
+    <div class="list">${st[4].map((n, i) => { const m = BOOK.myths[n - 1];
+      return `<button class="row" data-go="m${n}"><span class="num">${i + 1}</span><span class="row-t"><small class="m">${esc(m.myth)}</small><b>${esc(m.truth)}</b><small>Giác ngộ ${n}</small></span><span class="side"><span class="dot${r.has(n) ? " on" : ""}"></span></span></button>`; }).join("")}</div>`;
+  $("#restage").onclick = () => { store.set("stage", ""); vPath(); };
+}
+function pathCard() {
+  const st = stageNow(); if (!st) return "";
+  const r = readSet(), done = st[4].filter(n => r.has(n)).length, nx = pathNext(st);
+  return `<div class="pathcard"><div><b>${st[1]} Lộ trình: ${esc(st[2])}</b><small>${done}/${st[4].length} bài${nx ? " · Tiếp theo: " + esc(BOOK.myths[nx - 1].truth) : " · Đã xong"}</small></div>
+    <button class="btn" data-go="${nx ? "m" + nx : "lotrinh"}">${nx ? "Đọc tiếp" : "Xem lộ trình"}</button></div>`;
+}
+function pathNextRow(n) {
+  const st = stageNow(); if (!st) return "";
+  const i = st[4].indexOf(n); if (i < 0) return "";
+  const r = readSet(), nx = st[4].slice(i + 1).find(k => !r.has(k));
+  return nx ? `<button class="pathnext" data-go="m${nx}"><span>${st[1]} Bài tiếp trong lộ trình “${esc(st[2])}”</span><b>${esc(BOOK.myths[nx - 1].truth)} →</b></button>` : "";
+}
+const tools = () => `<div class="tools">
+  <button class="tool" data-go="tim"><span aria-hidden="true">🔎</span><b>Tìm trong sách</b><small>Gõ điều bạn đang lo</small></button>
+  <button class="tool" data-go="so"><span aria-hidden="true">🔢</span><b>Con số cần nhớ</b><small>Cữ bú, trữ sữa, các mốc</small></button>
+  <button class="tool" data-go="lotrinh"><span aria-hidden="true">🧭</span><b>Lộ trình của tôi</b><small>Đọc theo giai đoạn</small></button></div>`;
+
+// Phiếu trước–sau: trước khi đọc chương, hỏi bạn tin gì; sau mini game hỏi lại. Chỉ lưu trên máy.
+const polls = () => store.get("poll", {});
+const pollItems = ci => BOOK.chapters[ci].myths.slice(0, 4);
+const ANS = [["dung", "Đúng"], ["sai", "Sai"], ["chua", "Chưa chắc"]];
+const changed = p => p && p.after ? Object.keys(p.after).filter(n => p.before && p.before[n] && p.before[n] !== "sai" && p.after[n] === "sai").length : 0;
+const totalChanged = () => Object.values(polls()).reduce((a, p) => a + changed(p), 0);
+function pollCard(ci, phase, box, done) {
+  const items = pollItems(ci), ans = {};
+  const draw = () => {
+    box.innerHTML = `<div class="poll"><b>${phase === "before" ? "Trước khi đọc, bạn nghĩ sao?" : "Đọc xong rồi, giờ bạn nghĩ sao?"}</b>
+      <p class="muted">${phase === "before" ? "Không có đúng sai, chỉ để bạn tự thấy mình thay đổi thế nào sau chương này. Câu trả lời chỉ lưu trên máy bạn." : "Cùng mấy câu lúc nãy. Chọn theo điều bạn tin bây giờ."}</p>
+      ${items.map(n => `<div class="pq"><p>“${esc(BOOK.myths[n - 1].myth)}”</p><div class="pa">${ANS.map(([k, l]) => `<button data-n="${n}" data-a="${k}" aria-pressed="${ans[n] === k}">${l}</button>`).join("")}</div></div>`).join("")}
+      <div class="cta">${phase === "before" ? `<button class="btn ghost" id="pskip">Bỏ qua</button>` : ""}</div></div>`;
+    box.querySelectorAll("[data-a]").forEach(b => b.onclick = () => {
+      ans[b.dataset.n] = b.dataset.a;
+      if (items.every(n => ans[n])) { const all = polls(); all[ci + 1] = Object.assign(all[ci + 1] || {}, { [phase]: ans }); store.set("poll", all); done(); }
+      else draw();
+    });
+    const sk = box.querySelector("#pskip"); if (sk) sk.onclick = () => { const all = polls(); all[ci + 1] = { skip: 1 }; store.set("poll", all); done(); };
+  };
+  draw();
+}
+function pollResult(ci) {
+  const p = polls()[ci + 1]; if (!p || !p.before || !p.after) return "";
+  const L = Object.fromEntries(ANS), c = changed(p);
+  return `<div class="poll"><b>${c ? `Bạn đã đổi ý ${c}/${pollItems(ci).length} điều sau chương này` : "Niềm tin của bạn trước và sau chương"}</b>
+    ${pollItems(ci).map(n => `<div class="pr"><p>“${esc(BOOK.myths[n - 1].myth)}”</p><span>Trước: <i class="${p.before[n]}">${L[p.before[n]] || "–"}</i> → Sau: <i class="${p.after[n]}">${L[p.after[n]] || "–"}</i></span></div>`).join("")}
+    <p class="muted">Sách nói tất cả những câu trên đều là ngộ nhận.</p></div>`;
+}
+const pollPending = ci => !polls()[ci + 1];
+
+// Thiệp chia sẻ: vẽ ảnh một giác ngộ (theo ngôn ngữ đang hiển thị) để gửi Zalo, Messenger.
+async function shareMyth(n) {
+  const mythT = ($(".mythline span") || {}).textContent || BOOK.myths[n - 1].myth;
+  const truthT = ($(".truthline") || {}).textContent || BOOK.myths[n - 1].truth;
+  const pm = (($(".pill.myth") || {}).textContent || UI.myth + " " + n).toUpperCase(), pt = (($(".pill.truth") || {}).textContent || UI.truth + " " + n).toUpperCase();
+  const url = location.origin + location.pathname + "#m" + n;
+  try { await Promise.all([document.fonts.load('800 60px "Be Vietnam Pro"'), document.fonts.load('400 40px "Be Vietnam Pro"'), document.fonts.load('italic 600 80px "Playfair Display"')]); } catch {}
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const x = cv.getContext("2d"), F = '"Be Vietnam Pro",system-ui,sans-serif', PAD = 80, MW = W - PAD * 2;
+  const wrap = (t, size, weight) => { x.font = `${weight} ${size}px ${F}`; const out = []; let line = "";
+    for (const w of t.split(/\s+/)) { const tryL = line ? line + " " + w : w; if (x.measureText(tryL).width > MW && line) { out.push(line); line = w; } else line = tryL; } if (line) out.push(line); return out; };
+  let ms = 46, ts = 70, ml, tl;
+  for (;;) { ml = wrap(mythT, ms, 600); tl = wrap(truthT, ts, 800); const need = 60 + ml.length * ms * 1.3 + 90 + tl.length * ts * 1.2; if (need < 820 || ts < 34) break; ms -= 3; ts -= 4; }
+  x.fillStyle = "#fbf7f4"; x.fillRect(0, 0, W, H);
+  const g = x.createLinearGradient(0, 0, 0, 170); g.addColorStop(0, "#f06a9a"); g.addColorStop(1, "#e2477f"); x.fillStyle = g; x.fillRect(0, 0, W, 170);
+  x.fillStyle = "#7fc3e6"; x.fillRect(0, 170, W, 14);
+  x.fillStyle = "#fff"; x.font = `italic 600 92px "Playfair Display",Georgia,serif`; x.fillText("68", PAD, 122);
+  x.font = `800 46px ${F}`; x.fillText("Milk Myths", PAD + 120, 114);
+  let y = 290;
+  x.fillStyle = "#8a6a78"; x.font = `800 28px ${F}`; x.fillText(pm, PAD, y); y += 30;
+  x.font = `600 ${ms}px ${F}`;
+  for (const l of ml) { y += ms * 1.3; x.fillText(l, PAD, y); const w = x.measureText(l).width; x.fillStyle = "rgba(226,71,127,.75)"; x.fillRect(PAD, y - ms * 0.33, w, 4); x.fillStyle = "#8a6a78"; }
+  y += 90; x.fillStyle = "#23805f"; x.font = `800 28px ${F}`; x.fillText("✓ " + pt, PAD, y); y += 20;
+  x.fillStyle = "#c7336a"; x.font = `800 ${ts}px ${F}`;
+  for (const l of tl) { y += ts * 1.2; x.fillText(l, PAD, y); }
+  x.fillStyle = "#e9cf86"; x.fillRect(PAD, H - 230, 120, 6);
+  x.fillStyle = "#7d6872"; x.font = `400 30px ${F}`;
+  x.fillText("Trích sách “68 Ngộ nhận & Giác ngộ về nuôi con sữa mẹ”", PAD, H - 170);
+  x.fillText("Chuyên gia Betibuti · ThS. Lê Nhất Phương Hồng", PAD, H - 125);
+  x.fillStyle = "#c7336a"; x.font = `600 30px ${F}`; x.fillText("Đọc miễn phí: vietwise.github.io/68-milk-myths", PAD, H - 72);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const file = new File([blob], "giac-ngo-" + n + ".png", { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: truthT, text: truthT + "\n" + url }); return; }
+    if (navigator.share) { await navigator.share({ title: truthT, text: truthT, url }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  try { await navigator.clipboard.writeText(url); toast("Đã lưu ảnh và chép link bài, bạn dán vào Zalo để gửi."); } catch { toast("Đã lưu ảnh về máy, bạn gửi ảnh qua Zalo nhé."); }
+}
+
 /* ---------- router ---------- */
 function route() {
   if (!BOOK) return;
   const h = location.hash.slice(1); let m;
   if ((m = h.match(/^m(\d+)$/)) && +m[1] >= 1 && +m[1] <= 68) vMyth(+m[1]);
-  else if ((m = h.match(/^c(\d+)$/)) && +m[1] >= 1 && +m[1] <= 11) view.innerHTML = vChapter(+m[1] - 1);
+  else if ((m = h.match(/^c(\d+)$/)) && +m[1] >= 1 && +m[1] <= 11) { const i = +m[1] - 1; view.innerHTML = vChapter(i); const pb = $("#pollbox"); if (pb) pollCard(i, "before", pb, () => { view.innerHTML = vChapter(i); }); }
+  else if (h === "tim") vSearch();
+  else if (h === "so") vNums();
+  else if (h === "lotrinh") vPath();
   else if ((m = h.match(/^g(\d+)$/)) && +m[1] >= 1 && +m[1] <= 11) vGame(+m[1] - 1);
   else if (h === "intro" || h === "outro") vPlain(h);
   else if (h === "nghe") { const l = store.get("last", 0); location.replace("#" + (l ? "m" + l : "intro")); setTimeout(() => toast("Bấm “🎧 Nghe sách nói” để bắt đầu nghe"), 500); return; }
@@ -780,6 +1052,7 @@ document.addEventListener("click", e => {
   if (b.dataset.act === "code") openCode();
   if (b.dataset.act === "listen") Audio68.start();
   if (b.dataset.act === "dlaudio") AudioDL.run();
+  if (b.dataset.act === "share") shareMyth(+b.dataset.n);
 });
 $("#home").onclick = () => go("home");
 $("#langbtn").onclick = () => openLang();
