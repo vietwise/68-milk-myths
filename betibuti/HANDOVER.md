@@ -20,7 +20,9 @@ Không dùng chữ "Lite" hay "người đồng hành".
 
 ## Trang chủ
 
-Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gia (6 playlist YouTube).
+Thứ tự: Sách 68, Bài giảng Chuyên gia (6 playlist YouTube), NCSM (bản đồ), Báo vi phạm The Code, Huy chương, Quạt Thần (chỉ bản Pro).
+
+NCSM và Báo vi phạm là hai ô riêng (từ 29/11): cùng mở `ncsm.html?mot=1`, lần lượt `#ban-do` và `#bao-cao`; `?mot=1` ẩn thanh hai tab. Báo vi phạm luôn miễn phí ở cả hai bản.
 
 - Miễn phí cả hai bản: Sách, Bài giảng, Huy chương (8 mốc).
 - Cần Pro: Quạt Thần đầy đủ; NCSM cần Pro ở bản Pro Sữa Mẹ, nhưng mở miễn phí ở bản Mẹ Sữa (từ 29/11).
