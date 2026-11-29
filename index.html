@@ -245,7 +245,6 @@ body.rtl #view .crumb,body.rtl #view .chead{text-align:right}
 .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (max-width:520px){.tools{grid-template-columns:1fr}}
 .tool{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}
-.tool span{grid-row:span 2;font-size:26px}
 .tool b{font-size:16px;line-height:1.3}
 .tool small{color:var(--muted);font-size:13px;line-height:1.35}
 .tool:hover,.stage:hover,.numc:hover{border-color:var(--pink);background:var(--pink-soft)}
@@ -283,6 +282,21 @@ mark{background:color-mix(in srgb,var(--gold-hi) 60%,transparent);color:inherit;
 .pr i{font-style:normal;font-weight:700}
 .pr i.sai{color:var(--ok)} .pr i.dung{color:var(--bad)}
 .listenrow{gap:8px;flex-wrap:wrap}
+img.ico{width:44px;height:44px;flex:none;object-fit:contain}
+.tool img.ico{grid-row:span 2}
+.stage{grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
+.stage img.ico{grid-row:span 2;width:52px;height:52px}
+.pathcard img.ico{width:48px;height:48px}
+.pathnext{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.pathnext img.ico{grid-row:span 2;width:36px;height:36px}
+.playcard img.ico{width:52px;height:52px}
+.pathhero{display:flex;gap:14px;align-items:center;border-radius:20px;padding:18px;color:#fff;
+  background:linear-gradient(135deg,#f06a9a,#e2477f);border-bottom:5px solid var(--sky)}
+.pathhero img.ico{width:60px;height:60px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.pathhero span{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.95}
+.pathhero h2{margin:0;font-size:26px;line-height:1.2}
+.pathhero.plain{background:none;color:var(--ink);padding:0;border:0}
+.pathhero.plain h2{text-shadow:none;font-size:28px}
 </style>
 </head>
 <body>
@@ -504,7 +518,7 @@ function vChapter(i) {
       <span class="side">${locked ? LOCK : `<span class="dot${r.has(n) ? " on" : ""}"></span>`}</span></button>`;
   }
   h += `</div>`;
-  if (!locked) h += `<div class="playcard"><div><b>${esc(UI.play)}</b><small>${esc(UI.playSub)}</small>${g ? `<div>${starsHtml(g.stars)} <small>${esc(UI.best)}: ${g.score}/${g.max}</small></div>` : ""}</div>
+  if (!locked) h += `<div class="playcard">${ico("ghim-quat")}<div><b>${esc(UI.play)}</b><small>${esc(UI.playSub)}</small>${g ? `<div>${starsHtml(g.stars)} <small>${esc(UI.best)}: ${g.score}/${g.max}</small></div>` : ""}</div>
     <button class="btn gold" data-go="g${i + 1}">${esc(UI.game)}</button></div>`;
   return h + pollResult(i);
 }
@@ -856,7 +870,7 @@ function search(q) {
 const QUICK = ["móng giò", "vàng da", "tắc tia", "bú đêm", "nứt đầu vú", "máy hút sữa", "trữ đông", "đi làm", "ăn dặm", "táo bón", "vitamin D", "uống nước", "sinh mổ", "cai sữa"];
 let lastQ = "";
 function vSearch() {
-  view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Tìm trong sách</h2></div>
+  view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button></div><div class="pathhero plain">${ico("giot-xanh-troi")}<div><h2>Tìm trong sách</h2></div></div>
     <div class="sbox"><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Gõ điều bạn đang lo, ví dụ: vàng da" aria-label="Tìm trong sách" value="${esc(lastQ)}"></div>
     <div class="chips">${QUICK.map(w => `<button class="chip" data-q="${esc(w)}">${esc(w)}</button>`).join("")}</div>
     ${curLang() !== "vi" ? `<p class="muted">Ô tìm kiếm dò trên bản tiếng Việt gốc. Bạn có thể bấm các gợi ý ở trên.</p>` : ""}
@@ -898,7 +912,7 @@ const NUMS = [
     ["19,6%", "trẻ dưới 6 tháng ở Việt Nam bú mẹ hoàn toàn (số liệu 2010)", 4]]],
 ];
 function vNums() {
-  let h = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Con số cần nhớ</h2></div>
+  let h = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button></div><div class="pathhero plain">${ico("giot-vang")}<div><h2>Con số cần nhớ</h2></div></div>
     <p class="muted">Mỗi con số lấy từ một bài trong sách. Chạm vào để đọc bài gốc.</p>`;
   for (const [title, rows] of NUMS) {
     h += `<div class="sect">${esc(title)}</div><div class="nums">` + rows.map(([v, t, n]) =>
@@ -908,28 +922,29 @@ function vNums() {
 }
 
 // Lộ trình theo giai đoạn (bản gợi ý, tác giả duyệt lại).
+const ico = (f, cls) => `<img class="${cls || "ico"}" src="icons/${f}.webp" alt="" aria-hidden="true" width="96" height="96">`;
 const STAGES = [
-  ["mangthai", "🤰", "Đang mang thai", "Chuẩn bị bầu vú, sữa non, giờ đầu sau sinh", [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 24, 1, 26]],
-  ["moisinh", "👶", "Bé từ 0 đến 6 tuần", "Ngậm bắt vú, cữ bú, vàng da, đau vú", [13, 16, 17, 18, 19, 21, 22, 23, 25, 26, 29, 38, 48, 56]],
-  ["6thang", "🍼", "Bé từ 6 tuần đến 6 tháng", "Vú hết căng, ngủ, trớ, phân, nước, vitamin", [30, 33, 34, 35, 36, 40, 45, 46, 47, 49, 27, 28, 32, 43]],
-  ["dilam", "💼", "Sắp ăn dặm hoặc đi làm lại", "Giữ sữa lâu dài, trữ sữa, cai sữa", [50, 51, 28, 32, 31, 47, 52, 53]],
-  ["me", "💗", "Sức khỏe của mẹ", "Thuốc, tiêm chủng, làm đẹp, có thai tiếp", [54, 55, 56, 57, 58, 59, 60, 61, 62, 6]],
-  ["nguoithan", "👨‍👩‍👧", "Bố, ông bà, người thân", "Những điều cả nhà nên cùng biết", [64, 1, 36, 47, 16, 40, 3, 65]],
+  ["mangthai", "giot-cam-dao", "Đang mang thai", "Chuẩn bị bầu vú, sữa non, giờ đầu sau sinh", [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 24, 1, 26]],
+  ["moisinh", "giot-hong", "Bé từ 0 đến 6 tuần", "Ngậm bắt vú, cữ bú, vàng da, đau vú", [13, 16, 17, 18, 19, 21, 22, 23, 25, 26, 29, 38, 48, 56]],
+  ["6thang", "giot-tim", "Bé từ 6 tuần đến 6 tháng", "Vú hết căng, ngủ, trớ, phân, nước, vitamin", [30, 33, 34, 35, 36, 40, 45, 46, 47, 49, 27, 28, 32, 43]],
+  ["dilam", "giot-xanh-la", "Sắp ăn dặm hoặc đi làm lại", "Giữ sữa lâu dài, trữ sữa, cai sữa", [50, 51, 28, 32, 31, 47, 52, 53]],
+  ["me", "giot-ruby", "Sức khỏe của mẹ", "Thuốc, tiêm chủng, làm đẹp, có thai tiếp", [54, 55, 56, 57, 58, 59, 60, 61, 62, 6]],
+  ["nguoithan", "giot-do-cam", "Bố, ông bà, người thân", "Những điều cả nhà nên cùng biết", [64, 1, 36, 47, 16, 40, 3, 65]],
 ];
 const stageNow = () => STAGES.find(s => s[0] === store.get("stage", ""));
 function pathNext(st) { const r = readSet(); return st[4].find(n => !r.has(n)); }
 function vPath() {
   const st = stageNow();
   if (!st) {
-    view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button><h2>Lộ trình của tôi</h2></div>
-      <p class="muted">Bạn đang ở giai đoạn nào? App xếp sẵn những bài nên đọc trước.</p>
-      <div class="stages">${STAGES.map(s => `<button class="stage" data-stage="${s[0]}"><span class="ico" aria-hidden="true">${s[1]}</span><b>${esc(s[2])}</b><small>${esc(s[3])} · ${s[4].length} bài</small></button>`).join("")}</div>`;
+    view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button></div><div class="pathhero">${ico("ghim-tim")}<div><span>Lộ trình của tôi</span><h2>Bạn đang ở giai đoạn nào?</h2></div></div>
+      <p class="muted"> App xếp sẵn những bài nên đọc trước.</p>
+      <div class="stages">${STAGES.map(s => `<button class="stage" data-stage="${s[0]}">${ico(s[1])}<b>${esc(s[2])}</b><small>${esc(s[3])} · ${s[4].length} bài</small></button>`).join("")}</div>`;
     view.querySelectorAll("[data-stage]").forEach(b => b.onclick = () => { store.set("stage", b.dataset.stage); vPath(); window.scrollTo(0, 0); });
     return;
   }
   const r = readSet(), done = st[4].filter(n => r.has(n)).length, nx = pathNext(st);
   view.innerHTML = `<div class="chead"><button class="crumb" data-go="home">← ${esc(UI.contents)}</button>
-      <span class="eyebrow">Lộ trình của tôi</span><h2>${st[1]} ${esc(st[2])}</h2></div>
+      </div><div class="pathhero">${ico(st[1])}<div><span>Lộ trình của tôi</span><h2>${esc(st[2])}</h2></div></div>
     <div class="stats"><span><b>${done}</b>/${st[4].length} bài đã đọc</span></div><div class="meter"><i style="width:${Math.round(done / st[4].length * 100)}%"></i></div>
     <div class="cta">${nx ? `<button class="btn" data-go="m${nx}">Đọc bài tiếp theo</button>` : `<span class="muted">Bạn đã đọc hết lộ trình này. Chọn giai đoạn khác hoặc đọc trọn sách.</span>`}
       <button class="btn ghost" id="restage">Đổi giai đoạn</button></div>
@@ -940,19 +955,19 @@ function vPath() {
 function pathCard() {
   const st = stageNow(); if (!st) return "";
   const r = readSet(), done = st[4].filter(n => r.has(n)).length, nx = pathNext(st);
-  return `<div class="pathcard"><div><b>${st[1]} Lộ trình: ${esc(st[2])}</b><small>${done}/${st[4].length} bài${nx ? " · Tiếp theo: " + esc(BOOK.myths[nx - 1].truth) : " · Đã xong"}</small></div>
+  return `<div class="pathcard">${ico(st[1])}<div><b>Lộ trình: ${esc(st[2])}</b><small>${done}/${st[4].length} bài${nx ? " · Tiếp theo: " + esc(BOOK.myths[nx - 1].truth) : " · Đã xong"}</small></div>
     <button class="btn" data-go="${nx ? "m" + nx : "lotrinh"}">${nx ? "Đọc tiếp" : "Xem lộ trình"}</button></div>`;
 }
 function pathNextRow(n) {
   const st = stageNow(); if (!st) return "";
   const i = st[4].indexOf(n); if (i < 0) return "";
   const r = readSet(), nx = st[4].slice(i + 1).find(k => !r.has(k));
-  return nx ? `<button class="pathnext" data-go="m${nx}"><span>${st[1]} Bài tiếp trong lộ trình “${esc(st[2])}”</span><b>${esc(BOOK.myths[nx - 1].truth)} →</b></button>` : "";
+  return nx ? `<button class="pathnext" data-go="m${nx}">${ico(st[1])}<span>Bài tiếp trong lộ trình “${esc(st[2])}”</span><b>${esc(BOOK.myths[nx - 1].truth)} →</b></button>` : "";
 }
 const tools = () => `<div class="tools">
-  <button class="tool" data-go="tim"><span aria-hidden="true">🔎</span><b>Tìm trong sách</b><small>Gõ điều bạn đang lo</small></button>
-  <button class="tool" data-go="so"><span aria-hidden="true">🔢</span><b>Con số cần nhớ</b><small>Cữ bú, trữ sữa, các mốc</small></button>
-  <button class="tool" data-go="lotrinh"><span aria-hidden="true">🧭</span><b>Lộ trình của tôi</b><small>Đọc theo giai đoạn</small></button></div>`;
+  <button class="tool" data-go="tim">${ico("giot-xanh-troi")}<b>Tìm trong sách</b><small>Gõ điều bạn đang lo</small></button>
+  <button class="tool" data-go="so">${ico("giot-vang")}<b>Con số cần nhớ</b><small>Cữ bú, trữ sữa, các mốc</small></button>
+  <button class="tool" data-go="lotrinh">${ico("ghim-tim")}<b>Lộ trình của tôi</b><small>Đọc theo giai đoạn</small></button></div>`;
 
 // Phiếu trước–sau: trước khi đọc chương, hỏi bạn tin gì; sau mini game hỏi lại. Chỉ lưu trên máy.
 const polls = () => store.get("poll", {});
