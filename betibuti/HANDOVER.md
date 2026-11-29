@@ -39,7 +39,7 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 
 ## Icon
 
-Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM.
+Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang chủ: NCSM (định vị) dùng giọt vàng, Báo cáo vi phạm Luật QC dùng giọt đỏ, hai dòng liền nhau; tab báo vi phạm trong NCSM mở thẳng module Báo cáo.
 
 ## Sách 68
 
