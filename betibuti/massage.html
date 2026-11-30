@@ -53,7 +53,14 @@ h1{font:600 20px/1.3 var(--td);margin:0;color:var(--hongd)}
 //  vid   : id video YouTube (phần sau watch?v=), có thể nhiều id cách nhau dấu phẩy
 // Bài nào chưa có buoc thì app hiện "Nội dung đang được soạn".
 var MS=[
- {ic:'🤱',ten:'Massage vú 3 phút Betibuti',mota:'Bài massage vú 3 phút của Chuyên gia Betibuti.',phut:3,buoc:[],luuy:[],vid:''},
+ {ic:'🤱',ten:'Massage vú 3 phút Betibuti',phut:3,vid:'mpI9ddiI62Q',
+  // mota, buoc, luuy lấy từ Sách sữa, ngộ nhận số 9 (phương pháp "3 bước - 3 phút Betibuti")
+  mota:'Theo Sách sữa: 3 bước nhẹ nhàng trong 2-3 phút, kích hoạt dây thần kinh tiết sữa ở quầng vú; dùng khi chăm vú trong thai kỳ, trước, trong và sau mỗi cữ bú hút kích sữa, và khi cương sữa, tắc tia sữa.',
+  buoc:['Bước 1 (30 giây): dùng 2 đầu ngón tay nhẹ nhàng xoay tròn từ trên đi về phía đầu vú, khắp cả hai bầu vú. Tay trái làm vú phải và ngược lại.',
+   'Bước 2 (30 giây): dùng nắm tay ấn/vuốt nhẹ nhàng từ trên đi về phía đầu vú, khắp cả hai bầu vú. Tay bên nào làm vú bên đó.',
+   'Bước 3 (1-2 phút): tựa ngón tay cái vào quầng vú trên, các ngón tay xoa nhẹ nhàng lên xuống ở vị trí đầu dây thần kinh: góc 5 giờ ở quầng vú trái, 7 giờ ở quầng vú phải, cách chân núm vú 1-1,5cm. Tay trái làm vú phải và ngược lại.'],
+  luuy:['Khi bé đang bú bên này, mẹ vẫn tiếp tục massage vú bên kia để hormone tiết và tạo sữa tăng nhanh hơn.',
+   'Mẹ bầu có thể yên tâm chăm sóc, massage bầu vú đúng cách, đặc biệt từ tuần 20 đến tuần 36: việc này không dẫn đến chuyển dạ hay sinh non.']},
  {ic:'🧣',ten:'Massage cổ vai gáy',mota:'Thả lỏng cổ, vai, gáy cho mẹ sau những cữ bú dài.',buoc:[],luuy:[],vid:''},
  {ic:'🌿',ten:'Massage toàn thân',mota:'Bài massage toàn thân giúp mẹ thư giãn.',buoc:[],luuy:[],vid:''},
  {ic:'✨',ten:'Massage với lục khí',mota:'Massage với lục khí.',buoc:[],luuy:[],vid:''}
@@ -82,7 +89,7 @@ MS.forEach(function(m,i){
   b.type='button';b.setAttribute('aria-expanded','false');
   var so=el('span','so',m.ic),giua=el('span');
   giua.appendChild(el('b',null,(en&&T.ten[i])||m.ten));
-  giua.appendChild(el('small',null,coND?T.bam:m.mota));
+  giua.appendChild(el('small',null,(coND&&en)?T.bam:m.mota));
   if(!coND)giua.appendChild(el('span','nhan',T.sap));
   b.appendChild(so);b.appendChild(giua);b.appendChild(el('span','mui','›'));
   o.appendChild(b);ds.appendChild(o);
