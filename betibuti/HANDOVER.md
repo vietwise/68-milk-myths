@@ -8,6 +8,7 @@
 - Nguồn dựng lại: `me-sua-len-trinh-app/sach-68-3-muc/` (`va-index.py`, `va-pro.py`, `dung.py`).
 - Exe bán mã Pro: artifact `U8i5rMSTzkijcmEZE3oCcG`.
 - Bản đồ NCSM + duyệt TVVSM: artifact `KtMwPrGd7TKoXHMC5AnW9L` (tab duyệt chỉ chạy trong artifact).
+- Kho chung cho bản đồ NCSM trên trang live: `betibuti/apps-script/ncsm-ban-do.gs` (Google Sheet + Apps Script). Khi có URL /exec, dán vào `APPS_SCRIPT_URL` trong `ncsm.html`; chưa dán thì bản live chỉ lưu trên từng máy. Duyệt TVVSM: gõ ok ở cột Duyệt; ẩn người: gõ x ở cột Khóa.
 
 ## Hai bản
 
