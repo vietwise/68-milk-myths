@@ -66,6 +66,7 @@ button{font:inherit;font-family:var(--f-td);cursor:pointer;border:0;color:inheri
 </head>
 <body>
 <div id="app"><p class="cho" id="cho">Đang mở sách…</p></div>
+<script src="sach-mo.js"></script>
 <script>
 (function(){
 "use strict";
@@ -91,6 +92,8 @@ function tieuChuong(i){return (EN&&MUC.en?MUC.en.chapters[i]:MUC.vi.chapters[i])
 function ngo(n){return EN&&MUC.en?MUC.en.myths[n-1][0]:MUC.vi.myths[n-1][0]}
 function giac(n){return EN&&MUC.en?MUC.en.myths[n-1][1]:MUC.vi.myths[n-1][1]}
 function chuongCua(n){for(var i=0;i<MUC.chuong.length;i++)if(MUC.chuong[i].indexOf(n)>=0)return i;return 0}
+var S6=window.Sach68;function duoc(n){return !S6||S6.duoc(n)}
+function khoaTrang(nhan,tde){app.innerHTML=thanh(nhan)+(tde||'')+S6.the('trang');gan('muc');S6.gan(app)}
 function di(v){window.scrollTo(0,0);if(v==='muc')muc();else if(v==='intro'||v==='outro')loi(v);else bai(+v)}
 
 // Văn sách -> HTML (giữ dấu thơ [[POEM]], chú thích ảnh §CAP§, gạch đầu dòng, tiêu đề nhỏ)
@@ -122,20 +125,22 @@ function muc(){
   var n=daDoc.length;
   var h=thanh('')+'<div class="bia"><img src="'+BIA+'" alt=""><div><h1>'+esc(U.subtitle)+'</h1><p>'+esc(U.author)+'<br>'+esc(U.award)+'</p></div></div>'+
     '<div class="tien">'+(cuoi?'<button class="nut" data-di="'+cuoi+'">'+esc(U.cont)+' · #'+cuoi+'</button>':'<button class="nut" data-di="intro">'+esc(U.start)+'</button>')+'<span>'+n+'/68 '+esc(CH.daDoc)+'</span></div>'+
+    (S6?S6.dong():'')+
     '<div class="nhom">'+esc(U.contents)+'</div><div class="ds">'+
     '<button data-di="intro"><span class="so">✦</span><span class="t"><b>'+esc(U.intro)+'</b><small>'+esc(U.introSub)+'</small></span></button>';
   MUC.chuong.forEach(function(ds,i){var xong=ds.filter(function(x){return daDoc.indexOf(x)>=0}).length;
     h+='<details><summary><span class="so">'+LA[i]+'</span><span class="t"><b>'+esc(tieuChuong(i))+'</b><small>'+esc(U.myth)+' '+ds[0]+'–'+ds[ds.length-1]+'</small><span class="vach"><i style="width:'+Math.round(xong/ds.length*100)+'%"></i></span></span><span class="dau">'+xong+'/'+ds.length+'</span></summary>'+
-      ds.map(function(x){return '<button class="bai" data-di="'+x+'"><span class="n">#'+x+'</span><span class="m">'+esc(ngo(x))+'</span>'+(daDoc.indexOf(x)>=0?'<span class="xong">✓</span>':'')+'</button>'}).join('')+'</details>'});
-  h+='<button data-di="outro"><span class="so">✦</span><span class="t"><b>'+esc(U.outro)+'</b><small>'+esc(U.outroSub)+'</small></span></button></div>'+
+      ds.map(function(x){return '<button class="bai" data-di="'+x+'"><span class="n">#'+x+'</span><span class="m">'+esc(ngo(x))+'</span>'+(daDoc.indexOf(x)>=0?'<span class="xong">✓</span>':duoc(x)?'':'<span class="xong" aria-label="Cần mở cả cuốn">🔒</span>')+'</button>'}).join('')+'</details>'});
+  h+='<button data-di="outro"><span class="so">'+(duoc('outro')?'✦':'🔒')+'</span><span class="t"><b>'+esc(U.outro)+'</b><small>'+esc(U.outroSub)+'</small></span></button></div>'+
     '<p class="ghichu">'+esc(U.disclaimer)+'</p>';
-  app.innerHTML=h;gan('app');
+  app.innerHTML=h;gan('app');if(S6)S6.gan(app);
   var mo=chuongCua(cuoi||1),d=app.querySelectorAll('details')[mo];if(d&&cuoi)d.open=true;
 }
 
 function bai(n){
   if(!(n>=1&&n<=68))return muc();
   var m=SACH.myths[n-1],ci=chuongCua(n);
+  if(!duoc(n)){khoaTrang('← '+U.chapter+' '+LA[ci]+' · '+tieuChuong(ci),'<div class="mieng"><span class="nho">'+esc(U.myth)+' #'+n+'</span><p class="sai">'+esc(ngo(n))+'</p><span class="nho">'+esc(U.truth)+'</span><p class="dung">'+esc(giac(n))+'</p></div>');return}
   if(daDoc.indexOf(n)<0){daDoc.push(n);luu('da',daDoc)}cuoi=n;luu('cuoi',n);
   var h=thanh('← '+U.chapter+' '+LA[ci]+' · '+tieuChuong(ci),'muc')+
    '<div class="mieng"><span class="nho">'+esc(U.myth)+' #'+n+'</span><p class="sai">'+esc(ngo(n))+'</p><span class="nho">'+esc(U.truth)+'</span><p class="dung">'+esc(giac(n))+'</p>'+
@@ -149,6 +154,7 @@ function bai(n){
 }
 function loi(k){
   var la=k==='intro';
+  if(!duoc(k)){khoaTrang('← '+CH.muc,'<h2 style="color:var(--hong);margin:4px 0 10px">'+esc(la?U.intro:U.outro)+'</h2>');return}
   var h=thanh('← '+CH.muc,'muc')+'<h2 style="color:var(--hong);margin:4px 0 10px">'+esc(la?U.intro:U.outro)+'</h2>'+
    (la?'<button class="nghe" data-nghe="loi-noi-dau" style="margin-bottom:12px">'+esc(CH.nghe)+'</button>':'<button class="nghe" data-nghe="phu-luc" style="margin-bottom:12px">'+esc(CH.nghe)+'</button>')+
    (EN?'<div class="bao">'+esc(CH.baoDich)+'</div>':'')+

@@ -659,6 +659,7 @@ button,input,select,textarea{font-family:inherit}
   </div>
 </div>
 
+<script src="sach-mo.js"></script>
 <script>
 /* Ngôn ngữ chung của app Betibuti (localStorage bbt-ngon-ngu) */
 window.BBT_NN=(function(){try{return localStorage.getItem('bbt-ngon-ngu')||'vi'}catch(e){return 'vi'}})();
@@ -1087,6 +1088,12 @@ rules: [
   function renderMap(){
     var list = document.getElementById("chapterList");
     list.innerHTML = "";
+    var bt = document.getElementById("bbtThu");
+    var dongThu = window.Sach68 ? Sach68.dong() : "";
+    if(dongThu){
+      if(!bt){ bt = document.createElement("div"); bt.id = "bbtThu"; list.parentNode.insertBefore(bt, list); }
+      bt.innerHTML = dongThu; Sach68.gan(bt);
+    } else if(bt){ bt.parentNode.removeChild(bt); }
     CHAPTERS.forEach(function(ch, idx){
       var s = chapterStats(ch);
       var card = document.createElement("div");
@@ -1102,7 +1109,7 @@ rules: [
           '<div class="bar"><i style="width:'+Math.round(s.done/s.total*100)+'%"></i></div>'+
           (s.done===s.total ? '<div class="medal-name">🏅 '+ch.medal+'</div>' : '')+
         '</div>'+
-        '<button class="chapter-go" aria-label="Chơi chương '+ch.roman+'">'+(s.done===s.total ? "✓" : "▶")+'</button>';
+        '<button class="chapter-go" aria-label="Chơi chương '+ch.roman+'">'+(s.done===s.total ? "✓" : chuongMo(ch) ? "▶" : "🔒")+'</button>';
       card.addEventListener("click", function(){ openChapter(idx); });
       list.appendChild(card);
     });
@@ -1125,7 +1132,9 @@ rules: [
     });
   }
 
+  function chuongMo(ch){ return !window.Sach68 || Sach68.chuong(ch.items[0].n); }
   function openChapter(idx){
+    if(!chuongMo(CHAPTERS[idx])){ showScreen("map"); renderMap(); Sach68.khoa(); return; }
     state.chapterIdx = idx;
     var ch = CHAPTERS[idx];
     state.chapterWasComplete = chapterStats(ch).done === ch.items.length;
