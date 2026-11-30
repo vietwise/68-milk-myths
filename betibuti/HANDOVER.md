@@ -25,6 +25,12 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 - Miễn phí cả hai bản: Sách, Bài giảng, Huy chương (8 mốc).
 - Cần Pro: NCSM và Quạt Thần đầy đủ.
 
+## Báo cáo vi phạm Luật QC
+
+- Trang `bao-cao-qc.html`, ô trang chủ `#bao-cao-qc`, có ở cả hai bản, miễn phí. Chuyển từ tab Báo vi phạm The Code của NCSM, căn cứ: Bộ luật Quốc tế (The Code) và Nghị định 100/2014/NĐ-CP (Điều 6.1).
+- Báo cáo lưu trên máy (`bbt-baocao-qc`, +5 Châu Lộc mỗi báo cáo, nguồn `baocaoqc`), gửi đi bằng Chia sẻ, Chép hoặc Zalo EASY 0931 041 091.
+- Báo cáo về Google Sheet qua Apps Script `apps-script/bao-cao-qc.gs` (ảnh lưu Drive). Dán URL /exec vào `APPS_SCRIPT_URL` trong `bao-cao-qc.html`; chưa dán thì chỉ lưu trên máy.
+
 ## Giá
 
 - Dùng thử 72 giờ mỗi thiết bị (localStorage `bbt-thu`).
@@ -33,7 +39,7 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 
 ## Icon
 
-Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM.
+Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang chủ: NCSM (định vị) dùng giọt vàng, Báo cáo vi phạm Luật QC dùng giọt đỏ, hai dòng liền nhau; tab báo vi phạm trong NCSM mở thẳng module Báo cáo.
 
 ## Sách 68
 

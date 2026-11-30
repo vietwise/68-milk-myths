@@ -216,7 +216,7 @@ body.exe .dau .phu{color:var(--kim)}
   </header>
   <nav class="tabs" role="tablist" aria-label="Chọn phần">
     <button role="tab" id="tBanDo" aria-controls="nhBanDo" aria-selected="true"><span class="tic" aria-hidden="true">🤱</span>Hãy hỏi tôi về NCSM</button>
-    <button role="tab" id="tBaoCao" aria-controls="nhBaoCao" aria-selected="false"><span class="tic" aria-hidden="true">🚩</span>Báo vi phạm The Code</button>
+    <button role="tab" id="tBaoCao" aria-controls="nhBaoCao" aria-selected="false"><span class="tic" aria-hidden="true">🚩</span>Báo vi phạm Luật QC</button>
     <button role="tab" id="tDieuHanh" aria-controls="nhDieuHanh" aria-selected="false" hidden><span class="tic" aria-hidden="true">👑</span>Exe duyệt</button>
   </nav>
   <button type="button" class="hatbar" id="hatBar" aria-expanded="false" aria-controls="theViec">
@@ -1107,7 +1107,7 @@ var VIEC=[
   ['chiase',3,'Hiện lên bản đồ để mẹ gần bạn thấy bạn',function(){if(Kho.ds[Kho.id]){moForm(true)}else{location.hash='ban-do';$('btnDongY').click()}}],
   ['tim',1,'Tìm nguồn hỗ trợ gần bạn',function(){location.hash='ban-do';if(diemGoc()){Kho.nghe(Kho.ds);$('theGoiY').scrollIntoView({behavior:'smooth',block:'start'})}else $('btnTimGan').click()}],
   ['hoitham',2,'Ghé xem và hỏi thăm một người ở gần',function(){location.hash='ban-do';$('ds').scrollIntoView({behavior:'smooth',block:'start'})}],
-  ['baocao',5,'Thấy quảng cáo sữa sai luật? Báo một vi phạm',function(){location.hash='bao-cao'}]
+  ['baocao',5,'Thấy quảng cáo sữa sai luật? Báo một vi phạm',function(){moBaoCao()}]
 ];
 function viCL(nguon,so){try{var v=JSON.parse(localStorage.getItem('bbt-chau-loc')||'{}')||{};if(nguon){v[nguon]=Math.max(0,+so||0);localStorage.setItem('bbt-chau-loc',JSON.stringify(v))}var t=0;for(var k in v)t+=(+v[k]||0);return t}catch(e){return +so||0}}
 var Hat={tong:0,ngay:'',xong:{}};
@@ -1214,7 +1214,8 @@ function moNhanh(k){if(k==='dieu-hanh'&&!laDH)k='ban-do';var bc=k==='bao-cao',dh
   document.body.classList.toggle('exe',dh);$('logoDau').src=dh?LOGO_EXE:LOGO_THUONG;$('logoDau').alt=dh?'Exe Betibuti':'Betibuti';document.title=dh?'Exe Betibuti':'Betibuti Hãy hỏi tôi về NCSM';
   $('hatBar').hidden=dh;$('theCau').hidden=dh;if(dh){$('theViec').hidden=true}
   $('thongBao').hidden=true}
-$('tBanDo').onclick=function(){location.hash='ban-do'};$('tBaoCao').onclick=function(){location.hash='bao-cao'};$('tDieuHanh').onclick=function(){location.hash='dieu-hanh'};
+$('tBanDo').onclick=function(){location.hash='ban-do'};function moBaoCao(){if(window.parent!==window){try{window.parent.postMessage({bbtDi:'bao-cao-qc'},'*');return}catch(e){}}location.hash='bao-cao'}
+$('tBaoCao').onclick=moBaoCao;$('tDieuHanh').onclick=function(){location.hash='dieu-hanh'};
 function theoHash(){var h=location.hash.slice(1);moNhanh(h==='bao-cao'||h==='dieu-hanh'?h:'ban-do')}
 window.addEventListener('hashchange',theoHash);theoHash();
 
