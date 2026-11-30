@@ -270,8 +270,9 @@ body.exe .dau .phu{color:var(--kim)}
       <button class="nut trang" id="btnDongY">✅ Đồng ý chia sẻ</button>
       <button class="nut vienhong" id="btnChiXem">👀 Chỉ xem</button>
     </div>
+    <button class="nut vienhong" id="btnCongDong">👥 Tìm cộng đồng của tôi</button>
     <button class="nut vienhong" id="btnTimGan">🔎 Tìm TVVSM gần tôi</button>
-    <p class="nho doc">Chỉ xem hoặc chỉ tìm thì bạn không hiện trên bản đồ, vị trí chỉ nằm trên máy bạn.</p>
+    <p class="nho doc">Cộng đồng của tôi: tối đa 9 người ở gần bạn nhất trên bản đồ. Chỉ xem hoặc chỉ tìm thì bạn không hiện trên bản đồ, vị trí chỉ nằm trên máy bạn.</p>
   </section>
 
   <!-- Tìm người hỗ trợ gần mà không chia sẻ -->
@@ -341,6 +342,7 @@ body.exe .dau .phu{color:var(--kim)}
     <p id="toiDuyet" class="duyetbao" hidden></p>
     <div class="hang">
       <button class="nut vien nho" id="btnDoiVai"></button>
+      <button class="nut vien nho" id="btnCongDong2">👥 Cộng đồng của tôi</button>
       <button class="nut vien nho" id="btnSua">Sửa thông tin</button>
       <button class="nut do nho" id="btnAn">Ẩn vị trí của tôi</button>
     </div>
@@ -699,6 +701,11 @@ function veTam(){
   g.appendChild(el('circle',{cx:p[0],cy:p[1],'class':'tam'}));coDiem();
 }
 function denGan(lat,lng){var a=P(lng-.45,lat+.35),b=P(lng+.45,lat-.35);svg.setAttribute('viewBox',[a[0],a[1],b[0]-a[0],b[1]-a[1]].join(' '));zHien=(b[0]-a[0])/FULL[2];chuTP.forEach(function(t){t.style.fontSize=(10.5*Math.pow(zHien,.9))+'px';t.style.strokeWidth=(3*zHien)+'px'});coDiem();document.querySelectorAll('.vung button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
+function vuaKhung(ds){if(!ds.length)return;var la=ds.map(function(p){return p.lat}),lo=ds.map(function(p){return p.lng});
+  var a=P(Math.min.apply(0,lo),Math.max.apply(0,la)),b=P(Math.max.apply(0,lo),Math.min.apply(0,la));
+  var w=Math.max(b[0]-a[0],30),h=Math.max(b[1]-a[1],30),cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,k=FULL[2]/FULL[3];
+  w*=1.35;h*=1.35;if(w/h<k)w=h*k;else h=w/k;if(w>FULL[2]){datView('ca-nuoc');return}
+  svg.setAttribute('viewBox',[cx-w/2,cy-h/2,w,h].join(' '));zHien=w/FULL[2];chuTP.forEach(function(t){t.style.fontSize=(10.5*Math.pow(zHien,.9))+'px';t.style.strokeWidth=(3*zHien)+'px'});coDiem();document.querySelectorAll('.vung button').forEach(function(x){x.setAttribute('aria-pressed','false')})}
 
 /* ====== DANH SÁCH ====== */
 function veDs(ds){
@@ -803,6 +810,16 @@ function veGoiY(ds){
   var arr=Object.keys(ds).filter(function(id){return id!==Kho.id}).map(function(id){return{id:id,d:ds[id],km:cachXa(goc,ds[id])}}).sort(function(a,b){return a.km-b.km});
   var ul=$('dsGoiYGan');ul.textContent='';
   function nhom(ten,ds2){if(!ds2.length)return;var h=document.createElement('li');h.className='nhomgy';h.textContent=ten;ul.appendChild(h);ds2.forEach(function(x){ul.appendChild(dongGoiY(x,goc))})}
+  delete $('goiYMo').dataset.ket;
+  if(cheTim==='congdong'){
+    var cd=arr.slice(0,9);
+    $('tdGoiY').textContent='👥 Cộng đồng của tôi';
+    nhom(cd.length?cd.length+' người ở gần bạn nhất, gần đến xa':'',cd);
+    $('tvvToi').hidden=true;$('btnXemThemTvv').hidden=true;
+    $('goiYMo').textContent=cd.length?'Đây là những mẹ và TVVSM ở gần bạn nhất trên bản đồ, tối đa 9 người. Chạm một người để xem trên bản đồ, nhắn hỏi thăm nhau nhé.':'Chưa có ai khác trên bản đồ. Bạn có thể là người đầu tiên, và rủ mẹ quen cùng tham gia.';
+    if(veCongDong){veCongDong=false;vuaKhung([goc].concat(cd.map(function(x){return x.d})))}
+    the.hidden=false;return;
+  }
   if(laTvv){
     var can=arr.filter(function(x){return x.d.vai==='can'}).slice(0,5);
     $('tdGoiY').textContent='🤱 Mẹ sữa cần hỗ trợ gần bạn';
@@ -879,10 +896,13 @@ $('btnDongY').onclick=function(){xoaMay('bbt-chi-xem');moForm(false)};
 $('btnLenBanDo').onclick=function(){xoaMay('bbt-chi-xem');$('btnLenBanDo').hidden=true;moForm(false)};
 $('btnChiXem').onclick=function(){luuMay('bbt-chi-xem',1);$('theDongY').hidden=true;$('btnLenBanDo').hidden=false;$('bando').scrollIntoView({behavior:'smooth',block:'center'})};
 $('btnHuy').onclick=function(){xoaMay('bbt-nhap');dongForm()};
-var dangTim=false;
+var dangTim=false,cheTim='tvv',veCongDong=false;
 function datViTriXem(lat,lng,tinh){viTriXem={lat:tron(lat),lng:tron(lng),tinh:tinh||tinhGanNhat(lat,lng)};$('timGoiY').textContent='Đang tìm quanh '+viTriXem.tinh+'. Chạm bản đồ để dời chấm vàng nếu cần.';veTam();Kho.nghe(Kho.ds);Hat.them('tim',1,'Đã tìm thấy nguồn hỗ trợ gần bạn. Nhắn hỏi thăm một người nhé!');$('theGoiY').scrollIntoView({behavior:'smooth',block:'start'})}
 TINH.forEach(function(t){var o=document.createElement('option');o.value=t[0];o.textContent=t[0];$('tinhTim').appendChild(o)});
-$('btnTimGan').onclick=function(){$('theTim').hidden=false;$('theDongY').hidden=true;dangTim=true;svg.classList.add('dangchon');$('theTim').scrollIntoView({behavior:'smooth',block:'start'})};
+function moCongDong(){cheTim='congdong';veCongDong=true;if(diemGoc()){Kho.nghe(Kho.ds);$('theGoiY').scrollIntoView({behavior:'smooth',block:'start'})}else moTim()}
+$('btnCongDong').onclick=moCongDong;$('btnCongDong2').onclick=moCongDong;
+$('btnTimGan').onclick=function(){cheTim='tvv';if(diemGoc())Kho.nghe(Kho.ds);moTim()};
+function moTim(){$('theTim').hidden=false;$('theDongY').hidden=true;dangTim=true;svg.classList.add('dangchon');$('theTim').scrollIntoView({behavior:'smooth',block:'start'})};
 $('btnTimDong').onclick=function(){$('theTim').hidden=true;dangTim=false;svg.classList.remove('dangchon');capNhatThe()};
 $('tinhTim').onchange=function(){var t=TINH.filter(function(x){return x[0]===$('tinhTim').value})[0];if(t){datViTriXem(t[1],t[2],t[0]);denGan(t[1],t[2])}};
 $('btnGPSTim').onclick=function(){var b=this;if(!navigator.geolocation){$('timGoiY').textContent='Máy này không cho lấy vị trí. Bạn chọn tỉnh, thành nhé.';return}
