@@ -32,6 +32,12 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 - Báo cáo lưu trên máy (`bbt-baocao-qc`, +5 Châu Lộc mỗi báo cáo, nguồn `baocaoqc`), gửi đi bằng Chia sẻ, Chép hoặc Zalo EASY 0931 041 091.
 - Báo cáo về Google Sheet qua Apps Script `apps-script/bao-cao-qc.gs` (ảnh lưu Drive). Dán URL /exec vào `APPS_SCRIPT_URL` trong `bao-cao-qc.html`; chưa dán thì chỉ lưu trên máy.
 
+## Khoe huy chương sữa mẹ
+
+- `huy-chuong.html` chia 3 bước, mỗi lúc hiện một bước, thanh bước dính đầu trang: (1) Tính giá trị sữa (tên bé, ngày sinh, số tháng bú, quốc gia, tỉnh, kết quả lít/USD/đồng, cách tính gập lại), (2) Tạo huy chương (mặc định in giá trị Tiền Việt), (3) Khoe, chia sẻ (tên mẹ, ảnh khoe ngay trên trang, không còn hộp nổi). Kệ huy chương và các mốc ở dưới cùng; nút Khoe trên kệ mở Bước 3.
+- Góp số liệu ẩn danh: ô "Góp số liệu cho cộng đồng sữa mẹ" ở Bước 1 (mặc định bật, đổi `GOP_MAC_DINH`). Gửi khi bấm "Tiếp: Tạo huy chương" và khi khoe. Không gửi tên, ngày sinh; mỗi máy một dòng (mã ngẫu nhiên `bbt-hc-id`).
+- Sheet "Betibuti - Thống kê sữa mẹ" id `1uEhF8R47oioys_dtcAI38dkBx-O86Jk1gSQR3emMuUE`, mã `apps-script/huy-chuong.gs` (tự tạo tab Số liệu và Tổng hợp theo tỉnh). Khi triển khai xong, dán URL /exec vào `APPS_SCRIPT_URL` trong `huy-chuong.html`; chưa dán thì không gửi gì.
+
 ## Giá
 
 - Dùng thử 72 giờ mỗi thiết bị (localStorage `bbt-thu`).
