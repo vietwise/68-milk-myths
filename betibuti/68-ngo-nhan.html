@@ -1089,12 +1089,10 @@ rules: [
     var list = document.getElementById("chapterList");
     list.innerHTML = "";
     var bt = document.getElementById("bbtThu");
-    if(window.Sach68 && !Sach68.mo()){
-      if(!bt){ bt = document.createElement("div"); bt.id = "bbtThu"; bt.style.cssText = "margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#FDE8F3;color:#111;font-size:14.5px;line-height:1.5"; list.parentNode.insertBefore(bt, list); }
-      var en = window.BBT_NN && window.BBT_NN !== "vi";
-      var dsMo = CHAPTERS.filter(chuongMo).map(function(c){ return c.roman; }).join(", ");
-      bt.innerHTML = (en ? "🃏 Free preview: chapter " + dsMo + ". " : "🃏 Chơi thử miễn phí: chương " + dsMo + ". ") + '<button type="button" data-bbt-mua style="background:none;border:0;padding:0;color:#EB5CAC;text-decoration:underline;font:inherit;cursor:pointer">' + (en ? "Unlock the whole book" : "Mở cả cuốn") + '</button>';
-      Sach68.gan(bt);
+    var dongThu = window.Sach68 ? Sach68.dong() : "";
+    if(dongThu){
+      if(!bt){ bt = document.createElement("div"); bt.id = "bbtThu"; list.parentNode.insertBefore(bt, list); }
+      bt.innerHTML = dongThu; Sach68.gan(bt);
     } else if(bt){ bt.parentNode.removeChild(bt); }
     CHAPTERS.forEach(function(ch, idx){
       var s = chapterStats(ch);

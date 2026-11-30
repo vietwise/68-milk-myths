@@ -92,7 +92,7 @@ var daNghe=doc('da',{}),dang=doc('dang',null),toc=doc('toc',1);
 function hienDs(){
   var h='<div class="dau"><span class="ic">🎧</span><div><h1>'+esc(CH.tde)+' · '+esc(CH.ngon)+'</h1><p>'+esc(CH.phu)+'</p></div></div>'+
    (GOC?'':'<div class="bao">'+CH.choTep+'</div>')+
-   (S6&&!S6.mo()?'<div class="bao" style="background:#FDE8F3;color:#111">'+(EN?'🎧 Free preview: the Foreword and the first '+S6.CAU.mienPhi+' myths. ':'🎧 Nghe thử miễn phí: Lời nói đầu và '+S6.CAU.mienPhi+' ngộ nhận đầu. ')+'<button type="button" data-bbt-mua style="background:none;border:0;padding:0;color:#EB5CAC;text-decoration:underline;font:inherit;cursor:pointer">'+(EN?'Unlock the whole book':'Mở cả cuốn')+'</button></div>':'')+
+   (S6?S6.dong():'')+
    '<div class="nhom">'+esc(CH.muc)+'</div><div class="ds">';
   function dong(x){var i=VT[x.id];return '<button class="bai'+(GOC?'':' khong')+(dang===x.id?' dang':'')+'" data-i="'+i+'"><span class="p">'+(dang===x.id&&!am.paused?'❚❚':'▶')+'</span><span class="m">'+esc(x.ten)+(THIEU[x.id]?' <small>· '+esc(CH.dangCN)+'</small>':'')+'</span>'+(daNghe[x.id]?'<span class="xong">✓</span>':duoc(x.id)?'':'<span class="xong" aria-label="Cần mở cả cuốn">🔒</span>')+'</button>'}
   h+='<details'+(dang==='loi-noi-dau'||dang==='phu-luc'?' open':'')+'><summary><span class="so">✦</span><span class="t"><b>'+esc(CH.loiDau)+'</b></span></summary>'+dong(DS[0])+'</details>';

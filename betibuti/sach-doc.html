@@ -125,7 +125,7 @@ function muc(){
   var n=daDoc.length;
   var h=thanh('')+'<div class="bia"><img src="'+BIA+'" alt=""><div><h1>'+esc(U.subtitle)+'</h1><p>'+esc(U.author)+'<br>'+esc(U.award)+'</p></div></div>'+
     '<div class="tien">'+(cuoi?'<button class="nut" data-di="'+cuoi+'">'+esc(U.cont)+' · #'+cuoi+'</button>':'<button class="nut" data-di="intro">'+esc(U.start)+'</button>')+'<span>'+n+'/68 '+esc(CH.daDoc)+'</span></div>'+
-    (S6&&!S6.mo()?'<div class="bao-thu" style="margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--hongn);font-size:14.5px;line-height:1.5">'+(EN?'📖 Free preview: the heartfelt note and the first '+S6.CAU.mienPhi+' myths. ':'📖 Đọc thử miễn phí: Lời tâm tình và '+S6.CAU.mienPhi+' ngộ nhận đầu. ')+'<button type="button" data-bbt-mua style="background:none;padding:0;color:var(--hong);text-decoration:underline">'+(EN?'Unlock the whole book':'Mở cả cuốn')+'</button></div>':'')+
+    (S6?S6.dong():'')+
     '<div class="nhom">'+esc(U.contents)+'</div><div class="ds">'+
     '<button data-di="intro"><span class="so">✦</span><span class="t"><b>'+esc(U.intro)+'</b><small>'+esc(U.introSub)+'</small></span></button>';
   MUC.chuong.forEach(function(ds,i){var xong=ds.filter(function(x){return daDoc.indexOf(x)>=0}).length;
@@ -154,7 +154,7 @@ function bai(n){
 }
 function loi(k){
   var la=k==='intro';
-  if(!duoc(k)){khoaTrang('← '+CH.muc,'<h2 style="color:var(--hong);margin:4px 0 10px">'+esc(U.outro)+'</h2>');return}
+  if(!duoc(k)){khoaTrang('← '+CH.muc,'<h2 style="color:var(--hong);margin:4px 0 10px">'+esc(la?U.intro:U.outro)+'</h2>');return}
   var h=thanh('← '+CH.muc,'muc')+'<h2 style="color:var(--hong);margin:4px 0 10px">'+esc(la?U.intro:U.outro)+'</h2>'+
    (la?'<button class="nghe" data-nghe="loi-noi-dau" style="margin-bottom:12px">'+esc(CH.nghe)+'</button>':'<button class="nghe" data-nghe="phu-luc" style="margin-bottom:12px">'+esc(CH.nghe)+'</button>')+
    (EN?'<div class="bao">'+esc(CH.baoDich)+'</div>':'')+

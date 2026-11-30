@@ -68,11 +68,11 @@ function trangSach(){
   var app=document.getElementById('app'),S6=window.Sach68,C=S6?S6.CAU:{mienPhi:5,giaIn:'386.000đ'},sach=doc(KS,null);
   app.innerHTML='<div class="thanh tren"><button class="lui" type="button" id="veSach">← Sách sữa: 68 Ngộ Nhận</button></div>'+
   '<div class="the chao"><h2>📚 Mở cả cuốn Sách sữa 68 Ngộ Nhận</h2><p>Bản điện tử đủ 68 ngộ nhận: <b>Sách đọc</b>, <b>Sách nghe</b> và <b>Mini game</b>. Mua một lần, dùng mãi trên máy này (một mã dùng tối đa 3 máy).</p></div>'+
-  (sach&&sach.code?'<div class="giai">Máy này đã mở cả cuốn bằng mã '+esc(sach.code)+'.</div>':coSach()?'<div class="giai">Bạn đang dùng Pro Sữa Mẹ nên đã đọc được cả cuốn.</div>':'')+
+  (sach&&sach.code?'<div class="giai">Máy này đã mở cả cuốn bằng mã '+esc(sach.code)+'.</div>':S6&&S6.daMua()?'<div class="giai">Bạn đang dùng Pro Sữa Mẹ nên đã đọc được cả cuốn.</div>':S6&&S6.daThu()&&S6.conThu()?'<div class="giai">Bạn đang đọc thử, còn khoảng '+S6.gioCon()+' giờ.</div>':S6&&S6.daThu()?'<div class="giai no">Đã hết '+C.gioThu+' giờ đọc thử. Nhập mã để đọc tiếp, chỗ bạn đọc dở vẫn giữ nguyên.</div>':'')+
   '<div class="the"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px">'+
     '<div style="border:1.5px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:var(--the)"><b style="display:block;font-size:15px">Bản điện tử</b><span style="display:block;font:600 20px/1.3 var(--f-tieude);color:var(--hongd);margin-top:4px">'+esc(S6?S6.giaChu():'')+'</span></div>'+
     '<div style="border:1.5px solid var(--vien);border-radius:16px;padding:12px;text-align:center;background:var(--the)"><b style="display:block;font-size:15px">Sách in</b><span style="display:block;font:600 20px/1.3 var(--f-tieude);color:var(--nau2);margin-top:4px">'+esc(C.giaIn)+'</span></div></div>'+
-    '<p class="ghichu" style="margin:0">Đọc thử miễn phí: Lời nói đầu và '+C.mienPhi+' ngộ nhận đầu. Gói Pro Sữa Mẹ đã gồm cả cuốn.</p></div>'+
+    '<p class="ghichu" style="margin:0">Mỗi máy được đọc thử trọn cuốn '+(C.gioThu||72)+' giờ từ lần đầu mở Sách. Gói Pro Sữa Mẹ đã gồm cả cuốn.</p></div>'+
   '<div class="the"><b>Nhập mã mở sách</b><p class="ghichu" style="margin:4px 0 8px">Mã gồm 8 ký tự do Vietwise gửi bạn. Cần có mạng khi nhập mã.</p>'+oMa('Mở cả cuốn')+'</div>'+
   '<div class="the"><b>Chưa có mã?</b><p class="ghichu" style="margin:4px 0 10px">Nhắn Zalo Vietwise, chuyển khoản theo hướng dẫn và nhận mã mở sách.</p><a class="nut phu" href="'+ZALO+'" target="_blank" rel="noopener" style="text-decoration:none">Nhắn Zalo mua Sách sữa 68</a></div>';
   ganMa('sach');
