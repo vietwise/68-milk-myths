@@ -64,4 +64,5 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 ## Voucher hub
 
 - Chỉ ở bản Pro Sữa Mẹ, dòng ngay dưới Quạt Thần, route `#voucher-hub`, trang `voucher-hub.html`, icon `bt/voucher-hong.png` (huy hiệu hồng, vé voucher trắng).
-- Mục đích: quản lý việc phân phối voucher qua affiliate. Hiện là khung "Sắp có" với 3 góc (Voucher đang có, Mã giới thiệu của tôi, Theo dõi lượt dùng); chưa có voucher, đối tác hay mã thật nào.
+- Voucher do Betibuti phát hành; Pro Sữa Mẹ được tặng sỉ voucher khi đăng ký gói Pro (chị Hồng, 30/11).
+- Mục đích: quản lý việc phân phối voucher qua affiliate. Hiện là khung "Sắp có" với 3 góc (Voucher của tôi, Mã giới thiệu của tôi, Theo dõi lượt dùng); chưa có voucher, đối tác hay mã thật nào.
