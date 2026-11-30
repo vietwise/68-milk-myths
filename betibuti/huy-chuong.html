@@ -135,6 +135,12 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
 .khungkhoe img{width:100%;border-radius:14px;display:block}
 .khungkhoe img:not([src]){visibility:hidden}
 #theKe{gap:10px}
+.nhomke{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.nhomke.daNhan{background:#FFFBEA;border:1.5px solid #F2DD8A}
+.nhomke.huongToi{background:var(--nen);border:1.5px dashed var(--vien)}
+.tdke{font-family:var(--f-tieude);font-weight:600;font-size:16px}
+.tdke span{font-size:13px;color:var(--chu2);font-weight:500}
+.ke .gop{display:contents}
 .nhieube{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 #dsBe{display:flex;flex-direction:column;gap:8px;width:100%}
 .dongbe{display:grid;grid-template-columns:1fr 92px 36px;gap:8px;align-items:end}
@@ -255,9 +261,11 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
     <h2 id="tdKe">🏅 Kệ huy chương của bé <span class="goiy" id="soDat"></span></h2>
     <div class="tien" id="tien" hidden><div class="goiy" id="tienChu"></div><div class="thanh"><i id="tienThanh"></i></div></div>
     <p class="goiy" id="keGoiY">Mẹ nhập ngày sinh của bé ở Bước 1 để app mở các mốc. Khi con đạt mốc, mẹ bấm "Con đã đạt" rồi khoe ngay.</p>
-    <div id="theCuaBe" hidden><div class="tdnhom">💝 Huy chương mẹ đã lưu</div><div class="ke" id="keCuaBe"></div></div>
-    <div class="tdnhom">Mốc huy chương Hội Sữa Mẹ</div>
-    <div class="ke" id="ke"></div>
+    <div class="nhomke daNhan"><div class="tdke">🏆 Huy chương đã nhận <span id="soNhan"></span></div>
+      <p class="goiy" id="chuaNhan">Chưa có huy chương nào. Khi con đạt mốc, mẹ bấm "Con đã đạt", hoặc tạo huy chương ở Bước 2 rồi bấm "Lưu vào kệ".</p>
+      <div class="ke"><div class="gop" id="keDat"></div><div class="gop" id="keCuaBe"></div></div></div>
+    <div class="nhomke huongToi"><div class="tdke">🎯 Huy chương hướng tới <span id="soToi"></span></div>
+      <div class="ke" id="ke"></div></div>
   </section>
   <p class="goiy" style="text-align:center">Bộ huy chương Hội Sữa Mẹ Betibuti</p>
 </div>
@@ -389,7 +397,7 @@ try{$('ngaySinh').max=new Date().toISOString().slice(0,10)}catch(e){}
 function tuoiNgay(){if(!S.ngaySinh)return null;var d=new Date(S.ngaySinh+'T00:00:00');if(isNaN(d))return null;return Math.floor((Date.now()-d)/864e5)}
 function tenBe(){return String(S.tenBe||'').trim()||'Bé'}
 function ve(){
-  var t=tuoiNgay(),ke=$('ke');ke.textContent='';var soDat=0;
+  var t=tuoiNgay(),ke=$('ke'),keD=$('keDat');ke.textContent='';keD.textContent='';var soDat=0;
   HC.forEach(function(h){
     var dat=!!S.dat[h.k],du=t!=null&&t>=h.ngay;if(dat)soDat++;
     var o=document.createElement('div');o.className='hc'+(dat?' dat':du?' san':' khoa');
@@ -402,9 +410,9 @@ function ve(){
     else{b.className='bDat';b.textContent='Con đã đạt';b.disabled=!du;b.onclick=function(){S.dat[h.k]=Date.now();luu(S);ve();veCL();vui('🏅 Chúc mừng '+tenBe()+' '+h.khoe+'! +5 💎 Châu Lộc');setTimeout(function(){moKhoe(Object.assign({},MAC_DINH[h.k],{ngoc:TAO.ngoc.slice(),gia:TAO.gia}))},900)}}
     o.appendChild(b);
     if(dat){var bo=document.createElement('button');bo.type='button';bo.className='goiy';bo.style.background='none';bo.textContent='Bỏ đánh dấu';bo.onclick=function(){delete S.dat[h.k];luu(S);ve();veCL()};o.appendChild(bo)}
-    ke.appendChild(o);
+    (dat?keD:ke).appendChild(o);
   });
-  $('soDat').textContent=soDat+'/'+HC.length;
+  $('soDat').textContent=soDat+'/'+HC.length;demKe();
   // tiến tới mốc kế tiếp: khích lệ mẹ đi tiếp
   $('keGoiY').hidden=t!=null;
   if(t==null){$('tien').hidden=true;return}
@@ -542,11 +550,12 @@ function gopSoLieu(buoc){if(!APPS_SCRIPT_URL||!$('gopSo').checked)return;
   fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'huychuong',id:maMay(),d:d})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){S.daGop=dau;luu(S)}}).catch(function(){})}
 $('btnThemBe').onclick=function(){if(S.beKhac.length>=5)return;S.beKhac.push({ten:'',thang:parseInt($('mmtThang').value,10)||6});luu(S);veDsBe();veTao();var ip=$('dsBe').querySelectorAll('input[type=text]');if(ip.length)ip[ip.length-1].focus()};
 $('btnLuuHC').onclick=function(){S.clLuu=(S.clLuu||0)+1;S.tu=S.tu||[];if(S.tu.length>=30)S.tu.shift();S.tu.push(Object.assign(JSON.parse(JSON.stringify(TAO)),{t:Date.now()}));luu(S);veCuaBe();veCL();vui('💾 Đã lưu huy chương vào kệ của '+tenBe()+'!'+(S.clLuu<=10?' +1 💎':''))};
-function veCuaBe(){var ke=$('keCuaBe');ke.textContent='';var ds=S.tu||[];$('theCuaBe').hidden=!ds.length;
+function demKe(){var n=$('keDat').children.length+$('keCuaBe').children.length,m=$('ke').children.length;$('soNhan').textContent=n?'('+n+')':'';$('soToi').textContent=m?'('+m+')':'';$('chuaNhan').hidden=n>0;$('ke').parentNode.hidden=!m}
+function veCuaBe(){var ke=$('keCuaBe');ke.textContent='';var ds=S.tu||[];
   ds.slice().reverse().forEach(function(o){var d=document.createElement('div');d.className='hc dat';var c=document.createElement('canvas');c.width=c.height=360;d.appendChild(c);
     var b=document.createElement('button');b.type='button';b.className='bKhoe';b.textContent='🎉 Khoe';b.onclick=function(){moKhoe(o)};d.appendChild(b);
     var x=document.createElement('button');x.type='button';x.className='goiy';x.style.background='none';x.textContent='Xóa';x.onclick=function(){var i=S.tu.indexOf(o);if(i>=0){S.tu.splice(i,1);luu(S);veCuaBe()}};d.appendChild(x);
-    ke.appendChild(d);veHuyChuong(c,o)})}
+    ke.appendChild(d);veHuyChuong(c,o)});demKe()}
 taiFont().then(function(){veTao();veCuaBe()});hcKhiSan(function(){veTao();veCuaBe()});veCL();
 async function chep(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();var r=document.execCommand('copy');ta.remove();return r}catch(e2){return false}}}
 function bao(t){$('csGoiY').textContent=t;$('csGoiY').hidden=false}
