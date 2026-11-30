@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massage Betibuti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--td:"Quicksand","Nunito",system-ui,sans-serif;--chu:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--kem:#E9FEFE;--the:#fff;--den:#111;--xam:#4F5B5E;--xanh:#0B7FA6;--xanhn:#D0FCFC;--hong:#EB5CAC;--hongd:#B0307A;--hongn:#FDE8F3;--vien:#BDEFF2;--vang:#FFF6CC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--kem);color:var(--den);font:16px/1.55 var(--chu)}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+.dau{background:linear-gradient(150deg,#D0FCFC,#FDE8F3);border-radius:20px;padding:16px;display:flex;gap:14px;align-items:center}
+.dau .ic{font-size:40px;flex:none}
+h1{font:600 20px/1.3 var(--td);margin:0;color:var(--hongd)}
+.dau p{margin:4px 0 0;font-size:14px;color:var(--xam)}
+.ds{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.ms{background:var(--the);border:1px solid var(--vien);border-radius:18px;overflow:hidden}
+.ms>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:center;width:100%;padding:14px}
+.ms>button:focus-visible{outline:3px solid var(--xanh);outline-offset:-3px}
+.so{flex:none;width:44px;height:44px;border-radius:14px;background:var(--hongn);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ms b{display:block;font:600 16px/1.35 var(--td)}
+.ms small{display:block;font-size:13px;color:var(--xam)}
+.nhan{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:#8A5A00;background:var(--vang);border-radius:999px;padding:1px 9px}
+.mui{margin-left:auto;color:var(--xanh);font-size:20px;transition:transform .2s;flex:none}
+.ms.mo .mui{transform:rotate(90deg)}
+.than{padding:0 16px 16px;border-top:1px solid var(--vien)}
+.than h3{font:600 15px var(--td);color:var(--hongd);margin:14px 0 6px}
+.than ol,.than ul{margin:0;padding-left:22px}
+.than li{margin:4px 0}
+.cho{margin-top:14px;background:var(--vang);border-radius:14px;padding:12px 14px;font-size:14px;color:#5C4500}
+.khung{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin-top:12px}
+.khung iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dh{margin-top:14px;display:flex;align-items:center;gap:12px;background:var(--hongn);border-radius:14px;padding:10px 12px}
+.dh .gio{font:600 26px var(--td);color:var(--hongd);min-width:74px;font-variant-numeric:tabular-nums}
+.dh button{all:unset;cursor:pointer;background:var(--hong);color:#fff;font-weight:600;border-radius:999px;padding:8px 16px;font-size:14px}
+.dh button.phu{background:#fff;color:var(--hongd);border:1px solid var(--hong)}
+.dh button:focus-visible{outline:3px solid var(--xanh);outline-offset:2px}
+.ghichu{font-size:13px;color:var(--xam);margin-top:16px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<div class="dau"><span class="ic">💆‍♀️</span><div><h1 id="tde">Massage Betibuti</h1><p id="phu">Các bài massage của Chuyên gia Betibuti cho mẹ</p></div></div>
+<div class="ds" id="ds"></div>
+<p class="ghichu" id="gc">Massage hỗ trợ thư giãn, không thay cho khám và điều trị. Mẹ sốt, vú sưng đỏ đau hoặc có khối cứng kéo dài: đi khám.</p>
+</main>
+<script>
+(function(){
+// NỘI DUNG 4 BÀI MASSAGE: sửa danh sách này khi Chuyên gia Betibuti gửi nội dung.
+//  ten   : tên bài        mota : một dòng giới thiệu      phut : số phút (có thì hiện đồng hồ đếm ngược)
+//  buoc  : các bước, mỗi bước một chuỗi       luuy : các lưu ý an toàn
+//  vid   : id video YouTube (phần sau watch?v=), có thể nhiều id cách nhau dấu phẩy
+// Bài nào chưa có buoc thì app hiện "Nội dung đang được soạn".
+var MS=[
+ {ic:'🤱',ten:'Massage vú 3 phút Betibuti',mota:'Bài massage vú 3 phút của Chuyên gia Betibuti.',phut:3,buoc:[],luuy:[],vid:''},
+ {ic:'🧣',ten:'Massage cổ vai gáy',mota:'Thả lỏng cổ, vai, gáy cho mẹ sau những cữ bú dài.',buoc:[],luuy:[],vid:''},
+ {ic:'🌿',ten:'Massage toàn thân',mota:'Bài massage toàn thân giúp mẹ thư giãn.',buoc:[],luuy:[],vid:''},
+ {ic:'✨',ten:'Massage với lục ký',mota:'Massage với lục ký.',buoc:[],luuy:[],vid:''}
+];
+var en=false;try{en=localStorage.getItem('bbt-ngon-ngu')==='en'}catch(e){}
+var T=en?{tde:'Betibuti Massage',phu:'Massage routines for mothers by the Betibuti expert',gc:'Massage supports relaxation and does not replace medical care. If you have a fever, a red, painful, swollen breast or a lump that does not go away, see a doctor.',
+  cho:'Content is being prepared by the Betibuti expert and will be added soon.',sap:'Coming soon',buoc:'Steps',luuy:'Safety notes',bat:'Start',dung:'Pause',lai:'Reset',xong:'Done!',bam:'Tap to open',
+  ten:['3-minute Betibuti breast massage','Neck and shoulder massage','Full-body massage','Massage with lục ký']}
+ :{tde:'Massage Betibuti',phu:'Các bài massage của Chuyên gia Betibuti cho mẹ',gc:'Massage hỗ trợ thư giãn, không thay cho khám và điều trị. Mẹ sốt, vú sưng đỏ đau hoặc có khối cứng kéo dài: đi khám.',
+  cho:'Nội dung đang được Chuyên gia Betibuti soạn, sẽ cập nhật sớm.',sap:'Sắp có',buoc:'Các bước',luuy:'Lưu ý',bat:'Bắt đầu',dung:'Tạm dừng',lai:'Làm lại',xong:'Xong rồi!',bam:'Bấm để mở'};
+document.documentElement.lang=en?'en':'vi';
+['tde','phu','gc'].forEach(function(k){document.getElementById(k).textContent=T[k]});
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function danhSach(tag,arr){var l=el(tag);arr.forEach(function(s){l.appendChild(el('li',null,s))});return l}
+function dongHo(phut){
+  var w=el('div','dh'),g=el('span','gio'),b=el('button'),r=el('button','phu',T.lai),con=phut*60,t=null;
+  b.type=r.type='button';
+  function ve(){g.textContent=con>0?Math.floor(con/60)+':'+('0'+con%60).slice(-2):T.xong;b.textContent=t?T.dung:T.bat}
+  b.onclick=function(){if(t){clearInterval(t);t=null}else{if(con<=0)con=phut*60;t=setInterval(function(){con--;if(con<=0){clearInterval(t);t=null;try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}ve()},1000)}ve()};
+  r.onclick=function(){clearInterval(t);t=null;con=phut*60;ve()};
+  ve();w.appendChild(g);w.appendChild(b);w.appendChild(r);return w;
+}
+var ds=document.getElementById('ds');
+MS.forEach(function(m,i){
+  var coND=m.buoc&&m.buoc.length,o=el('div','ms'),b=el('button');
+  b.type='button';b.setAttribute('aria-expanded','false');
+  var so=el('span','so',m.ic),giua=el('span');
+  giua.appendChild(el('b',null,(en&&T.ten[i])||m.ten));
+  giua.appendChild(el('small',null,coND?T.bam:m.mota));
+  if(!coND)giua.appendChild(el('span','nhan',T.sap));
+  b.appendChild(so);b.appendChild(giua);b.appendChild(el('span','mui','›'));
+  o.appendChild(b);ds.appendChild(o);
+  var than=null;
+  b.onclick=function(){
+    var mo=o.classList.toggle('mo');b.setAttribute('aria-expanded',mo);
+    if(mo&&!than){than=el('div','than');
+      if(m.vid&&/^[A-Za-z0-9_,-]+$/.test(m.vid)){var k=el('div','khung'),f=document.createElement('iframe'),v=m.vid.split(',');
+        f.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?rel=0'+(v.length>1?'&playlist='+m.vid:'');f.title=m.ten;
+        f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';k.appendChild(f);than.appendChild(k)}
+      if(coND){than.appendChild(el('h3',null,T.buoc));than.appendChild(danhSach('ol',m.buoc))}
+      else than.appendChild(el('div','cho',T.cho));
+      if(m.luuy&&m.luuy.length){than.appendChild(el('h3',null,T.luuy));than.appendChild(danhSach('ul',m.luuy))}
+      if(m.phut)than.appendChild(dongHo(m.phut));
+      o.appendChild(than)}
+    else if(than)than.hidden=!mo;
+  };
+});
+})();
+</script>
+</body>
+</html>
