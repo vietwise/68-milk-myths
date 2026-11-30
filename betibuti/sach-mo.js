@@ -4,7 +4,7 @@
 (function(){
 var CAU={
   mienPhi:5,            // số ngộ nhận đầu được đọc, nghe miễn phí (Lời nói đầu luôn miễn phí)
-  gia:null,             // giá bản điện tử, ví dụ '199.000đ'; để null thì bảng mua ghi "nhắn Zalo để biết giá"
+  gia:'190.000đ',       // giá bản điện tử (chị chốt 30/11); để null thì bảng mua ghi "nhắn Zalo để biết giá"
   giaIn:'386.000đ',     // giá sách in, để so sánh
   zalo:'https://zalo.me/0977206471'
 };

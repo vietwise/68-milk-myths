@@ -56,13 +56,14 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 - Cấu hình một chỗ: khối `CAU` trong `sach-mo.js` (`mienPhi`, `gia`, `giaIn`). `gia:null` thì bảng mua ghi "nhắn Zalo để biết giá". Đổi `mienPhi` thì sửa thêm chữ "chương I của mini game" trong `index.html` (trang Sách 68).
 - Cả cuốn mở khi: có mã sách (localStorage `bbt-sach`, mua một lần dùng mãi), hoặc mã Pro còn hạn (`bbt-pro`), hoặc đang trong 72 giờ thử (`bbt-thu`).
 - Trang mua `#mua-sach` (trong `goi-pro.js`, hàm `trangSach`): nhập mã 8 ký tự, kiểm qua cùng sổ mã với Pro. Mã sách = cột Gói trong tab Ma có chữ "sach"/"sách" (ví dụ `sach 68`). Mã nhập ở trang Sách mà sổ không trả tên gói thì chỉ mở Sách, không mở Pro. Mã sách nhập nhầm ở trang Pro cũng chỉ mở Sách.
-- Exe bán mã (artifact `U8i5rMSTzkijcmEZE3oCcG`) cần thêm gói "Sách sữa 68 bản điện tử" (goi `sach 68`, không cộng hạn Pro cho TVV) khi chị chốt giá.
+- Giá (chị chốt 30/11): mẹ mua lẻ cả cuốn 190.000đ/mã. Thành viên Pro mua gói 10 voucher giá 100.000đ/mã (1.000.000đ/gói), bán lại cho mẹ giá niêm yết 190.000đ.
+- Exe bán mã (artifact `U8i5rMSTzkijcmEZE3oCcG`, bản 4): gói "Sách sữa 68 (mẹ mua lẻ)" (goi `sach 68`) và "Gói 10 voucher Sách 68" (goi `sach 68 voucher`), không cộng hạn Pro. Tab Tư vấn viên có cột "Voucher đã bán/nhận" (đếm mã voucher đã có mẹ kích hoạt), tab Tra mã có cột Gói.
 - Khoá chỉ ở phía máy người dùng (giống Pro): người rành kỹ thuật vẫn xem được mã nguồn trang.
 - Sách nói giọng Thùy Khánh: 67/70 file từ archive.org (sachnoiapp). Thiếu `nn-35`, `nn-52`, `nn-58`; trình phát tự bỏ qua.
 
 ## Việc còn dở
 
-0. Chốt giá bản điện tử Sách sữa 68 và số ngộ nhận đọc thử (đang đặt 5), thêm gói sách vào Exe.
+0. Voucher có kèm sẵn trong phí Pro không, hạn dùng voucher.
 1. Số tài khoản để thêm QR chuyển khoản.
 2. Kiểm Google Apps Script có trả về tên gói 6/12 tháng; nếu không, mọi mã tính 12 tháng.
 3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá) và 3 ô Sách đọc/nghe/Mini game (hồng chung hay hình riêng).
