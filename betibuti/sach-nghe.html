@@ -60,6 +60,7 @@ button{font:inherit;font-family:var(--f-td);cursor:pointer;border:0;color:inheri
   <div class="nut"><button class="toc" id="mToc" aria-label="Tốc độ">1×</button><button id="mLui" aria-label="Bài trước">⏮</button><button id="mLui15" aria-label="Lùi 15 giây">↺</button><button class="to" id="mChay" aria-label="Phát">▶</button><button id="mToi30" aria-label="Tới 30 giây">↻</button><button id="mToi" aria-label="Bài tiếp">⏭</button></div>
 </div></div>
 <audio id="am" preload="none"></audio>
+<script src="sach-mo.js"></script>
 <script>
 (function(){
 "use strict";
@@ -85,26 +86,29 @@ var DS=[{id:'loi-noi-dau',ten:CH.loiDau,phu:''}];
 MUC.chuong.forEach(function(ds,i){ds.forEach(function(n){DS.push({id:idBai(n),ten:'#'+n+' · '+ngo(n),phu:CH.chuong+' '+LA[i]+' · '+tieuChuong(i),n:n})})});
 DS.push({id:'phu-luc',ten:CH.phuLuc,phu:''});
 var VT={};DS.forEach(function(x,i){VT[x.id]=i});
+var S6=window.Sach68;function duoc(id){return !S6||S6.duoc(id)}
 var daNghe=doc('da',{}),dang=doc('dang',null),toc=doc('toc',1);
 
 function hienDs(){
   var h='<div class="dau"><span class="ic">🎧</span><div><h1>'+esc(CH.tde)+' · '+esc(CH.ngon)+'</h1><p>'+esc(CH.phu)+'</p></div></div>'+
    (GOC?'':'<div class="bao">'+CH.choTep+'</div>')+
+   (S6&&!S6.mo()?'<div class="bao" style="background:#FDE8F3;color:#111">'+(EN?'🎧 Free preview: the Foreword and the first '+S6.CAU.mienPhi+' myths. ':'🎧 Nghe thử miễn phí: Lời nói đầu và '+S6.CAU.mienPhi+' ngộ nhận đầu. ')+'<button type="button" data-bbt-mua style="background:none;border:0;padding:0;color:#EB5CAC;text-decoration:underline;font:inherit;cursor:pointer">'+(EN?'Unlock the whole book':'Mở cả cuốn')+'</button></div>':'')+
    '<div class="nhom">'+esc(CH.muc)+'</div><div class="ds">';
-  function dong(x){var i=VT[x.id];return '<button class="bai'+(GOC?'':' khong')+(dang===x.id?' dang':'')+'" data-i="'+i+'"><span class="p">'+(dang===x.id&&!am.paused?'❚❚':'▶')+'</span><span class="m">'+esc(x.ten)+(THIEU[x.id]?' <small>· '+esc(CH.dangCN)+'</small>':'')+'</span>'+(daNghe[x.id]?'<span class="xong">✓</span>':'')+'</button>'}
+  function dong(x){var i=VT[x.id];return '<button class="bai'+(GOC?'':' khong')+(dang===x.id?' dang':'')+'" data-i="'+i+'"><span class="p">'+(dang===x.id&&!am.paused?'❚❚':'▶')+'</span><span class="m">'+esc(x.ten)+(THIEU[x.id]?' <small>· '+esc(CH.dangCN)+'</small>':'')+'</span>'+(daNghe[x.id]?'<span class="xong">✓</span>':duoc(x.id)?'':'<span class="xong" aria-label="Cần mở cả cuốn">🔒</span>')+'</button>'}
   h+='<details'+(dang==='loi-noi-dau'||dang==='phu-luc'?' open':'')+'><summary><span class="so">✦</span><span class="t"><b>'+esc(CH.loiDau)+'</b></span></summary>'+dong(DS[0])+'</details>';
   MUC.chuong.forEach(function(ds,i){var mo=dang&&ds.map(idBai).indexOf(dang)>=0;
     var xong=ds.filter(function(n){return daNghe[idBai(n)]}).length;
     h+='<details'+(mo?' open':'')+'><summary><span class="so">'+LA[i]+'</span><span class="t"><b>'+esc(tieuChuong(i))+'</b><small>'+esc(CH.ngo)+' '+ds[0]+'–'+ds[ds.length-1]+' · '+xong+'/'+ds.length+' ✓</small></span></summary>'+
       ds.map(function(n){return dong(DS[VT[idBai(n)]])}).join('')+'</details>'});
   h+='<details><summary><span class="so">✦</span><span class="t"><b>'+esc(CH.phuLuc)+'</b></span></summary>'+dong(DS[DS.length-1])+'</details></div><p class="ghichu">'+esc(CH.ghichu)+'</p>';
-  var cuon=window.scrollY;app.innerHTML=h;window.scrollTo(0,cuon);
+  var cuon=window.scrollY;app.innerHTML=h;window.scrollTo(0,cuon);if(S6)S6.gan(app);
   app.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){var x=DS[+b.dataset.i];if(dang===x.id&&am.src){am.paused?am.play():am.pause()}else phat(+b.dataset.i,true)}});
 }
 function bao(t){var b=document.createElement('div');b.className='bao';b.style.cssText='position:fixed;left:16px;right:16px;top:12px;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.15);max-width:600px;margin:0 auto';b.textContent=t;document.body.appendChild(b);setTimeout(function(){b.remove()},3200)}
 function gio(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60),g=s%60;return m+':'+(g<10?'0':'')+g}
 function phat(i,chay){
   var x=DS[i];if(!x)return;
+  if(!duoc(x.id)){if(!am.paused)am.pause();S6.khoa();return}
   if(!GOC){bao(CH.chuaCo);return}
   dang=x.id;luu('dang',dang);
   $('#may').hidden=false;$('#mTen').innerHTML=esc(x.ten)+(x.phu?' <small>· '+esc(x.phu)+'</small>':'');

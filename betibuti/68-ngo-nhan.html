@@ -659,6 +659,7 @@ button,input,select,textarea{font-family:inherit}
   </div>
 </div>
 
+<script src="sach-mo.js"></script>
 <script>
 /* Ngôn ngữ chung của app Betibuti (localStorage bbt-ngon-ngu) */
 window.BBT_NN=(function(){try{return localStorage.getItem('bbt-ngon-ngu')||'vi'}catch(e){return 'vi'}})();
@@ -1087,6 +1088,14 @@ rules: [
   function renderMap(){
     var list = document.getElementById("chapterList");
     list.innerHTML = "";
+    var bt = document.getElementById("bbtThu");
+    if(window.Sach68 && !Sach68.mo()){
+      if(!bt){ bt = document.createElement("div"); bt.id = "bbtThu"; bt.style.cssText = "margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#FDE8F3;color:#111;font-size:14.5px;line-height:1.5"; list.parentNode.insertBefore(bt, list); }
+      var en = window.BBT_NN && window.BBT_NN !== "vi";
+      var dsMo = CHAPTERS.filter(chuongMo).map(function(c){ return c.roman; }).join(", ");
+      bt.innerHTML = (en ? "🃏 Free preview: chapter " + dsMo + ". " : "🃏 Chơi thử miễn phí: chương " + dsMo + ". ") + '<button type="button" data-bbt-mua style="background:none;border:0;padding:0;color:#EB5CAC;text-decoration:underline;font:inherit;cursor:pointer">' + (en ? "Unlock the whole book" : "Mở cả cuốn") + '</button>';
+      Sach68.gan(bt);
+    } else if(bt){ bt.parentNode.removeChild(bt); }
     CHAPTERS.forEach(function(ch, idx){
       var s = chapterStats(ch);
       var card = document.createElement("div");
@@ -1102,7 +1111,7 @@ rules: [
           '<div class="bar"><i style="width:'+Math.round(s.done/s.total*100)+'%"></i></div>'+
           (s.done===s.total ? '<div class="medal-name">🏅 '+ch.medal+'</div>' : '')+
         '</div>'+
-        '<button class="chapter-go" aria-label="Chơi chương '+ch.roman+'">'+(s.done===s.total ? "✓" : "▶")+'</button>';
+        '<button class="chapter-go" aria-label="Chơi chương '+ch.roman+'">'+(s.done===s.total ? "✓" : chuongMo(ch) ? "▶" : "🔒")+'</button>';
       card.addEventListener("click", function(){ openChapter(idx); });
       list.appendChild(card);
     });
@@ -1125,7 +1134,9 @@ rules: [
     });
   }
 
+  function chuongMo(ch){ return !window.Sach68 || Sach68.chuong(ch.items[0].n); }
   function openChapter(idx){
+    if(!chuongMo(CHAPTERS[idx])){ showScreen("map"); renderMap(); Sach68.khoa(); return; }
     state.chapterIdx = idx;
     var ch = CHAPTERS[idx];
     state.chapterWasComplete = chapterStats(ch).done === ch.items.length;

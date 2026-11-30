@@ -14,7 +14,7 @@
 
 Chọn lần đầu mở app, lưu ở localStorage `bbt-vai`:
 
-- **Mẹ Sữa**: chỉ Sách sữa.
+- **Mẹ Sữa**: chỉ Sách sữa (đọc thử miễn phí, mua một lần để mở cả cuốn, xem mục Sách 68).
 - **Pro Sữa Mẹ**: đủ 4 mục.
 
 Không dùng chữ "Lite" hay "người đồng hành".
@@ -23,8 +23,8 @@ Không dùng chữ "Lite" hay "người đồng hành".
 
 Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gia (6 playlist YouTube).
 
-- Miễn phí cả hai bản: Sách, Bài giảng, Huy chương (8 mốc).
-- Cần Pro: NCSM và Quạt Thần đầy đủ.
+- Miễn phí cả hai bản: Bài giảng, Huy chương (8 mốc), phần đọc thử của Sách.
+- Cần Pro: NCSM và Quạt Thần đầy đủ. Pro (có mã hoặc đang 72 giờ thử) mở luôn cả cuốn Sách.
 
 ## Báo cáo vi phạm Luật QC
 
@@ -52,10 +52,17 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 ## Sách 68
 
 - 3 mục: Sách đọc, Sách nghe, Mini game, kèm nút đổi ngôn ngữ (26 ngôn ngữ qua Google Translate).
+- Đọc thử (chị chốt 1/12/2026, sách in bán 386.000đ): Lời nói đầu (Lời tâm tình) + N ngộ nhận đầu được đọc và nghe, mini game mở các chương có thẻ đầu ≤ N (N=5 thì chỉ chương I). Lời kết, Phụ lục và phần còn lại khoá 🔒.
+- Cấu hình một chỗ: khối `CAU` trong `sach-mo.js` (`mienPhi`, `gia`, `giaIn`). `gia:null` thì bảng mua ghi "nhắn Zalo để biết giá". Đổi `mienPhi` thì sửa thêm chữ "chương I của mini game" trong `index.html` (trang Sách 68).
+- Cả cuốn mở khi: có mã sách (localStorage `bbt-sach`, mua một lần dùng mãi), hoặc mã Pro còn hạn (`bbt-pro`), hoặc đang trong 72 giờ thử (`bbt-thu`).
+- Trang mua `#mua-sach` (trong `goi-pro.js`, hàm `trangSach`): nhập mã 8 ký tự, kiểm qua cùng sổ mã với Pro. Mã sách = cột Gói trong tab Ma có chữ "sach"/"sách" (ví dụ `sach 68`). Mã nhập ở trang Sách mà sổ không trả tên gói thì chỉ mở Sách, không mở Pro. Mã sách nhập nhầm ở trang Pro cũng chỉ mở Sách.
+- Exe bán mã (artifact `U8i5rMSTzkijcmEZE3oCcG`) cần thêm gói "Sách sữa 68 bản điện tử" (goi `sach 68`, không cộng hạn Pro cho TVV) khi chị chốt giá.
+- Khoá chỉ ở phía máy người dùng (giống Pro): người rành kỹ thuật vẫn xem được mã nguồn trang.
 - Sách nói giọng Thùy Khánh: 67/70 file từ archive.org (sachnoiapp). Thiếu `nn-35`, `nn-52`, `nn-58`; trình phát tự bỏ qua.
 
 ## Việc còn dở
 
+0. Chốt giá bản điện tử Sách sữa 68 và số ngộ nhận đọc thử (đang đặt 5), thêm gói sách vào Exe.
 1. Số tài khoản để thêm QR chuyển khoản.
 2. Kiểm Google Apps Script có trả về tên gói 6/12 tháng; nếu không, mọi mã tính 12 tháng.
 3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá) và 3 ô Sách đọc/nghe/Mini game (hồng chung hay hình riêng).
@@ -66,4 +73,5 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 
 - Phiên Remote Control trên laptop cũng sửa repo này: luôn `git pull` trước khi sửa.
 - Mỗi lần deploy tăng số `C` của `sw.js` (hiện v4, stale-while-revalidate). Người dùng đóng hẳn app rồi mở lại hai lần mới thấy bản mới.
+- Có thêm `sach-mo.js` trong danh sách cache của `sw.js` (v31).
 - Commit mốc: `d912da3`, `06f1004`, `2d710a8`, `f9f9efa`, `83136a4`, `e314ec2`, `532e07f`.
