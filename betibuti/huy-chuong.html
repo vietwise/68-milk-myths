@@ -155,6 +155,7 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
       <label>Tên gọi của bé<input type="text" id="tenBe" maxlength="24" placeholder="Để trống: Bé"></label>
       <label>Ngày sinh của bé<input type="date" id="ngaySinh"></label>
     </div>
+    <label>Tên mẹ <small>(in lên huy chương, nếu muốn)</small><input type="text" id="tenMe" maxlength="30" placeholder="Ví dụ: Mẹ Lan"></label>
     <label><span id="nhanThang">Số tháng con bú mẹ</span><span class="soThang"><button type="button" id="bTru" aria-label="Bớt một tháng">−</button><input type="number" id="mmtThang" min="1" max="72" value="6" inputmode="numeric"><button type="button" id="bCong" aria-label="Thêm một tháng">+</button></span></label>
     <div class="nhieube"><div id="dsBe"></div><button type="button" class="nutnho" id="btnThemBe">➕ Mẹ nuôi bú nhiều bé? Thêm bé</button></div>
     <div class="luoi2">
@@ -237,7 +238,6 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
   <section class="the buocthe" id="b3" aria-labelledby="tdB3">
     <h2 class="tdbuoc" id="tdB3"><button type="button" class="daubuoc" data-b="3" aria-expanded="false" aria-controls="r3"><i class="so">3</i><span class="chu"><span class="nhanbuoc">Bước 3</span><b>🎉 Khoe và chia sẻ</b><small id="tom3">Tạo ảnh khoe và chia sẻ lên mạng</small></span><em class="mui" aria-hidden="true">▾</em></button></h2>
     <div class="ruotbuoc" id="r3">
-    <label>Tên mẹ trên ảnh khoe <small>(nếu muốn)</small><input type="text" id="tenMe" maxlength="30" placeholder="Ví dụ: Mẹ Lan"></label>
     <div class="khungkhoe"><img id="anhKhoe" alt="Ảnh khoe huy chương"></div>
     <button type="button" class="nut hong lon" id="btnShare">📤 Chia sẻ lên mạng</button>
     <div class="chiase">
@@ -323,10 +323,12 @@ function veHuyChuong(cv,o){
   x.fillStyle='#1E8A3C';x.textAlign='center';x.textBaseline='alphabetic';x.font='800 '+Math.round(S*.062)+'px '+F;
   if(x.measureText(tde).width>S*.92)x.font='800 '+Math.round(S*.055)+'px '+F;
   x.fillText(tde,S/2,S*.095);
+  var tn=typeof hcTen==='function'?hcTen(o):'';
+  if(tn){x.fillStyle='#B03A7A';x.font='700 '+Math.round(S*.042)+'px '+F;x.fillText(tn,S/2,S*.15,S*.9)}
   if(HC_DA<2){hcKhiSan(function(){veHuyChuong(cv,o)});return}
   var ds=NGOC_THU_TU.filter(function(k){return (o.ngoc||[]).indexOf(k)>=0}),n=ds.length;
   var gc=(o.gia&&o.gia!=='an'&&typeof hcGiaChu==='function')?hcGiaChu(o):'';
-  var mh=(n?S*.55:S*.66)-(gc?S*.085:0),anh=hcDoiMau(o.mau,S<=640),mw=mh*anh.width/anh.height,mx0=(S-mw)/2,my0=S*.125;
+  var mh=(n?S*.55:S*.66)-(gc?S*.085:0)-(tn?S*.05:0),anh=hcDoiMau(o.mau,S<=640),mw=mh*anh.width/anh.height,mx0=(S-mw)/2,my0=tn?S*.175:S*.125;
   x.drawImage(anh,mx0,my0,mw,mh);
   var cx=mx0+mw*HC_TAM.x,cy=my0+mh*HC_TAM.y,R=mw*HC_TAM.r;
   x.save();x.shadowColor='rgba(0,0,0,.28)';x.shadowBlur=R*.06;x.shadowOffsetY=R*.025;x.textBaseline='middle';
@@ -391,7 +393,7 @@ function ve(){
   HC.forEach(function(h){
     var dat=!!S.dat[h.k],du=t!=null&&t>=h.ngay;if(dat)soDat++;
     var o=document.createElement('div');o.className='hc'+(dat?' dat':du?' san':' khoa');
-    var im=document.createElement('canvas');im.width=im.height=360;im.setAttribute('role','img');im.setAttribute('aria-label','Huy chương '+h.moc);o.appendChild(im);veHuyChuong(im,Object.assign({},MAC_DINH[h.k],{ngoc:[]}));
+    var im=document.createElement('canvas');im.width=im.height=360;im.setAttribute('role','img');im.setAttribute('aria-label','Huy chương '+h.moc);o.appendChild(im);veHuyChuong(im,Object.assign({},MAC_DINH[h.k],typeof TAO!=='undefined'?{ngoc:TAO.ngoc.slice(),gia:TAO.gia}:{ngoc:[]}));
         var m=document.createElement('div');m.className='moc';m.textContent=(dat?'✨ ':du?'🎁 ':'🔒 ')+h.moc;o.appendChild(m);
     var tt=document.createElement('div');tt.className='tt';
     tt.textContent=dat?'✨ Đã đạt':t==null?'Nhập ngày sinh để mở':du?'Đủ tuổi, mẹ bấm nhận':'Còn '+(h.ngay-t)+' ngày';o.appendChild(tt);
@@ -413,8 +415,11 @@ function ve(){
   else{$('tienChu').textContent='🌳 '+tenBe()+' '+thangTuoi(t)+'. Mẹ con đã đi trọn hành trình, tuyệt vời!';$('tienThanh').style.width='100%'}
 }
 function thangTuoi(t){if(t<31)return t+' ngày tuổi';var th=Math.floor(t/30.44);return th<24?th+' tháng tuổi':Math.floor(th/12)+' tuổi '+(th%12?th%12+' tháng':'')}
-$('tenBe').oninput=function(){S.tenBe=loc(this.value,24);luu(S);ve()};
-var hgMe=null;$('tenMe').oninput=function(){S.tenMe=loc(this.value,30);luu(S);clearTimeout(hgMe);hgMe=setTimeout(function(){if(hcDang)veKhoe()},400)};
+/* tên bé, tên mẹ in lên mọi huy chương (chị Hồng 30/11) */
+window.hcTen=function(o){var b=o.loai==='me'?'':(o.be?tenCua(o):String(S.tenBe||'').trim()),m=String(S.tenMe||'').trim();return [b,m].filter(Boolean).join(' · ')};
+var hgKe=null;function veLaiKe(){clearTimeout(hgKe);hgKe=setTimeout(function(){ve();veCuaBe()},350)}
+$('tenBe').oninput=function(){S.tenBe=loc(this.value,24);luu(S);if(typeof veTao==='function')veTao()};
+var hgMe=null;$('tenMe').oninput=function(){S.tenMe=loc(this.value,30);luu(S);veTao();clearTimeout(hgMe);hgMe=setTimeout(function(){if(hcDang)veKhoe()},400)};
 $('ngaySinh').onchange=function(){S.ngaySinh=this.value;luu(S);ve();var tm=tuoiNgay();var t=tuoiNgay();if(t!=null&&t>=30&&typeof TAO!=='undefined'){TAO.loai='thang';datThang(Math.floor(t/30.44))}};
 
 /* Ảnh khoe 1080 x 1080: huy hiệu vẽ động (không mờ) + lời khoe */
@@ -506,7 +511,7 @@ function veTao(){
   $('oThang').hidden=TAO.loai!=='thang';$('soThangHien').textContent=TAO.thang;
   document.querySelectorAll('[data-gia]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.gia===(TAO.gia||'an'))});
   $('giaGoiY').textContent=TAO.loai==='me'?'Huy chương của mẹ ghi tổng giá trị sữa của các bé.':TAO.loai!=='thang'?'Giá trị chỉ in lên huy chương theo tháng hoặc huy chương của mẹ.':TAO.thang>60?'App tính tới 60 tháng, huy chương ghi giá trị của 60 tháng.':TAO.thang>36?'Từ tháng 37 là số Betibuti tính tiếp theo nhịp năm thứ ba (công cụ gốc dừng ở 36 tháng).':'';
-  veHuyChuong($('xemHC'),TAO);S.tao=TAO;luu(S);
+  veHuyChuong($('xemHC'),TAO);S.tao=TAO;luu(S);veLaiKe();
 }
 document.querySelectorAll('[data-loai]').forEach(function(b){b.onclick=function(){TAO.loai=b.dataset.loai;veTao()}});
 document.querySelectorAll('[data-mau]').forEach(function(b){b.onclick=function(){TAO.mau=b.dataset.mau;veTao()}});
