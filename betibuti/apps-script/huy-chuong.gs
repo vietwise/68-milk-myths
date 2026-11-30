@@ -15,7 +15,8 @@ var SHEET_ID = '1uEhF8R47oioys_dtcAI38dkBx-O86Jk1gSQR3emMuUE';
 var TEN_TAB = 'Số liệu';
 var TEN_TONG = 'Tổng hợp';
 var COT = ['Mã máy', 'Lần đầu', 'Cập nhật', 'Số tháng bú mẹ', 'Tháng tuổi của bé', 'Quốc gia', 'Tỉnh, thành',
-  'Số lít', 'USD', 'Đồng', 'Tỷ giá', 'Loại huy chương', 'Số mốc đã đạt', 'Đã khoe'];
+  'Số lít', 'USD', 'Đồng', 'Tỷ giá', 'Loại huy chương', 'Số mốc đã đạt', 'Đã khoe',
+  'Số bé mẹ nuôi bú', 'Tổng lít của mẹ', 'Tổng USD của mẹ', 'Tổng đồng của mẹ'];
 
 function doPost(e) {
   try {
@@ -33,7 +34,8 @@ function doPost(e) {
       }
       var hang = [ma, dau, now, so(d.thang, 1, 72), so(d.tuoi, 0, 120), cat(d.qg, 20), cat(d.tinh, 30),
         so(d.lit, 0, 2000), so(d.usd, 0, 200000), so(d.vnd, 0, 1e11), so(d.tg, 0, 100000),
-        ({ thang: 'Số tháng', '72h': '72 giờ', vc: 'Dài lâu' })[d.loai] || '', so(d.moc, 0, 8), d.khoe ? 'Có' : 'Chưa'].map(chongCongThuc);
+        ({ thang: 'Số tháng', '72h': '72 giờ', vc: 'Dài lâu', me: 'Của mẹ' })[d.loai] || '', so(d.moc, 0, 8), d.khoe ? 'Có' : 'Chưa',
+        so(d.soBe, 1, 10) || 1, so(d.litMe, 0, 20000), so(d.usdMe, 0, 2000000), so(d.vndMe, 0, 1e12)].map(chongCongThuc);
       if (dong) tab.getRange(dong, 1, 1, hang.length).setValues([hang]); else tab.appendRow(hang);
     } finally { lock.releaseLock(); }
     return traVe({ ok: true });
@@ -50,16 +52,17 @@ function layTab() {
   if (tab.getLastRow() === 0) { tab.appendRow(COT); tab.setFrozenRows(1); tab.getRange(1, 1, 1, COT.length).setFontWeight('bold'); }
   if (!ss.getSheetByName(TEN_TONG)) {
     var t = ss.insertSheet(TEN_TONG), S = "'" + TEN_TAB + "'!";
-    t.getRange('A1:B6').setValues([
+    t.getRange('A1:B7').setValues([
       ['Số mẹ đã tính', '=COUNTA(' + S + 'A2:A)'],
-      ['Tổng số lít sữa mẹ', '=SUM(' + S + 'H2:H)'],
-      ['Tổng giá trị (USD)', '=SUM(' + S + 'I2:I)'],
-      ['Tổng giá trị (đồng)', '=SUM(' + S + 'J2:J)'],
-      ['Số tháng bú mẹ trung bình', '=IFERROR(AVERAGE(' + S + 'D2:D),0)'],
+      ['Số bé được nuôi bằng sữa mẹ', '=SUM(' + S + 'O2:O)'],
+      ['Tổng số lít sữa mẹ', '=SUM(' + S + 'P2:P)'],
+      ['Tổng giá trị (USD)', '=SUM(' + S + 'Q2:Q)'],
+      ['Tổng giá trị (đồng)', '=SUM(' + S + 'R2:R)'],
+      ['Số tháng bú mẹ trung bình (bé đầu)', '=IFERROR(AVERAGE(' + S + 'D2:D),0)'],
       ['Số mẹ đã khoe', '=COUNTIF(' + S + 'N2:N,"Có")']]);
-    t.getRange('A8').setValue('Theo tỉnh, thành');
-    t.getRange('A9').setFormula('=IFERROR(QUERY(' + S + 'A2:N,"select G, count(A), sum(H), avg(D) where G <> \'\' group by G order by count(A) desc label count(A) \'Số mẹ\', sum(H) \'Tổng lít\', avg(D) \'Tháng bú TB\'",0),"Chưa có")');
-    t.getRange('A1:A8').setFontWeight('bold');
+    t.getRange('A9').setValue('Theo tỉnh, thành');
+    t.getRange('A10').setFormula('=IFERROR(QUERY(' + S + 'A2:R,"select G, count(A), sum(O), sum(P), avg(D) where G <> \'\' group by G order by count(A) desc label count(A) \'Số mẹ\', sum(O) \'Số bé\', sum(P) \'Tổng lít\', avg(D) \'Tháng bú TB\'",0),"Chưa có")');
+    t.getRange('A1:A9').setFontWeight('bold');
   }
   return tab;
 }
