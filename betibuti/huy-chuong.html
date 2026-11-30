@@ -87,6 +87,19 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
 #cfTyGia{font-style:normal}
 .congthuc{color:#4A3A00}
 .mmtcf span{display:block;font-family:var(--f-than,inherit);font-weight:400;font-size:12px;color:#7A6520;margin-top:2px}
+.mmtai{margin-top:8px;background:#FFFBEA;border:1.5px solid #F2DD8A;border-radius:12px;color:#3D3000;font-size:14px;line-height:1.55}
+.mmtai summary{cursor:pointer;list-style:none;padding:10px 12px;font-family:var(--f-tieude);font-weight:600;display:flex;align-items:center;gap:8px}
+.mmtai summary::-webkit-details-marker{display:none}
+.mmtai summary::after{content:"Mở ▾";margin-left:auto;font-size:12px;color:#7A6520;white-space:nowrap}
+.mmtai[open] summary::after{content:"Xếp lại ▴"}
+.mmtai .ruot{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
+.mmtai h3{font-size:15px;color:#4A3A00;margin-top:4px}
+.mmtai ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.mmtai a{color:#0B6A8A;font-weight:600}
+.mmtlogo{background:#fff;border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;align-items:center;justify-items:center}
+.mmtlogo img{height:40px;width:auto;max-width:100%;object-fit:contain}
+@media (min-width:520px){.mmtlogo{grid-template-columns:repeat(4,auto);justify-content:space-around}}
+.mmtai .luuy{font-size:12.5px;color:#6B5A1E}
 .mmtct p{margin:0 0 6px;font-size:14px;line-height:1.5}
 .congthuc{background:#FFF6D6;border-radius:12px;padding:8px 12px;font-family:var(--f-tieude);font-weight:600}
 </style></head><body>
@@ -120,6 +133,30 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
     <button type="button" class="nut vien" id="btnMmtHC" style="margin-top:10px">🏅 Thêm số tiền này vào huy chương</button>
     <p class="goiy" id="mmtUoc" hidden style="margin:6px 0 0">* Trên 36 tháng là số Betibuti tính tiếp theo nhịp năm thứ ba, công cụ gốc dừng ở 36 tháng.</p>
     <p class="congthuc mmtcf">Công thức toàn cầu (mothersmilktool.org): Giá trị (USD) = Số lít × 100 · Giá trị (đồng) = USD × <i id="cfTyGia">25.500</i> <span>Bấm ⓘ để xem lượng sữa từng chặng và nguồn</span></p>
+    <details class="mmtai" id="mmtAi">
+      <summary>💡 Công thức này nghĩa là gì? Ai công nhận?</summary>
+      <div class="ruot">
+        <div class="mmtlogo" role="group" aria-label="Các tổ chức đứng sau Mothers' Milk Tool">
+          <img src="logo-mmt/fhi.webp" alt="FHI Solutions" width="152" height="120" loading="lazy">
+          <img src="logo-mmt/incubator.webp" alt="Innovation Incubator" width="336" height="120" loading="lazy">
+          <img src="logo-mmt/alive-thrive.webp" alt="Alive &amp; Thrive" width="440" height="120" loading="lazy">
+          <img src="logo-mmt/anu.webp" alt="Đại học Quốc gia Úc (Australian National University)" width="337" height="120" loading="lazy">
+        </div>
+        <h3>Ý nghĩa của công thức</h3>
+        <ul>
+          <li><b>Sữa mẹ là của cải thật.</b> Mỗi ngày mẹ làm ra sữa nuôi con, nhưng công sức này không được tính vào thu nhập quốc dân (GDP). Công cụ ra đời để <b>làm hiện rõ đóng góp kinh tế của mẹ cho gia đình và xã hội</b> qua việc cho con bú.</li>
+          <li><b>Vì sao 100 USD một lít?</b> Đó là giá của sữa mẹ hiến tặng trong mạng ngân hàng sữa bệnh viện ở Na Uy (giá năm 2009). Nghĩa là: nếu con không có sữa của mẹ, muốn có đúng sữa mẹ cho con thì phải trả khoảng chừng ấy tiền. Đây không phải giá sữa công thức.</li>
+          <li><b>Con số để trân trọng, không phải để bán.</b> Số tiền mẹ thấy là cách đo công sức của mẹ, để gia đình, nơi làm việc và nhà làm chính sách thấy vì sao cần hỗ trợ mẹ nuôi con bằng sữa mẹ.</li>
+        </ul>
+        <h3>Ai công nhận?</h3>
+        <ul>
+          <li><b>Ai làm ra:</b> Mothers' Milk Tool do <b>Đại học Quốc gia Úc (ANU)</b> và <b>Alive &amp; Thrive</b> phát triển, với sự hỗ trợ của <b>Vườn ươm Đổi mới (Innovation Incubator) của FHI Solutions</b>.</li>
+          <li><b>Khoa học kiểm chứng:</b> cách tính được công bố trên tạp chí khoa học có bình duyệt <i>Frontiers in Public Health</i> (2023), nhóm tác giả Smith, Iellamo, Nguyen và Mathisen.</li>
+          <li><b>Ai dùng:</b> theo trang công cụ, người dùng hướng tới là nhà hoạch định chính sách, người có ảnh hưởng, người quản lý dự án, nhà nghiên cứu, người làm tài khoản quốc gia, nhà thống kê, người chăm sóc trẻ và mọi người hỗ trợ nuôi con bằng sữa mẹ.</li>
+        </ul>
+        <p class="luuy">Betibuti dùng công thức này và ghi nguồn. Logo thuộc về các tổ chức trên, đặt ở đây để ghi nguồn công cụ, không có nghĩa các tổ chức này bảo trợ Betibuti. Xem công cụ gốc: <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">mothersmilktool.org</a></p>
+      </div>
+    </details>
     <div class="doc mmtct">
       <p><b>Công thức của Mothers' Milk Tool</b> (công cụ tính toàn cầu tại mothersmilktool.org):</p>
       <p>• <b>Lượng sữa:</b> công cụ dùng bảng lượng sữa theo từng tháng tuổi, không phải một con số cố định. Mỗi ngày mẹ trao con trung bình:</p>
