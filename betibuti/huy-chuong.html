@@ -139,6 +139,7 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
 .nhomke.daNhan{background:#FFFBEA;border:1.5px solid #F2DD8A}
 .nhomke.huongToi{background:var(--nen);border:1.5px dashed var(--vien)}
 .tdke{font-family:var(--f-tieude);font-weight:600;font-size:16px}
+.tdke small{font-size:13px;color:var(--hong);font-weight:600}
 .tdke span{font-size:13px;color:var(--chu2);font-weight:500}
 .ke .gop{display:contents}
 .nhieube{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
@@ -259,12 +260,12 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
 
   <section class="the" aria-labelledby="tdKe" id="theKe">
     <h2 id="tdKe">🏅 Kệ huy chương của bé <span class="goiy" id="soDat"></span></h2>
-    <div class="tien" id="tien" hidden><div class="goiy" id="tienChu"></div><div class="thanh"><i id="tienThanh"></i></div></div>
     <p class="goiy" id="keGoiY">Mẹ nhập ngày sinh của bé ở Bước 1 để app mở các mốc. Khi con đạt mốc, mẹ bấm "Con đã đạt" rồi khoe ngay.</p>
-    <div class="nhomke daNhan"><div class="tdke">🏆 Huy chương đã nhận <span id="soNhan"></span></div>
+    <div class="nhomke daNhan"><div class="tdke">🏆 Huy chương đã nhận <small>· lên kệ</small> <span id="soNhan"></span></div>
       <p class="goiy" id="chuaNhan">Chưa có huy chương nào. Khi con đạt mốc, mẹ bấm "Con đã đạt", hoặc tạo huy chương ở Bước 2 rồi bấm "Lưu vào kệ".</p>
       <div class="ke"><div class="gop" id="keDat"></div><div class="gop" id="keCuaBe"></div></div></div>
-    <div class="nhomke huongToi"><div class="tdke">🎯 Huy chương hướng tới <span id="soToi"></span></div>
+    <div class="nhomke huongToi"><div class="tdke">🎯 Huy chương hướng tới <small>· mục tiêu tiếp theo</small> <span id="soToi"></span></div>
+      <div class="tien" id="tien" hidden><div class="goiy" id="tienChu"></div><div class="thanh"><i id="tienThanh"></i></div></div>
       <div class="ke" id="ke"></div></div>
   </section>
   <p class="goiy" style="text-align:center">Bộ huy chương Hội Sữa Mẹ Betibuti</p>
