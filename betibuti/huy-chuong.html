@@ -163,7 +163,7 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
       <label>Ngày sinh của bé<input type="date" id="ngaySinh"></label>
     </div>
     <label>Tên mẹ <small>(in lên huy chương, nếu muốn)</small><input type="text" id="tenMe" maxlength="30" placeholder="Ví dụ: Mẹ Lan"></label>
-    <label><span id="nhanThang">Số tháng con bú mẹ</span><span class="soThang"><button type="button" id="bTru" aria-label="Bớt một tháng">−</button><input type="number" id="mmtThang" min="1" max="72" value="6" inputmode="numeric"><button type="button" id="bCong" aria-label="Thêm một tháng">+</button></span></label>
+    <label><span id="nhanThang">Số tháng con bú mẹ</span><span class="soThang"><button type="button" id="bTru" aria-label="Bớt một tháng">−</button><input type="number" id="mmtThang" min="1" max="120" value="6" inputmode="numeric"><button type="button" id="bCong" aria-label="Thêm một tháng">+</button></span></label>
     <div class="nhieube"><div id="dsBe"></div><button type="button" class="nutnho" id="btnThemBe">➕ Mẹ nuôi bú nhiều bé? Thêm bé</button></div>
     <div class="luoi2">
       <label>Quốc gia<select id="mmtQG"><option value="vn" selected>Việt Nam</option><option value="khac">Quốc gia khác (USD)</option></select></label>
@@ -185,11 +185,11 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
         <p class="congthuc">Giá trị (USD) = Số lít × 100<br>Giá trị (đồng) = USD × <i id="cfTyGia">25.500</i></p>
         <div class="tygia" id="oTyGia"><label for="mmtTyGia">💱 Tỷ giá hôm nay: 1 USD =</label><span><input type="number" id="mmtTyGia" min="1000" max="100000" step="10" value="25500" inputmode="numeric"> đồng</span><button type="button" class="nutnho" id="btnTyGiaGoc" aria-label="Về tỷ giá mặc định 25.500">↺ 25.500</button></div>
         <p>• <b>Lượng sữa:</b> công cụ dùng bảng lượng sữa theo từng tháng tuổi. Mỗi ngày mẹ trao con trung bình:</p>
-        <table class="mmtbang"><tr><th>Chặng</th><th>Lít/ngày</th><th>Cộng dồn</th></tr><tr><td>Tháng đầu</td><td>≈ 0,58</td><td>18 lít</td></tr><tr><td>0–6 tháng</td><td>≈ 0,65</td><td>118 lít</td></tr><tr><td>6–12 tháng</td><td>≈ 0,51</td><td>211 lít</td></tr><tr><td>12–24 tháng</td><td>≈ 0,37</td><td>345 lít</td></tr><tr><td>24–36 tháng</td><td>≈ 0,24</td><td>431 lít</td></tr><tr><td>36–60 tháng*</td><td>≈ 0,24</td><td>604 lít</td></tr></table>
+        <table class="mmtbang"><tr><th>Chặng</th><th>Lít/ngày</th><th>Cộng dồn</th></tr><tr><td>Tháng đầu</td><td>≈ 0,58</td><td>18 lít</td></tr><tr><td>0–6 tháng</td><td>≈ 0,65</td><td>118 lít</td></tr><tr><td>6–12 tháng</td><td>≈ 0,51</td><td>211 lít</td></tr><tr><td>12–24 tháng</td><td>≈ 0,37</td><td>345 lít</td></tr><tr><td>24–36 tháng</td><td>≈ 0,24</td><td>431 lít</td></tr><tr><td>36–60 tháng*</td><td>≈ 0,24</td><td>604 lít</td></tr><tr><td>60–120 tháng*</td><td>≈ 0,24</td><td>1.036 lít</td></tr></table>
         <p>Lượng sữa tính như nhau ở mọi quốc gia, chỉ đổi tiền là khác.</p>
         <p>• <b>Giá trị:</b> 100 USD cho mỗi lít, theo giá sữa mẹ hiến tặng trong mạng ngân hàng sữa bệnh viện ở Na Uy (giá năm 2009).</p>
         <p>• <b>Quy ra tiền Việt:</b> mặc định 1 USD = 25.500 đồng, mẹ sửa được ở ô tỷ giá phía trên (công cụ gốc dùng 23.479).</p>
-        <p class="goiy">Số lít và USD lấy đúng bảng từng tháng của công cụ gốc cho Việt Nam (1 đến 36 tháng). Từ tháng 37 đến 60, Betibuti tính tiếp theo nhịp của năm thứ ba: mỗi tháng thêm khoảng 7,2 lít (720 USD), nên 48 tháng ≈ 517 lít, 60 tháng ≈ 604 lít. Đây là số ước tính của app, không phải số của công cụ gốc.</p>
+        <p class="goiy">Số lít và USD lấy đúng bảng từng tháng của công cụ gốc cho Việt Nam (1 đến 36 tháng). Từ tháng 37 trở đi (app tính tới 120 tháng), Betibuti tính tiếp theo nhịp của năm thứ ba: mỗi tháng thêm khoảng 7,2 lít (720 USD), nên 48 tháng ≈ 517 lít, 60 tháng ≈ 604 lít, 72 tháng ≈ 690 lít, 120 tháng ≈ 1.036 lít. Đây là số ước tính của app, không phải số của công cụ gốc.</p>
         <p class="goiy">Nguồn: Smith JP, Iellamo A, Nguyen TT, Mathisen R. The volume and monetary value of human milk produced by the world's breastfeeding mothers: Results from a new tool. Frontiers in Public Health, 2023;11:1152659.</p>
       </div>
     </details>
@@ -452,7 +452,7 @@ function veAnh(o){return taiFont().then(function(){
 /* Ba bước: 1 tính giá trị sữa, 2 tạo huy chương, 3 khoe. Mỗi lúc hiện một bước. */
 var BUOC=1;
 var DA_XONG=0;
-function tomTat(){var m=Math.min(60,Math.max(1,parseInt($('mmtThang').value,10)||1)),ux=mmtUsd(m),vn=$('mmtQG').value==='vn';
+function tomTat(){var m=Math.min(MAX_THANG,Math.max(1,parseInt($('mmtThang').value,10)||1)),ux=mmtUsd(m),vn=$('mmtQG').value==='vn';
   var tm=tongMe();$('tom1').textContent=DA_XONG>=1&&tm.n>1?'✓ '+tm.n+' bé: '+soVN(tm.lit)+' lít sữa ≈ '+tienHien(tm.usd):DA_XONG>=1?'✓ '+$('mmtThang').value+' tháng: '+Math.round(ux/100)+' lít sữa ≈ '+(vn?tienGon(ux*MMT.vnd):soVN(ux)+' USD'):'Nhập thông tin, app tính lượng sữa và số tiền';
   $('tom2').textContent=DA_XONG>=2?'✓ Huy chương '+(TAO.loai==='72h'?'72 giờ':TAO.loai==='vc'?'dài lâu':TAO.loai==='me'?'của mẹ':TAO.thang+' tháng')+', màu '+(MAU_HC[TAO.mau]||MAU_HC.vang).ten.toLowerCase():DA_XONG>=1?'Chọn loại, màu, nền và châu ngọc':'Chưa đến lượt, làm xong Bước 1 nhé';
   $('tom3').textContent=DA_XONG>=2?'Tạo ảnh khoe và chia sẻ lên mạng':'Chưa đến lượt'}
@@ -469,27 +469,28 @@ function moKhoe(o,khongDoi){hcDang=o;veKhoe();if(!khongDoi)diBuoc(3)}
 /* Mothers' Milk Tool (Smith và cộng sự, Frontiers in Public Health 2023): 0,7 L/ngày lúc 0-6 tháng; 345 L trọn 24 tháng; 431 L trọn 36 tháng; 100 USD/lít; 1 USD = 25.500 đồng (chị Hồng chốt 27/11; công cụ gốc dùng 23.479) */
 /* Bảng USD theo tháng 1–36 của Mothers' Milk Tool cho Việt Nam (chị Hồng chụp 27/11): tháng 1–29, 31–33, 36 là số thật; tháng 30, 34, 35 chia đều (trang gốc cũng tăng đều từng tháng ở chặng này) */
 var MMT={usd:[1776.14236,3802.28184,5924.35046,7970.83857,10034.76833,11813.81764,13467.86838,14680.06373,16124.81457,18133.51241,19633.49516,21078.24596,22194.23313,23310.22029,24426.20746,25542.19463,26658.18179,27774.16896,28890.15612,30006.14329,31122.13046,32238.11762,33354.10479,34470.09196,35190.08368,35910.0754,36630.06712,37350.05884,38070.05056,38790.04228,39510.034,40230.02572,40950.01744,41670.00916,42390.00088,43109.9926],vnd:25500,that:[1,2,3,4,5,6,7,8,9,10,11,12,13,19,24,25,36]};
-/* tháng 37–60 (chị Hồng 27/11 'cứ cho tính tiếp đến 60 tháng'): app nối tiếp nhịp tháng 25–36 của công cụ gốc */
+/* tháng 37 trở đi (chị Hồng 27/11 tới 60 tháng, 01/12 'tính tiếp từ 60 tháng trở đi', app chặn ở 120 tháng): nối tiếp nhịp tháng 25–36 của công cụ gốc */
 var MMT_TANG=(MMT.usd[35]-MMT.usd[24])/11;
-function mmtUsd(m){m=Math.max(1,Math.min(60,m|0));return m<=36?MMT.usd[m-1]:MMT.usd[35]+MMT_TANG*(m-36)}
+var MAX_THANG=120;
+function mmtUsd(m){m=Math.max(1,Math.min(MAX_THANG,m|0));return m<=36?MMT.usd[m-1]:MMT.usd[35]+MMT_TANG*(m-36)}
 function soVN(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-function tinhMmt(){var m=parseInt($('mmtThang').value,10);if(!isFinite(m)||m<1)m=1;if(m>72)m=72;$('mmtThang').value=m;var mGoc=m;if(m>60)m=60;
+function tinhMmt(){var m=parseInt($('mmtThang').value,10);if(!isFinite(m)||m<1)m=1;if(m>MAX_THANG)m=MAX_THANG;$('mmtThang').value=m;var mGoc=m;
   var ux=mmtUsd(m),l=ux/100,u=Math.round(Math.round(ux*100)/100),vn=$('mmtQG').value==='vn';
   $('mmtLit').textContent=soVN(l);$('mmtUsd').textContent=soVN(u);$('mmtVnd').textContent=soVN(ux*MMT.vnd);
-  $('oVnd').hidden=!vn;$('oTyGia').hidden=!vn;$('oTinh').hidden=!vn;$('kqThang').textContent=mGoc;$('mmtUoc').hidden=m<=36;$('mmtUoc').textContent=mGoc>60?'* App tính tới 60 tháng nên đây là giá trị của 60 tháng. Trên 36 tháng là số Betibuti tính tiếp theo nhịp năm thứ ba.':'* Trên 36 tháng là số Betibuti tính tiếp theo nhịp năm thứ ba, công cụ gốc dừng ở 36 tháng.';$('mmtKq').classList.toggle('mot',!vn);S.mmt={qg:$('mmtQG').value,m:m,tg:MMT.vnd};luu(S);veTongMe()}
+  $('oVnd').hidden=!vn;$('oTyGia').hidden=!vn;$('oTinh').hidden=!vn;$('kqThang').textContent=mGoc;$('mmtUoc').hidden=m<=36;$('mmtUoc').textContent='* Trên 36 tháng là số Betibuti tính tiếp theo nhịp năm thứ ba, công cụ gốc dừng ở 36 tháng.';$('mmtKq').classList.toggle('mot',!vn);S.mmt={qg:$('mmtQG').value,m:m,tg:MMT.vnd};luu(S);veTongMe()}
 /* Mẹ nuôi bú nhiều bé (chị Hồng 30/11): mỗi bé tính riêng theo số tháng của bé rồi cộng lại thành tổng của mẹ.
    Bé 1 là bé ở ô tên và số tháng phía trên; các bé khác lưu ở S.beKhac=[{ten,thang}]. */
 function dsBe(){var a=[{ten:tenBe(),thang:parseInt($('mmtThang').value,10)||1}];(S.beKhac||[]).forEach(function(b,i){a.push({ten:String(b.ten||'').trim()||'Bé '+(i+2),thang:b.thang||1})});return a}
-function tongMe(){var t={lit:0,usd:0,thang:0,n:0};dsBe().forEach(function(b){var ux=mmtUsd(Math.min(60,Math.max(1,b.thang)));t.usd+=ux;t.lit+=ux/100;t.thang+=b.thang;t.n++});return t}
+function tongMe(){var t={lit:0,usd:0,thang:0,n:0};dsBe().forEach(function(b){var ux=mmtUsd(Math.min(MAX_THANG,Math.max(1,b.thang)));t.usd+=ux;t.lit+=ux/100;t.thang+=b.thang;t.n++});return t}
 function tienHien(u){return $('mmtQG').value==='vn'?tienGon(u*MMT.vnd):soVN(u)+' USD'}
 function veTongMe(){var o=$('tongMe');if(!o)return;var ds=dsBe();$('nhanThang').textContent=ds.length>1?'Số tháng '+ds[0].ten+' bú mẹ':'Số tháng con bú mẹ';
   if(ds.length<2){o.hidden=true;return}o.hidden=false;o.textContent='';
-  ds.forEach(function(b){var ux=mmtUsd(Math.min(60,Math.max(1,b.thang))),d=document.createElement('div');d.className='dong';var a=document.createElement('span');a.textContent='👶 '+b.ten+' · '+b.thang+' tháng';var c=document.createElement('span');c.textContent=Math.round(ux/100)+' lít ≈ '+tienHien(ux);d.appendChild(a);d.appendChild(c);o.appendChild(d)});
+  ds.forEach(function(b){var ux=mmtUsd(Math.min(MAX_THANG,Math.max(1,b.thang))),d=document.createElement('div');d.className='dong';var a=document.createElement('span');a.textContent='👶 '+b.ten+' · '+b.thang+' tháng';var c=document.createElement('span');c.textContent=Math.round(ux/100)+' lít ≈ '+tienHien(ux);d.appendChild(a);d.appendChild(c);o.appendChild(d)});
   var t=tongMe(),g=document.createElement('div');g.className='tong';g.textContent='👩 Tổng của mẹ, '+t.n+' bé: '+soVN(t.lit)+' lít sữa ≈ '+tienHien(t.usd);o.appendChild(g)}
 function veDsBe(){var o=$('dsBe');o.textContent='';
   S.beKhac.forEach(function(b,i){var d=document.createElement('div');d.className='dongbe';
     var l1=document.createElement('label');l1.textContent='Tên bé '+(i+2);var t=document.createElement('input');t.type='text';t.maxLength=24;t.placeholder='Bé '+(i+2);t.value=b.ten||'';t.oninput=function(){b.ten=loc(this.value,24);luu(S);veTongMe();if(typeof veTao==='function')veTao()};l1.appendChild(t);
-    var l2=document.createElement('label');l2.textContent='Số tháng bú';var n=document.createElement('input');n.type='number';n.min=1;n.max=72;n.inputMode='numeric';n.value=b.thang||1;n.oninput=function(){var v=parseInt(this.value,10);if(!isFinite(v))return;b.thang=Math.min(72,Math.max(1,v));if(TAO.be===i+1)TAO.thang=b.thang;luu(S);veTongMe();veTao()};l2.appendChild(n);
+    var l2=document.createElement('label');l2.textContent='Số tháng bú';var n=document.createElement('input');n.type='number';n.min=1;n.max=MAX_THANG;n.inputMode='numeric';n.value=b.thang||1;n.oninput=function(){var v=parseInt(this.value,10);if(!isFinite(v))return;b.thang=Math.min(MAX_THANG,Math.max(1,v));if(TAO.be===i+1)TAO.thang=b.thang;luu(S);veTongMe();veTao()};l2.appendChild(n);
     var x=document.createElement('button');x.type='button';x.className='xoabe';x.textContent='✕';x.setAttribute('aria-label','Bỏ bé '+(i+2));x.onclick=function(){S.beKhac.splice(i,1);if(TAO.be)TAO.be=0,TAO.thang=parseInt($('mmtThang').value,10)||1;luu(S);veDsBe();veTao()};
     d.appendChild(l1);d.appendChild(l2);d.appendChild(x);o.appendChild(d)});
   $('btnThemBe').textContent=S.beKhac.length?'➕ Thêm một bé nữa':'➕ Mẹ nuôi bú nhiều bé? Thêm bé';veTongMe()}
@@ -497,13 +498,13 @@ function datTyGia(v,ve){v=parseFloat(String(v).replace(/[^0-9.]/g,''));if(!isFin
 $('mmtTyGia').onchange=function(){datTyGia(this.value)};$('mmtTyGia').onkeydown=function(e){if(e.key==='Enter')datTyGia(this.value)};
 $('btnTyGiaGoc').onclick=function(){datTyGia(25500)};
 $('mmtQG').onchange=function(){tinhMmt();if(TAO.gia!=='an'){TAO.gia=$('mmtQG').value==='vn'?'vnd':'usd';veTao()}};$('mmtThang').onkeydown=function(e){if(e.key==='Enter')tinhMmt()};
-(function(){var t=tuoiNgay();if(S.mmt&&S.mmt.tg)datTyGia(S.mmt.tg,false);if(S.mmt){$('mmtQG').value=S.mmt.qg||'vn';$('mmtThang').value=S.mmt.m||6}else if(t!=null&&t>=30)$('mmtThang').value=Math.min(60,Math.max(1,Math.floor(t/30.44)));tinhMmt()})();
+(function(){var t=tuoiNgay();if(S.mmt&&S.mmt.tg)datTyGia(S.mmt.tg,false);if(S.mmt){$('mmtQG').value=S.mmt.qg||'vn';$('mmtThang').value=S.mmt.m||6}else if(t!=null&&t>=30)$('mmtThang').value=Math.min(MAX_THANG,Math.max(1,Math.floor(t/30.44)));tinhMmt()})();
 var TAO={loai:'thang',thang:6,mau:'vang',nen:'hong',ngoc:[],gia:'vnd'};
 /* chữ giá trị kinh tế in lên huy chương (Hong 27/11): chỉ loại huy chương tháng, tháng 37–60 là số app tính tiếp, quá 60 tháng ghi giá trị 60 tháng */
 function tienGon(d){if(d>=1e9)return (Math.round(d/1e7)/100).toString().replace('.',',')+' tỷ đồng';if(d>=1e6)return Math.round(d/1e6)+' triệu đồng';return soVN(d)+' đồng'}
-window.hcGiaChu=hcGiaChu;function hcGiaChu(o){var ux=0;if(o.loai==='me')(o.ds||[]).forEach(function(t){ux+=mmtUsd(Math.min(60,Math.max(1,t|0)))});else if(o.loai==='thang')ux=mmtUsd(Math.min(60,Math.max(1,o.thang|0)));else return '';var l=Math.round(ux/100);
+window.hcGiaChu=hcGiaChu;function hcGiaChu(o){var ux=0;if(o.loai==='me')(o.ds||[]).forEach(function(t){ux+=mmtUsd(Math.min(MAX_THANG,Math.max(1,t|0)))});else if(o.loai==='thang')ux=mmtUsd(Math.min(MAX_THANG,Math.max(1,o.thang|0)));else return '';var l=Math.round(ux/100);
   return l+' lít sữa mẹ ≈ '+(o.gia==='usd'?soVN(Math.round(Math.round(ux*100)/100))+' USD':tienGon(ux*MMT.vnd))}
-(function(){var t=tuoiNgay();if(t!=null&&t>=30)TAO.thang=Math.min(72,Math.max(1,Math.floor(t/30.44)));if(S.tao)Object.assign(TAO,S.tao)})();
+(function(){var t=tuoiNgay();if(t!=null&&t>=30)TAO.thang=Math.min(MAX_THANG,Math.max(1,Math.floor(t/30.44)));if(S.tao)Object.assign(TAO,S.tao)})();
 $('mmtThang').value=TAO.thang;tinhMmt();
 Object.keys(MAU_HC).forEach(function(k){var b=document.createElement('button');b.type='button';b.style.background='linear-gradient(135deg,'+MAU_HC[k].sang+','+MAU_HC[k].goc+' 60%,'+MAU_HC[k].toi+')';b.dataset.mau=k;b.setAttribute('aria-label','Màu '+MAU_HC[k].ten);b.title=MAU_HC[k].ten;$('dsMau').appendChild(b)});
 NGOC_THU_TU.forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.ngoc=k;var im=document.createElement('img');im.src=anhKimCuong(k,64);im.alt='';im.className='kc';b.appendChild(im);b.appendChild(document.createTextNode(NGOC[k].ten));$('dsNgoc').appendChild(b)});
@@ -519,7 +520,7 @@ function veTao(){
   if(!cb.hidden)ds.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent='👶 '+b.ten;n.setAttribute('aria-pressed',(TAO.be||0)===i);n.onclick=function(){TAO.be=i;TAO.thang=b.thang;veTao()};cb.appendChild(n)});
   $('oThang').hidden=TAO.loai!=='thang';$('soThangHien').textContent=TAO.thang;
   document.querySelectorAll('[data-gia]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.gia===(TAO.gia||'an'))});
-  $('giaGoiY').textContent=TAO.loai==='me'?'Huy chương của mẹ ghi tổng giá trị sữa của các bé.':TAO.loai!=='thang'?'Giá trị chỉ in lên huy chương theo tháng hoặc huy chương của mẹ.':TAO.thang>60?'App tính tới 60 tháng, huy chương ghi giá trị của 60 tháng.':TAO.thang>36?'Từ tháng 37 là số Betibuti tính tiếp theo nhịp năm thứ ba (công cụ gốc dừng ở 36 tháng).':'';
+  $('giaGoiY').textContent=TAO.loai==='me'?'Huy chương của mẹ ghi tổng giá trị sữa của các bé.':TAO.loai!=='thang'?'Giá trị chỉ in lên huy chương theo tháng hoặc huy chương của mẹ.':TAO.thang>36?'Từ tháng 37 là số Betibuti tính tiếp theo nhịp năm thứ ba (công cụ gốc dừng ở 36 tháng).':'';
   veHuyChuong($('xemHC'),TAO);S.tao=TAO;luu(S);veLaiKe();
 }
 document.querySelectorAll('[data-loai]').forEach(function(b){b.onclick=function(){TAO.loai=b.dataset.loai;veTao()}});
@@ -528,7 +529,7 @@ document.querySelectorAll('[data-nen]').forEach(function(b){b.onclick=function()
 document.querySelectorAll('[data-gia]').forEach(function(b){b.onclick=function(){TAO.gia=b.dataset.gia;veTao()}});
 document.querySelectorAll('[data-ngoc]').forEach(function(b){b.onclick=function(){var k=b.dataset.ngoc,i=TAO.ngoc.indexOf(k);if(i>=0)TAO.ngoc.splice(i,1);else TAO.ngoc.push(k);veTao()}});
 /* một ô số tháng dùng chung cho tính tiền và huy chương (chị Hồng 27/11) */
-function datThang(n){n=parseInt(n,10);if(!isFinite(n))n=1;n=Math.min(72,Math.max(1,n));$('mmtThang').value=n;if(!TAO.be)TAO.thang=n;tinhMmt();veTao()}
+function datThang(n){n=parseInt(n,10);if(!isFinite(n))n=1;n=Math.min(MAX_THANG,Math.max(1,n));$('mmtThang').value=n;if(!TAO.be)TAO.thang=n;tinhMmt();veTao()}
 $('mmtThang').oninput=function(){if(this.value!=='')datThang(this.value)};$('btnSuaThang').onclick=function(){diBuoc(1);setTimeout(function(){$('mmtThang').focus()},400)};$('bTru').onclick=function(){datThang((parseInt($('mmtThang').value,10)||1)-1)};$('bCong').onclick=function(){datThang((parseInt($('mmtThang').value,10)||1)+1)};
 $('btnKhoeHC').onclick=function(){moKhoe(JSON.parse(JSON.stringify(TAO)))};
 $('tiep1').onclick=function(){TAO.loai=TAO.loai||'thang';veTao();gopSoLieu('tinh');diBuoc(2)};
@@ -544,7 +545,7 @@ var GOP_MAC_DINH=true;
 $('gopSo').checked=S.gopSo==null?GOP_MAC_DINH:!!S.gopSo;$('gopSo').onchange=function(){S.gopSo=this.checked;luu(S)};
 function maMay(){var k='bbt-hc-id',v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v){v='hc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);try{localStorage.setItem(k,v)}catch(e){}}return v}
 function gopSoLieu(buoc){if(!APPS_SCRIPT_URL||!$('gopSo').checked)return;
-  var m=Math.min(60,Math.max(1,parseInt($('mmtThang').value,10)||1)),ux=mmtUsd(m),t=tuoiNgay(),vn=$('mmtQG').value==='vn';
+  var m=Math.min(MAX_THANG,Math.max(1,parseInt($('mmtThang').value,10)||1)),ux=mmtUsd(m),t=tuoiNgay(),vn=$('mmtQG').value==='vn';
   var d={thang:parseInt($('mmtThang').value,10)||m,tuoi:t==null?'':Math.floor(t/30.44),qg:vn?'Việt Nam':'Khác',tinh:vn?(S.tinh||''):'',lit:Math.round(ux/100),usd:Math.round(ux),vnd:vn?Math.round(ux*MMT.vnd):'',tg:vn?MMT.vnd:'',loai:TAO.loai,moc:Object.keys(S.dat||{}).length,soBe:dsBe().length,litMe:Math.round(tongMe().lit),usdMe:Math.round(tongMe().usd),vndMe:vn?Math.round(tongMe().usd*MMT.vnd):'',khoe:buoc==='khoe'||!!S.daKhoe};
   if(buoc==='khoe')S.daKhoe=true;
   var dau=JSON.stringify(d);if(S.daGop===dau)return;

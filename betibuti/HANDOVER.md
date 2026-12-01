@@ -36,6 +36,7 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 
 - `huy-chuong.html` chia 3 khối bước xếp dọc, khối chưa đến lượt gập lại chỉ còn tiêu đề và dòng tóm tắt (chị góp ý 30/11): (1) Tính giá trị sữa (tên bé, ngày sinh, số tháng bú, quốc gia, tỉnh, kết quả lít/USD/đồng, cách tính gập lại), (2) Tạo huy chương (mặc định in giá trị Tiền Việt), (3) Khoe, chia sẻ (tên mẹ, ảnh khoe ngay trên trang, không còn hộp nổi). Kệ huy chương và các mốc ở dưới cùng; nút Khoe trên kệ mở Bước 3.
 - Mẹ nuôi bú nhiều bé (chị chốt 30/11): nút "➕ Thêm bé" ở Bước 1 (tối đa 6 bé, lưu `S.beKhac`), mỗi bé tính riêng rồi cộng thành "Tổng của mẹ". Bước 2: chọn bé để làm huy chương riêng, hoặc loại "👩 Của mẹ" (MẸ ĐÃ NUÔI N BÉ BẰNG SỮA MẸ, ghi tổng lít và tiền).
+- Số tháng tính tới 120 tháng (`MAX_THANG`, chị Hồng 01/12): tháng 1–36 theo bảng Mothers' Milk Tool, từ tháng 37 trở đi app nối tiếp nhịp năm thứ ba (≈ 7,2 lít, 720 USD mỗi tháng).
 - Góp số liệu ẩn danh: ô "Góp số liệu cho cộng đồng sữa mẹ" ở Bước 1 (mặc định bật, đổi `GOP_MAC_DINH`). Gửi khi bấm "Tiếp: Tạo huy chương" và khi khoe. Không gửi tên, ngày sinh; mỗi máy một dòng (mã ngẫu nhiên `bbt-hc-id`).
 - Sheet "Betibuti - Thống kê sữa mẹ" id `1uEhF8R47oioys_dtcAI38dkBx-O86Jk1gSQR3emMuUE`, mã `apps-script/huy-chuong.gs` (tự tạo tab Số liệu và Tổng hợp theo tỉnh). Khi triển khai xong, dán URL /exec vào `APPS_SCRIPT_URL` trong `huy-chuong.html`; chưa dán thì không gửi gì.
 
