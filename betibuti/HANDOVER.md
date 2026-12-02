@@ -68,3 +68,8 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 - Phiên Remote Control trên laptop cũng sửa repo này: luôn `git pull` trước khi sửa.
 - Mỗi lần deploy tăng số `C` của `sw.js` (hiện v4, stale-while-revalidate). Người dùng đóng hẳn app rồi mở lại hai lần mới thấy bản mới.
 - Commit mốc: `d912da3`, `06f1004`, `2d710a8`, `f9f9efa`, `83136a4`, `e314ec2`, `532e07f`.
+
+## Mini app quốc tế Huy chương sữa mẹ (02/12)
+
+- Thư mục `milk-medal/` ở gốc repo, link riêng `vietwise.github.io/68-milk-myths/milk-medal/`. Xem `milk-medal/README.md`.
+- Bản Betibuti chính vẫn giữ nguyên `huy-chuong.html`; sửa công thức thì sửa ở cả hai nơi (`MMT`/`mmtUsd` trong huy-chuong.html, `MMT_USD`/`mmtUsd` trong milk-medal/app.js).
