@@ -32,7 +32,7 @@ function doPost(e) {
         var cu = tab.getRange(2, 1, tab.getLastRow() - 1, 2).getValues();
         for (var i = 0; i < cu.length; i++) if (cu[i][0] === ma) { dong = i + 2; dau = cu[i][1] || now; break; }
       }
-      var hang = [ma, dau, now, so(d.thang, 1, 120), so(d.tuoi, 0, 120), cat(d.qg, 20), cat(d.tinh, 30),
+      var hang = [ma, dau, now, so(d.thang, 1, 240), so(d.tuoi, 0, 120), cat(d.qg, 20), cat(d.tinh, 30),
         so(d.lit, 0, 2000), so(d.usd, 0, 200000), so(d.vnd, 0, 1e11), so(d.tg, 0, 100000),
         ({ thang: 'Số tháng', '72h': '72 giờ', vc: 'Dài lâu', me: 'Của mẹ' })[d.loai] || '', so(d.moc, 0, 8), d.khoe ? 'Có' : 'Chưa',
         so(d.soBe, 1, 10) || 1, so(d.litMe, 0, 20000), so(d.usdMe, 0, 2000000), so(d.vndMe, 0, 1e12)].map(chongCongThuc);
