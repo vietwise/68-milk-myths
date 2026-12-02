@@ -220,7 +220,7 @@ main{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px)
 [hidden]{display:none!important}
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;max-height:46vh;overflow:auto}
-.lg{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-size:15px;font-weight:600;text-align:left}
+.lsearch{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font-size:16px;margin:0 0 10px}.lsep{grid-column:1/-1;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-top:6px}.lg small{display:block;font-size:12px;font-weight:500;color:var(--muted)}.lg[hidden]{display:none}.lg{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-size:15px;font-weight:600;text-align:left}
 .lg.on{border-color:var(--pink);background:var(--pink-soft);color:var(--pink-ink)}
 .course.slim{margin-top:6px}
 /* Google Dịch: ẩn thanh trên cùng, giữ nguyên bố cục */
@@ -673,6 +673,20 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#sheet
 
 /* ---------- language (Google Dịch) ---------- */
 const LANGS = [["vi","Tiếng Việt"],["en","English"],["zh-CN","中文 (简体)"],["zh-TW","中文 (繁體)"],["yue","粵語 (廣東話)"],["ja","日本語"],["ko","한국어"],["mn","Монгол"],["th","ไทย"],["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tl","Filipino"],["km","ខ្មែរ"],["lo","ລາວ"],["my","မြန်မာ"],["hi","हिन्दी"],["ne","नेपाली"],["fr","Français"],["es","Español"],["pt","Português"],["de","Deutsch"],["it","Italiano"],["ru","Русский"],["ar","العربية"],["tr","Türkçe"],["nl","Nederlands"],["no","Norsk"],["pl","Polski"],["uk","Українська"]];
+const LANGS_MORE = "af sq am hy as ay az bm eu be bn bho bs bg ca ceb ny co hr cs da dv doi eo et ee fi fy gl ka el gn gu ht ha haw iw hmn hu is ig ilo ga jw kn kk rw gom kri ku ckb ky la lv ln lt lg lb mk mai mg ml mt mi mr mni-Mtei lus or om ps fa pa qu ro sm sa gd nso sr st sn sd si sk sl so su sw sv tg ta tt te ti ts tk ak ur ug uz cy xh yi yo zu ab ace ach alz ba ban bci bbc bem bew bik br bua ch cv crh cnh fa-AF dz ff fj fon fur gaa hil hrx iba jam kek ktu kg ltg li lij lmo luo mad mak ms-Arab mh mam mfe min mwr nr new pag pap pam os pa-Arab rom rn sg sah shn szl ss tet tiv tpi to tn tum tyv udm ve vec war wo yua zap".split(" ");
+const LNAME = {"ab": "Аԥсуа", "ace": "Bahsa Acèh", "ach": "Acholi", "alz": "Alur", "ba": "Башҡорт", "ban": "Basa Bali", "bbc": "Batak Toba", "bci": "Baoulé", "bem": "Ichibemba", "bew": "Betawi", "bik": "Bikol", "bua": "Буряад", "ch": "Chamoru", "cv": "Чӑвашла", "crh": "Qırımtatarca", "cnh": "Hakha Chin", "dz": "རྫོང་ཁ", "ff": "Fulfulde", "fj": "Vosa Vakaviti", "fon": "Fɔ̀ngbè", "fur": "Furlan", "gaa": "Gã", "hil": "Hiligaynon", "hrx": "Hunsrik", "iba": "Jaku Iban", "jam": "Patwa", "kek": "Q'eqchi'", "ktu": "Kituba", "kg": "Kikongo", "ltg": "Latgalīšu", "li": "Limburgs", "lij": "Ligure", "lmo": "Lombard", "luo": "Dholuo", "mad": "Madhurâ", "mak": "Mangkasara", "mh": "Kajin M̧ajeļ", "mam": "Mam", "mfe": "Kreol Morisien", "min": "Baso Minang", "mwr": "Marwari", "nr": "isiNdebele", "new": "नेपाल भाषा", "pag": "Pangasinan", "pap": "Papiamentu", "pam": "Kapampangan", "os": "Ирон", "rom": "Romani", "rn": "Ikirundi", "sg": "Sängö", "sah": "Саха", "shn": "တႆး", "szl": "Ślōnski", "ss": "siSwati", "tet": "Tetun", "tiv": "Tiv", "tpi": "Tok Pisin", "to": "Lea faka-Tonga", "tn": "Setswana", "tum": "Chitumbuka", "tyv": "Тыва", "udm": "Удмурт", "ve": "Tshivenḓa", "vec": "Vèneto", "war": "Winaray", "wo": "Wolof", "yua": "Maaya t'aan", "zap": "Zapoteco", "fa-AF": "دری", "ms-Arab": "Jawi", "pa-Arab": "شاہ مکھی", "mni-Mtei": "ꯃꯤꯇꯩꯂꯣꯟ", "gom": "कोंकणी", "doi": "डोगरी", "bho": "भोजपुरी", "kri": "Krio", "lus": "Mizo ṭawng", "ilo": "Ilokano", "nso": "Sepedi", "ckb": "کوردی", "hmn": "Hmoob", "ceb": "Cebuano", "haw": "ʻŌlelo Hawaiʻi", "ay": "Aymar aru", "gn": "Avañe'ẽ", "lg": "Luganda", "ak": "Twi", "ts": "Xitsonga", "ee": "Eʋegbe", "bm": "Bamanankan", "mai": "मैथिली", "sa": "संस्कृतम्", "om": "Afaan Oromoo", "qu": "Runasimi", "ti": "ትግርኛ", "dv": "ދިވެހި", "ug": "ئۇيغۇرچە", "yi": "ייִדיש", "sm": "Gagana Samoa", "mi": "Te Reo Māori", "jw": "Basa Jawa", "su": "Basa Sunda", "iw": "עברית"};
+const DNC = { iw: "he", jw: "jv", "mni-Mtei": "mni", gom: "kok", "fa-AF": "prs", "ms-Arab": "ms", "pa-Arab": "pnb" };
+const langNames = c => { const d = DNC[c] || c; let own = "", vi = "";
+  try { own = new Intl.DisplayNames([d], { type: "language" }).of(d) || ""; } catch {}
+  try { vi = new Intl.DisplayNames(["vi"], { type: "language" }).of(d) || ""; } catch {}
+  if (own.toLowerCase() === d.toLowerCase()) own = ""; if (vi.toLowerCase() === d.toLowerCase()) vi = "";
+  own = own ? own[0].toLocaleUpperCase(d) + own.slice(1) : ""; vi = vi ? vi[0].toUpperCase() + vi.slice(1) : "";
+  if (!own && LNAME[c]) own = LNAME[c]; return { own: own || vi || c, vi: vi && vi !== own ? vi : "" }; };
+const ALL_LANGS = (() => { const seen = new Set(LANGS.map(l => l[0]));
+  const pop = LANGS.map(([c, n]) => { const x = langNames(c); return { c, own: n, vi: x.vi }; });
+  const rest = LANGS_MORE.filter(c => !seen.has(c)).map(c => ({ c, ...langNames(c) })).sort((a, b) => (a.vi || a.own).localeCompare(b.vi || b.own, "vi"));
+  return { pop, rest }; })();
+const RTL = ["ar", "fa", "fa-AF", "he", "iw", "ur", "ps", "sd", "ug", "yi", "dv", "ckb", "ms-Arab", "pa-Arab"];
 const curLang = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/vi\/([^;]+)/); return m ? decodeURIComponent(m[1]) : "vi"; };
 function setLang(code) {
   const exp = code === "vi" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "";
@@ -690,17 +704,20 @@ function openLang() {
   const gtLink = "https://translate.google.com/translate?sl=vi&tl=" + (cur === "vi" ? "en" : cur) + "&u=" + encodeURIComponent(location.href.split("#")[0]);
   sh.innerHTML = `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lh">
     <h3 id="lh" class="notranslate">Ngôn ngữ · Language</h3><p>Sách gốc tiếng Việt. Các ngôn ngữ khác do Google Dịch tự động, cần có mạng.</p>
-    <div class="langs notranslate">${LANGS.map(([c, n]) => `<button class="lg${c === cur ? " on" : ""}" data-lang="${c}" lang="${c}">${esc(n)}</button>`).join("")}</div>
+    <input class="lsearch notranslate" id="lq" type="search" placeholder="Tìm ngôn ngữ · Search language" autocomplete="off">
+    <div class="langs notranslate" id="lgs">${[...ALL_LANGS.pop, { sep: 1 }, ...ALL_LANGS.rest].map(l => l.sep ? `<div class="lsep">Tất cả ngôn ngữ · All languages</div>` : `<button class="lg${l.c === cur ? " on" : ""}" data-lang="${l.c}" data-k="${esc((l.c + " " + l.own + " " + l.vi).toLowerCase())}"><span lang="${l.c}">${esc(l.own)}</span>${l.vi ? `<small>${esc(l.vi)}</small>` : ""}</button>`).join("")}</div>
     <p class="muted">Chưa thấy chữ đổi? <a href="${esc(gtLink)}" target="_blank" rel="noopener">Mở bằng Google Dịch</a></p>
     <div class="cta"><button class="btn ghost" type="button" id="lclose">Đóng</button></div></div></div>`;
   sh.hidden = false;
   $("#lclose").onclick = closeCode; $("#scrim").onclick = e => { if (e.target.id === "scrim") closeCode(); };
+  const lq = $("#lq"), fold = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  lq.oninput = () => { const k = fold(lq.value.trim().toLowerCase()); sh.querySelectorAll("[data-k]").forEach(b => b.hidden = !!k && !fold(b.dataset.k).includes(k)); sh.querySelector(".lsep").hidden = !!k; };
   sh.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => b.dataset.lang === cur ? closeCode() : setLang(b.dataset.lang));
 }
-{ const n = LANGS.find(l => l[0] === curLang()); $("#langname").textContent = n ? n[1] : curLang(); }
+{ const c = curLang(), n = LANGS.find(l => l[0] === c); $("#langname").textContent = n ? n[1] : c === "vi" ? "Tiếng Việt" : langNames(c).own; }
 loadTranslate();
 // ngôn ngữ viết từ phải sang trái (Ả Rập…): lật chiều phần nội dung sách
-if (["ar", "fa", "he", "ur"].includes(curLang())) { view.dir = "rtl"; view.lang = curLang(); document.body.classList.add("rtl"); }
+if (RTL.includes(curLang())) { view.dir = "rtl"; view.lang = curLang(); document.body.classList.add("rtl"); }
 
 /* ---------- sách nói ----------
    Tiếng Việt: phát bản thu có sẵn (sach-noi/vi/*.mp3).
@@ -743,7 +760,7 @@ const Audio68 = (() => {
   const paused = () => mode === "mp3" ? am.paused : !speaking;
   const prog = () => mode === "mp3" ? fmt(am.currentTime) + " / " + fmt(am.duration) : Math.min(qi + 1, q.length) + "/" + q.length;
   // giọng máy: ưu tiên đúng mã vùng, rồi cùng ngôn ngữ, ưu tiên giọng chất lượng cao
-  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH", ar: "ar-SA", yue: "zh-HK", ne: "ne-NP", mn: "mn-MN", no: "nb-NO" })[curLang()] || curLang();
+  const ttsLang = () => ({ "zh-CN": "zh-CN", "zh-TW": "zh-TW", tl: "fil-PH", ar: "ar-SA", yue: "zh-HK", ne: "ne-NP", mn: "mn-MN", no: "nb-NO", iw: "he-IL", jw: "jv-ID", "fa-AF": "fa-AF", gom: "kok-IN", "mni-Mtei": "mni-IN" })[curLang()] || curLang();
   function voice() {
     if (!S) return null; const L = ttsLang().toLowerCase(), base = L.split("-")[0], vs = S.getVoices();
     const ok = vs.filter(v => v.lang.toLowerCase().replace("_", "-") === L).concat(vs.filter(v => v.lang.toLowerCase().replace("_", "-").split("-")[0] === base || (base === "tl" && /^fil/i.test(v.lang)) || (base === "nb" && /^n[ob]([-_]|$)/i.test(v.lang))));
