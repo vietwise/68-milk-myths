@@ -218,7 +218,7 @@ function veAnh(o){return taiFont().then(function(){
   dong.forEach(function(d){x.fillText(d,N/2,y);y+=54});
   x.fillStyle='#EB5CAC';x.font='600 32px '+F;var tt=o.loai==='me'?T('proudFamily'):S.tenMe?T('proudMom',{mom:S.tenMe}):T('proudMomNo');x.fillText(tt,N/2,y+4,N-100);
   x.fillStyle='#8A5A00';x.font='600 26px '+F;x.fillText(T('slogan'),N/2,N-78,N-80);
-  x.fillStyle='#0B7FA6';x.font='600 26px '+F;x.fillText('vietwise.github.io/68-milk-myths/milk-medal',N/2,N-38);
+  x.fillStyle='#0B7FA6';x.font='600 26px '+F;x.fillText('Betibuti Lite · vietwise.github.io/68-milk-myths/milk-medal',N/2,N-38,N-80);
   return cv})}
 function veKhoe(){var o=hcDang;if(!o)return;$('csGoiY').hidden=true;blobDang=null;
   veAnh(o).then(function(cv){cv.toBlob(function(b){if(o!==hcDang)return;blobDang=b;if(urlDang)URL.revokeObjectURL(urlDang);urlDang=URL.createObjectURL(b);$('anhKhoe').src=urlDang;$('anhKhoe').alt=cauKhoe(o)},'image/png')})}

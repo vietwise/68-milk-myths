@@ -1,4 +1,4 @@
-# Huy chương sữa mẹ · Breast Milk Medal (mini app quốc tế)
+# Betibuti Lite · Huy chương sữa mẹ (mini app quốc tế)
 
 Mini app độc lập tách từ `betibuti/huy-chuong.html`, chia sẻ bằng link riêng:
 https://vietwise.github.io/68-milk-myths/milk-medal/ (thêm `?lang=xx` để mở sẵn một ngôn ngữ, ví dụ `?lang=vi`).
