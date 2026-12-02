@@ -178,6 +178,19 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 .vgh-chan a{font-size:13px;color:#0B7FA6;text-decoration:none;font-family:var(--f-chu)}
 .vgh-chan a.kyten{font-family:var(--f-tieude);font-weight:600;color:#EB5CAC;font-size:14px}
 .leaflet-popup-content{font:14px/1.45 var(--f-chu);margin:10px 12px}
+.gopso{flex-direction:row;align-items:flex-start;gap:10px;background:var(--lanhat);border:1.5px solid #B8E6A6;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.5;color:var(--chu)}
+.gopso input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--la)}
+.gopso b{font-family:var(--f-tieude)}
+.locchau button{flex:1 1 30%;font-size:13px;padding:8px 4px}
+.otk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.otk div{background:#FFFBEA;border:1.5px solid #F2DD8A;border-radius:14px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:0}
+.otk b{font-family:var(--f-tieude);font-weight:600;font-size:20px;color:#B98A06;word-break:break-word}
+.otk span{font-size:12.5px;color:#4F5B5E}
+.dsqg{display:flex;flex-direction:column;gap:6px}
+.dongqg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:14px}
+.dongqg .tg{grid-column:1/-1;height:8px;border-radius:99px;background:var(--cyan);overflow:hidden}
+.dongqg .tg i{display:block;height:100%;background:linear-gradient(90deg,#FFD84D,var(--hong));border-radius:99px}
+.dongqg .sl{color:var(--chu2);font-size:13px;white-space:nowrap}
 /* Google Dịch: giấu thanh trên cùng */
 body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!important}
 </style></head><body>
@@ -200,7 +213,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
     <label><span><span data-i="momName"></span> <small data-i="momNameSmall"></small></span><input type="text" id="tenMe" maxlength="30" data-ph="momNamePh"></label>
     <label><span id="nhanThang"></span><span class="soThang"><button type="button" id="bTru" data-al="minus">−</button><input type="number" id="mmtThang" min="1" max="120" value="6" inputmode="numeric"><button type="button" id="bCong" data-al="plus">+</button></span></label>
     <div class="nhieube"><div id="dsBe"></div><button type="button" class="nutnho" id="btnThemBe"></button></div>
-    <label><span data-i="currency"></span><select id="chonTien"></select></label>
+    <div class="luoi2"><label><span data-i="country"></span><select id="quocGia"></select></label><label><span data-i="currency"></span><select id="chonTien"></select></label></div>
     <div class="ketqua">
       <div class="goiy" id="kqThang"></div>
       <div class="mmtkq" aria-live="polite">
@@ -242,6 +255,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
         <p class="goiy"><span data-i="logoNote"></span> <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">mothersmilktool.org</a></p>
       </div>
     </details>
+    <label class="gopso"><input type="checkbox" id="gopSo"><span><b data-i="gopTitle"></b><br><span data-i="gopText"></span></span></label>
     <button type="button" class="nut hong lon" id="tiep1" data-i="next1"></button>
     </div>
   </section>
@@ -317,6 +331,21 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
     <div class="dsgan" id="dsGan"></div>
   </section>
 
+  <section class="the" aria-labelledby="tdTK" id="theTK">
+    <h2 id="tdTK" data-i="statsTitle"></h2>
+    <p class="goiy" data-i="statsHint"></p>
+    <p class="nhap" id="tkLocal" data-i="statsLocal"></p>
+    <div class="chon3 locchau" id="locChau" role="group" data-al="statsTitle"></div>
+    <label><span data-i="country"></span><select id="locQG"></select></label>
+    <div class="otk" aria-live="polite">
+      <div><b id="tkMe">0</b><span data-i="stMothers"></span></div>
+      <div><b id="tkBe">0</b><span data-i="stBabies"></span></div>
+      <div><b id="tkLit">0</b><span data-i="stLitres"></span></div>
+      <div><b id="tkTien">0</b><span data-i="stValue"></span></div>
+    </div>
+    <h3 data-i="topCountries"></h3>
+    <div class="dsqg" id="dsQG"></div>
+  </section>
   <p class="goiy" style="text-align:center" data-i="setName"></p>
 </div>
 <footer class="vgh-chan"><span class="t" data-i="footBy"></span><div class="logos"><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" style="line-height:0"><img class="dai" src="img/logo-vuon-game-hoc.png" alt="Vietwise"></a><img src="img/logo-we-are-one.png" alt="We Are One"><img src="img/logo-sieu-thi.png" alt="Vietwise"><img src="img/logo-easy.png" alt="EASY"></div><a href="https://vietwise.edu.vn" target="_blank" rel="noopener" data-i="footLink"></a><a class="kyten" href="https://vietwise.github.io/68-milk-myths/" target="_blank" rel="noopener">Design by Hong Le · 68 Milk Myths</a></footer>
@@ -324,6 +353,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
 <script src="i18n.js"></script>
 <script src="i18n-more.js"></script>
 <script src="i18n-asia.js"></script>
+<script src="i18n-stats.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>
 </body></html>

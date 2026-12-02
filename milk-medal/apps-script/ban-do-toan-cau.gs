@@ -9,14 +9,26 @@
  * Mỗi máy một dòng. Vị trí đã được app làm tròn ~2 km trước khi gửi.
  * Cột "Khóa": gõ x để ẩn một người khỏi bản đồ chung.
  * Mã máy (bí mật) chỉ lưu dạng băm; danh sách công khai chỉ trả khóa băm 16 ký tự.
+ *
+ * Tab "Thống kê": mỗi máy một dòng số liệu ẩn danh (quốc gia, số bé, tháng, lít, giá trị USD, vô cực)
+ * cho bảng Thống kê toàn cầu cuối trang. Gõ x ở cột "Khóa" để bỏ một dòng khỏi thống kê.
+ * Sau khi dán bản mới: Triển khai > Quản lý triển khai > sửa > Phiên bản mới (giữ nguyên URL).
  */
 var TEN_TAB = 'Bản đồ';
+var TEN_TK = 'Thống kê';
+var COT_TK = ['Mã băm', 'Quốc gia', 'Số bé', 'Tháng', 'Lít', 'USD', 'Vô cực', 'Cập nhật', 'Khóa'];
 var COT = ['Khóa công khai', 'Mã băm', 'Tên', 'Vai', 'Lời nhắn', 'Vĩ độ', 'Kinh độ', 'Lít', 'Số bé', 'Vô cực', 'Cập nhật', 'Khóa'];
 
 function tab_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(TEN_TAB) || ss.insertSheet(TEN_TAB);
   if (sh.getLastRow() === 0) sh.appendRow(COT);
+  return sh;
+}
+function tabTK_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(TEN_TK) || ss.insertSheet(TEN_TK);
+  if (sh.getLastRow() === 0) sh.appendRow(COT_TK);
   return sh;
 }
 function bam_(s) {
@@ -28,6 +40,15 @@ function sach_(s, n) { return String(s || '').replace(/[<>{}`\\]/g, ' ').replace
 function so_(v, a, b) { v = Number(v); return isFinite(v) && v >= a && v <= b ? v : null; }
 
 function doGet(e) {
+  if (e && e.parameter && e.parameter.a === 'tk') {
+    var t = tabTK_().getDataRange().getValues(), rows = [];
+    for (var j = 1; j < t.length; j++) {
+      var x = t[j];
+      if (!x[0] || !x[1] || String(x[8]).toLowerCase() === 'x') continue;
+      rows.push({ qg: x[1], be: Number(x[2]) || 0, th: Number(x[3]) || 0, lit: Number(x[4]) || 0, usd: Number(x[5]) || 0, vc: x[6] === true || x[6] === 'TRUE' });
+    }
+    return json_({ ok: true, rows: rows });
+  }
   if (!e || !e.parameter || e.parameter.a !== 'ds') return json_({ ok: false });
   var sh = tab_(), v = sh.getDataRange().getValues(), ds = {};
   for (var i = 1; i < v.length; i++) {
@@ -46,6 +67,20 @@ function doPost(e) {
     var h = bam_(id), kc = h.slice(0, 16), mb = bam_(h);
     var sh = tab_(), v = sh.getDataRange().getValues(), dong = -1;
     for (var i = 1; i < v.length; i++) if (v[i][1] === mb) { dong = i + 1; break; }
+    if (q.a === 'tkxoa') {
+      var sx = tabTK_(), xv = sx.getDataRange().getValues();
+      for (var z = xv.length - 1; z >= 1; z--) if (xv[z][0] === mb) sx.deleteRow(z + 1);
+      return json_({ ok: true });
+    }
+    if (q.a === 'tk') {
+      var d0 = q.d || {}, qg = String(d0.qg || '').toUpperCase();
+      if (!/^[A-Z]{2}$/.test(qg)) return json_({ ok: false });
+      var st = tabTK_(), tv = st.getDataRange().getValues(), dt = -1;
+      for (var k = 1; k < tv.length; k++) if (tv[k][0] === mb) { dt = k + 1; break; }
+      var hk = [mb, qg, so_(d0.be, 0, 10) || 0, so_(d0.th, 0, 3600) || 0, so_(d0.lit, 0, 100000) || 0, so_(d0.usd, 0, 10000000) || 0, !!d0.vc, new Date(), dt > 0 ? tv[dt - 1][8] : ''];
+      if (dt > 0) st.getRange(dt, 1, 1, hk.length).setValues([hk]); else st.appendRow(hk);
+      return json_({ ok: true });
+    }
     if (q.a === 'xoa') { if (dong > 0) sh.deleteRow(dong); return json_({ ok: true }); }
     if (q.a !== 'luu' || !q.d) return json_({ ok: false });
     var d = q.d, lat = so_(d.lat, -90, 90), lng = so_(d.lng, -180, 180);

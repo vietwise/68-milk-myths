@@ -7,7 +7,7 @@
 var $=function(id){return document.getElementById(id)};
 var LINK_APP='https://vietwise.github.io/68-milk-myths/milk-medal/';
 /* Kho chung cho bản đồ toàn cầu: dán URL /exec của Apps Script (apps-script/ban-do-toan-cau.gs). Trống = chỉ lưu trên máy. */
-var SHARED_MAP_URL='';
+var SHARED_MAP_URL='';  // cùng một URL dùng cho bản đồ và thống kê toàn cầu
 
 /* ---------- Ngôn ngữ ---------- */
 var I=window.I18N||{};
@@ -349,6 +349,46 @@ $('btnDongY').onclick=async function(){var goc=diemChon||(S.ban&&{lat:S.ban.lat,
   var ok=await guiBan(d);if(!ok){vui(T('saveFail'));return}S.ban=d;luu();DS[KHOA]=d;veMap();vui(T('shownOk'))};
 $('btnAn').onclick=async function(){await guiBan(null);delete S.ban;luu();delete DS[KHOA];veMap();vui(T('hiddenOk'))};
 
+/* ---------- Quốc gia, châu lục, thống kê toàn cầu ----------
+   Mỗi máy góp một dòng ẩn danh (khi bật ô Góp số liệu): quốc gia, số bé, tổng tháng, lít, USD, có Vô cực không.
+   Không gửi tên, ngày sinh, vị trí. Chưa có SHARED_MAP_URL thì thống kê chỉ gồm số của máy này. */
+var CHAU={
+ AF:'DZ AO BJ BW BF BI CV CM CF TD KM CD CG CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW',
+ AS:'AF AM AZ BH BD BT BN KH CN CY GE HK IN ID IR IQ IL JP JO KZ KW KG LA LB MO MY MV MN MM NP KP OM PK PS PH QA SA SG KR LK SY TW TJ TH TL TR TM AE UZ VN YE',
+ EU:'AL AD AT BY BE BA BG HR CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB VA',
+ NA:'AG BS BB BZ CA CR CU DM DO SV GD GT HT HN JM MX NI PA PR KN LC VC TT US',
+ SA:'AR BO BR CL CO EC GY PY PE SR UY VE',
+ OC:'AU FJ KI MH FM NR NZ PW PG WS SB TO TV VU'};
+var QG_CHAU={};Object.keys(CHAU).forEach(function(c){CHAU[c].split(' ').forEach(function(q){QG_CHAU[q]=c})});
+var NGU_QG={vi:'VN',en:'US',es:'ES',fr:'FR',pt:'BR',de:'DE',it:'IT',ru:'RU',tr:'TR',ar:'SA',hi:'IN',bn:'BD',id:'ID',ms:'MY',th:'TH',km:'KH','zh-CN':'CN','zh-TW':'TW',ja:'JP',ko:'KR',fil:'PH',sw:'KE'};
+function tenQG(q){try{return new Intl.DisplayNames([loc()],{type:'region'}).of(q)}catch(e){return q}}
+function qgMacDinh(){var g=L.split('-')[0],ds=navigator.languages||[navigator.language||''];for(var i=0;i<ds.length;i++){var c=ds[i]||'',m=c.match(/-([A-Z]{2})$/i);if(m&&c.split('-')[0]===g&&QG_CHAU[m[1].toUpperCase()])return m[1].toUpperCase()}return NGU_QG[L]||''}
+function dsQGXep(ma){return (ma||Object.keys(QG_CHAU)).map(function(q){return {q:q,t:tenQG(q)}}).sort(function(a,b){return a.t.localeCompare(b.t,loc())})}
+function veQuocGia(){var s=$('quocGia'),v=S.qg||'';s.textContent='';var o=document.createElement('option');o.value='';o.textContent='—';s.appendChild(o);
+  dsQGXep().forEach(function(x){var o=document.createElement('option');o.value=x.q;o.textContent=x.t;s.appendChild(o)});s.value=v}
+var TK=[],LOC={chau:'',qg:''};
+function dongCuaToi(){var t=tongMe();return {qg:S.qg||'',be:t.n,th:t.thang,lit:Math.round(t.lit),usd:Math.round(t.usd),vc:dsBe().some(function(b){return voCuc(b.thang)})}}
+function gopSoLieu(){if(!$('gopSo').checked||!S.qg)return;var d=dongCuaToi(),dau=JSON.stringify(d);S.gop=d;luu();
+  if(!SHARED_MAP_URL){taiTK();return}if(S.daGop===dau)return;
+  fetch(SHARED_MAP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'tk',id:maMay(),d:d})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){S.daGop=dau;luu();taiTK()}}).catch(function(){})}
+function taiTK(){if(SHARED_MAP_URL){return fetch(SHARED_MAP_URL+'?a=tk').then(function(r){return r.json()}).then(function(j){TK=(j&&j.rows)||[];veTK()}).catch(function(){TK=S.gop?[S.gop]:[];veTK()})}
+  TK=S.gop&&S.gop.qg?[S.gop]:[];veTK();return Promise.resolve()}
+function veLocChau(){var o=$('locChau');o.textContent='';[['','world'],['AF','cAF'],['AS','cAS'],['EU','cEU'],['NA','cNA'],['SA','cSA'],['OC','cOC']].forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.textContent=(c[0]?'':'🌍 ')+T(c[1]);b.setAttribute('aria-pressed',LOC.chau===c[0]&&!LOC.qg);b.onclick=function(){LOC.chau=c[0];LOC.qg='';veTK()};o.appendChild(b)});
+  var s=$('locQG');s.textContent='';var o0=document.createElement('option');o0.value='';o0.textContent=T('allCountries');s.appendChild(o0);
+  dsQGXep(LOC.chau?CHAU[LOC.chau].split(' '):null).forEach(function(x){var o=document.createElement('option');o.value=x.q;o.textContent=x.t;s.appendChild(o)});s.value=LOC.qg}
+function veTK(){if(!$('theTK'))return;veLocChau();
+  var r=TK.filter(function(d){return d&&d.qg&&(!LOC.chau||QG_CHAU[d.qg]===LOC.chau)&&(!LOC.qg||d.qg===LOC.qg)});
+  var me=r.length,be=0,lit=0,usd=0,theoQG={};r.forEach(function(d){be+=+d.be||0;lit+=+d.lit||0;usd+=+d.usd||0;var x=theoQG[d.qg]=theoQG[d.qg]||{me:0,lit:0};x.me++;x.lit+=+d.lit||0});
+  $('tkMe').textContent=nf(me);$('tkBe').textContent=nf(be);$('tkLit').textContent=nf(lit);$('tkTien').textContent=tien(usd,null,true);
+  var o=$('dsQG');o.textContent='';var ds=Object.keys(theoQG).map(function(q){return {q:q,me:theoQG[q].me,lit:theoQG[q].lit}}).sort(function(a,b){return b.lit-a.lit}).slice(0,10);
+  if(!ds.length){var p=document.createElement('p');p.className='goiy';p.textContent=T('noStats');o.appendChild(p);return}
+  var max=ds[0].lit||1;ds.forEach(function(x){var d=document.createElement('div');d.className='dongqg';var a=document.createElement('span');a.textContent=tenQG(x.q);var b=document.createElement('span');b.className='sl';b.textContent=T('stRow',{me:nf(x.me),l:nf(x.lit)});
+    var g=document.createElement('div');g.className='tg';var i=document.createElement('i');i.style.width=Math.max(3,Math.round(x.lit/max*100))+'%';g.appendChild(i);d.appendChild(a);d.appendChild(b);d.appendChild(g);o.appendChild(d)})}
+$('locQG').onchange=function(){LOC.qg=this.value;if(LOC.qg)LOC.chau=QG_CHAU[LOC.qg]||'';veTK()};
+$('quocGia').onchange=function(){S.qg=this.value;if(!S.curTuChon&&TIEN_VUNG[S.qg]){S.cur=TIEN_VUNG[S.qg];veTien();tinh();veTao()}luu()};
+$('gopSo').checked=S.gopSo==null?true:!!S.gopSo;$('gopSo').onchange=function(){S.gopSo=this.checked;luu();if(!this.checked){delete S.gop;delete S.daGop;luu();if(SHARED_MAP_URL)fetch(SHARED_MAP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a:'tkxoa',id:maMay()})}).then(taiTK).catch(function(){});else taiTK()}else gopSoLieu()};
+
 /* ---------- Áp ngôn ngữ ---------- */
 function apNgu(){
   var g=I[L]||I.en;document.documentElement.lang=loc();document.documentElement.dir=g.dir||'ltr';document.title=T('docTitle');
@@ -359,8 +399,8 @@ function apNgu(){
   document.querySelectorAll('[data-mau]').forEach(function(b){var t=T(MAU_HC[b.dataset.mau].k);b.title=t;b.setAttribute('aria-label',t)});
   document.querySelectorAll('[data-ngoc]').forEach(function(b){b.lastChild.textContent=T(NGOC[b.dataset.ngoc].k)});
   $('mMilkChu').textContent=T('showMilk');$('csWA').textContent=L==='vi'?'Zalo':'WhatsApp';$('csWA').className='cs '+(L==='vi'?'zl':'wa');
-  $('mapLocal').hidden=!!SHARED_MAP_URL;
-  bangLit();veTien();veDsBe();tinh();veTao();veKe();veCuaBe();veMap();if(hcDang)veKhoe()}
+  $('mapLocal').hidden=!!SHARED_MAP_URL;$('tkLocal').hidden=!!SHARED_MAP_URL;veQuocGia();
+  bangLit();veTien();veDsBe();tinh();veTao();veKe();veCuaBe();veMap();veTK();if(hcDang)veKhoe()}
 function dungNguChon(){var s=$('chonNgu');s.textContent='';
   THU_TU.filter(function(k){return I[k]}).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=I[k].name;s.appendChild(o)});
   var o=document.createElement('option');o.value='gt';o.textContent='🌐 '+T('otherLang');s.appendChild(o);s.value=L}
@@ -370,7 +410,7 @@ function moGoogleDich(){$('gtBox').hidden=false;if(gtDa)return;gtDa=true;
   var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.head.appendChild(sc)}
 $('chonNgu').onchange=function(){var v=this.value;try{localStorage.setItem('mm-lang',v)}catch(e){}
   if(v==='gt'){L='en';apNgu();dungNguChon();this.value='gt';moGoogleDich();return}
-  $('gtBox').hidden=true;var cu=L;L=v;if(!S.curTuChon){S.cur=tienMacDinh();luu()}apNgu();dungNguChon();
+  $('gtBox').hidden=true;var cu=L;L=v;if(!S.curTuChon){S.cur=TIEN_VUNG[S.qg]||tienMacDinh();luu()}apNgu();dungNguChon();
   try{history.replaceState(null,'','?lang='+L+location.hash)}catch(e){}};
 
 /* ---------- Gắn sự kiện ---------- */
@@ -393,17 +433,17 @@ document.querySelectorAll('[data-gia]').forEach(function(b){b.onclick=function()
 document.querySelectorAll('[data-ngoc]').forEach(function(b){b.onclick=function(){var k=b.dataset.ngoc,i=TAO.ngoc.indexOf(k);if(i>=0)TAO.ngoc.splice(i,1);else TAO.ngoc.push(k);veTao()}});
 $('btnSuaThang').onclick=function(){diBuoc(1);setTimeout(function(){$('mmtThang').focus()},400)};
 $('btnKhoeHC').onclick=function(){moKhoe(JSON.parse(JSON.stringify(TAO)))};
-$('tiep1').onclick=function(){veTao();diBuoc(2)};
+$('tiep1').onclick=function(){veTao();gopSoLieu();diBuoc(2)};
 document.querySelectorAll('.daubuoc').forEach(function(b){b.onclick=function(){var n=+b.dataset.b;if(n===BUOC)return;if(n===3)hcDang=null;diBuoc(n)}});
 document.querySelectorAll('[data-ve]').forEach(function(b){b.onclick=function(){diBuoc(+b.dataset.ve)}});
 $('btnLuuHC').onclick=function(){if(S.tu.length>=30)S.tu.shift();S.tu.push(Object.assign(JSON.parse(JSON.stringify(TAO)),{t:Date.now()}));luu();veCuaBe();vui(T('saved',{name:tenBe()}))};
 if(S.ban){$('mName').value=S.ban.ten||'';$('mRole').value=S.ban.vai||'need';$('mNote').value=S.ban.nx||''}
 
 /* ---------- Khởi động ---------- */
-if(!S.cur)S.cur=tienMacDinh();
+if(S.qg==null)S.qg=qgMacDinh();if(!S.cur)S.cur=(TIEN_VUNG[S.qg]&&!S.curTuChon)?TIEN_VUNG[S.qg]:tienMacDinh();
 (function(){var t=tuoiNgay();var m=S.thang||(t!=null&&t>=30?Math.floor(t/30.44):6);$('mmtThang').value=Math.min(NHAP_MAX,Math.max(1,m));if(!S.tao)TAO.thang=thangNhap()})();
 dungNguChon();
 try{if(localStorage.getItem('mm-lang')==='gt'){$('chonNgu').value='gt';moGoogleDich()}}catch(e){}
-apNgu();diBuoc(1,false);moMap();tinhKhoa().then(taiDS);
+apNgu();diBuoc(1,false);moMap();tinhKhoa().then(taiDS);taiTK();
 taiFont().then(function(){veTao();veCuaBe()});hcKhiSan(function(){veTao();veCuaBe()});
 })();
