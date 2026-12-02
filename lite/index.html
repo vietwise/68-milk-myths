@@ -681,11 +681,13 @@ const ALL_LANGS = (() => { const seen = new Set(LANGS.map(l => l[0]));
   const rest = LANGS_MORE.filter(c => !seen.has(c)).map(c => ({ c, ...langNames(c) })).sort((a, b) => (a.vi || a.own).localeCompare(b.vi || b.own, "vi"));
   return { pop, rest }; })();
 const RTL = ["ar", "fa", "fa-AF", "he", "iw", "ur", "ps", "sd", "ug", "yi", "dv", "ckb", "ms-Arab", "pa-Arab"];
+// Bản lite: ngôn ngữ mặc định là tiếng Anh. Cookie đặt riêng cho thư mục lite để không đổi ngôn ngữ của bản đầy đủ.
+const LITE_PATH = location.pathname.replace(/[^/]*$/, "");
+const setLiteCookie = code => { document.cookie = "googtrans=/vi/" + code + "; path=" + LITE_PATH + "; max-age=31536000"; };
+setLiteCookie(store.get("litelang", "en"));
 const curLang = () => { const m = document.cookie.match(/(?:^|;\s*)googtrans=\/vi\/([^;]+)/); return m ? decodeURIComponent(m[1]) : "vi"; };
 function setLang(code) {
-  const exp = code === "vi" ? "; expires=Thu, 01 Jan 1970 00:00:00 GMT" : "";
-  document.cookie = "googtrans=" + (code === "vi" ? "" : "/vi/" + code) + "; path=/" + exp;
-  store.set("lang", code); location.reload();
+  store.set("litelang", code); setLiteCookie(code); location.reload();
 }
 function loadTranslate() {
   if (curLang() === "vi" || window.__gt) return; window.__gt = 1;
