@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Betibuti Lite · Breast Milk Medal</title>
+<title>Wise-GDP-Calculator · Breast Milk Medal</title>
 <meta name="description" content="Calculate the litres and money value of breast milk, make a medal for your baby and share it. 20+ languages.">
-<meta property="og:title" content="Betibuti Lite · Breast Milk Medal">
+<meta property="og:title" content="Wise-GDP-Calculator · Breast Milk Medal">
 <meta property="og:description" content="How many litres of breast milk have you given? What is it worth? Make a medal and share it.">
 <meta property="og:image" content="https://vietwise.github.io/68-milk-myths/milk-medal/img/og.png">
 <meta name="theme-color" content="#D0FCFC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;800&family=Quicksand:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
@@ -108,6 +108,7 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 .mmtai[open] .mmtnho{animation:none}
 @keyframes logoNhay{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,160,23,0)}50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(212,160,23,.45)}}
 @media (prefers-reduced-motion:reduce){.mmtnho{animation:none}}
+.camhung{background:#fff;border:1px dashed #F2DD8A;border-radius:10px;padding:8px 10px}
 .mmtai .ruot{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .mmtai .ruot p{margin:0;font-size:14px;line-height:1.5}
 .mmtai .goiy{color:#6B5A1E}
@@ -211,7 +212,7 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!important}
 </style></head><body>
 <div id="app">
-  <header class="dau"><img src="img/logo-betibuti.png" alt="Betibuti"><div><h1 data-i="h1"></h1><div class="phu" data-i="slogan"></div></div></header>
+  <header class="dau"><img src="img/logo-wise-gdp.png" alt="Wise-GDP-Calculator"><div><h1 data-i="h1"></h1><div class="phu" data-i="slogan"></div></div></header>
 
   <div class="thanhngu">
     <label><span aria-hidden="true">🌐</span><span class="sr" data-i="langLabel" hidden></span><select id="chonNgu" aria-label="Language"></select></label>
@@ -265,6 +266,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
       <details class="mmtai" id="mmtAi">
         <summary><img class="mmtnho" src="img/mmt-logo-2.webp" alt="Mothers' Milk Tool" width="342" height="156"><span data-i="whyTitle"></span></summary>
         <div class="ruot">
+          <p class="camhung" data-ih="inspired"></p>
           <div class="mmtlogo" role="group" aria-label="Mothers' Milk Tool">
             <img src="img/fhi.webp" alt="FHI Solutions" width="152" height="120" loading="lazy">
             <img src="img/incubator.webp" alt="Innovation Incubator" width="336" height="120" loading="lazy">
