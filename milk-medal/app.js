@@ -444,6 +444,17 @@ if(S.qg==null)S.qg=qgMacDinh();if(!S.cur)S.cur=(TIEN_VUNG[S.qg]&&!S.curTuChon)?T
 (function(){var t=tuoiNgay();var m=S.thang||(t!=null&&t>=30?Math.floor(t/30.44):6);$('mmtThang').value=Math.min(NHAP_MAX,Math.max(1,m));if(!S.tao)TAO.thang=thangNhap()})();
 dungNguChon();
 try{if(localStorage.getItem('mm-lang')==='gt'){$('chonNgu').value='gt';moGoogleDich()}}catch(e){}
+/* ---------- Cài app + thu gọn các phần (03/12) ---------- */
+var hoiCai=null,daCai=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+(function(){var d=$('caiApp');if(daCai){d.hidden=true}else{d.open=S.moCai!==false;d.addEventListener('toggle',function(){S.moCai=d.open;luu()})}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();hoiCai=e;$('nutCaiBox').hidden=false});
+  window.addEventListener('appinstalled',function(){$('nutCaiBox').hidden=true;hoiCai=null;$('caiApp').hidden=true});
+  $('nutCai').onclick=function(){if(!hoiCai)return;hoiCai.prompt();hoiCai.userChoice.then(function(){hoiCai=null;$('nutCaiBox').hidden=true}).catch(function(){})};
+  S.gap=S.gap||{};document.querySelectorAll('.gaph').forEach(function(h){var sec=h.parentNode,k=sec.id;
+    function dat(g){sec.classList.toggle('gap',g);h.setAttribute('aria-expanded',String(!g));if(!g&&k==='theMap'&&MAP)setTimeout(function(){MAP.invalidateSize()},60)}
+    dat(!!S.gap[k]);function doi(){var g=!sec.classList.contains('gap');S.gap[k]=g;luu();dat(g)}
+    h.addEventListener('click',function(e){if(e.target.closest('a,button,input,select'))return;doi()});
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();doi()}});h.title=T('tapToggle')})})();
 apNgu();diBuoc(1,false);moMap();tinhKhoa().then(taiDS);taiTK();
 taiFont().then(function(){veTao();veCuaBe()});hcKhiSan(function(){veTao();veCuaBe()});
 })();

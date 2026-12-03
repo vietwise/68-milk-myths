@@ -3,7 +3,7 @@
 window.I18N={};
 I18N.en={name:'English',dir:'ltr',s:{
 docTitle:"Breast Milk Medal · Betibuti Lite",
-h1:"Mother's milk is more than a miracle,",sub:"Milestones reached together, so proud!",
+h1:"Mother's milk is more than a miracle",sub:"Milestones reached together, so proud!",
 langLabel:"Language",otherLang:"Other languages (Google Translate)",gtNote:"Automatic translation by Google. Pick your language in the box above.",
 step1:"Step 1",step2:"Step 2",step3:"Step 3",
 s1Title:"🧮 Value of your breast milk",s1Hint:"Enter your details; the app calculates litres and money value",
@@ -86,7 +86,7 @@ setName:"Betibuti Mothers' Milk Club medal set",footBy:"A learning game by",foot
 }};
 I18N.vi={name:'Tiếng Việt',dir:'ltr',s:{
 docTitle:"Huy chương sữa mẹ · Betibuti Lite",
-h1:"Sữa Mẹ hơn cả phép màu,",sub:"Cột mốc cùng đạt, tự hào biết bao!",
+h1:"Sữa Mẹ hơn cả phép màu",sub:"Cột mốc cùng đạt, tự hào biết bao!",
 langLabel:"Ngôn ngữ",otherLang:"Ngôn ngữ khác (Google Dịch)",gtNote:"Google dịch tự động. Mẹ chọn ngôn ngữ ở ô phía trên.",
 step1:"Bước 1",step2:"Bước 2",step3:"Bước 3",
 s1Title:"🧮 Tính giá trị sữa mẹ",s1Hint:"Nhập thông tin, app tính lượng sữa và số tiền",
@@ -102,7 +102,7 @@ resultGiven:"Sữa mẹ đã trao con trong {n} tháng",
 estNote:"* Trên 36 tháng là số Betibuti tính tiếp theo nhịp năm thứ ba, công cụ gốc dừng ở 36 tháng.",
 infNote:"♾️ Quá 120 tháng: số lít và tiền giữ ở mức 120 tháng, con nhận Huy chương Vô cực!",
 totalLine:"👩 Tổng của mẹ, {n} bé: {l} lít sữa ≈ {v}",litApprox:"{l} lít ≈ {v}",
-slogan:"Em bé được bú mẹ – đóng góp quý giá và bền vững cho GDP",
+slogan:"Những em bé được bú mẹ – nguồn đóng góp quý giá và bền vững cho GDP",
 howTitle:"🧾 Cách tính và tỷ giá",
 formula1:"Giá trị (USD) = Số lít × 100",formula2:"Giá trị ({cur}) = USD × {rate}",rateLabel:"💱 Tỷ giá hôm nay: 1 USD =",
 volB:"Lượng sữa:",vol:"công cụ dùng bảng lượng sữa theo từng tháng tuổi. Mỗi ngày mẹ trao con trung bình:",
