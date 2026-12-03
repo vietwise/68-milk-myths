@@ -53,15 +53,15 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 ## Sách 68
 
 - 3 mục: Sách đọc, Sách nghe, Mini game, kèm nút đổi ngôn ngữ (26 ngôn ngữ qua Google Translate).
-- Sách nói giọng Thùy Khánh: 67/70 file từ archive.org (sachnoiapp). Thiếu `nn-35`, `nn-52`, `nn-58`; trình phát tự bỏ qua.
+- Sách nói: 70/70 file. 67 file giọng Thùy Khánh từ archive.org (sachnoiapp); 3 bài `nn-35`, `nn-52`, `nn-58` là giọng máy HoaiMy (edge-tts, vi-VN-HoaiMyNeural).
 
 ## Việc còn dở
 
 1. Số tài khoản để thêm QR chuyển khoản.
 2. Kiểm Google Apps Script có trả về tên gói 6/12 tháng; nếu không, mọi mã tính 12 tháng.
-3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá) và 3 ô Sách đọc/nghe/Mini game (hồng chung hay hình riêng).
-4. NCSM và Huy chương có cần mã Pro hay không (hiện NCSM cần, Huy chương miễn phí).
-5. Bổ sung 3 file audio thiếu.
+3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá). Ô Mini game đã dùng `bt/giot-nhieu-mau.png` (5 giọt nhiều màu, chị chốt 03/12).
+4. Chị chốt 03/12: bản Lite toàn cầu (`milk-medal/`) miễn phí hoàn toàn. Trong app chính, NCSM và Quạt Thần vẫn cần Pro.
+5. ~~Bổ sung 3 file audio thiếu.~~ Đã xong (03/12/2026): `nn-35`, `nn-52`, `nn-58` tạo bằng giọng máy HoaiMy (edge-tts), không phải giọng Thùy Khánh.
 
 ## Lưu ý
 
