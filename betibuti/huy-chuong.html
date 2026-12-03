@@ -260,9 +260,9 @@ input[type=text],input[type=date],input[type=number],select{background:var(--nen
 
   <section class="the" aria-labelledby="tdKe" id="theKe">
     <h2 id="tdKe">🏅 Kệ huy chương của bé <span class="goiy" id="soDat"></span></h2>
-    <p class="goiy" id="keGoiY">Mẹ nhập ngày sinh của bé ở Bước 1 để app mở các mốc. Khi con đạt mốc, mẹ bấm "Con đã đạt" rồi khoe ngay.</p>
+    <p class="goiy" id="keGoiY">Mẹ nhập ngày sinh của bé ở Bước 1 để app mở các mốc. Khi con đạt mốc, mẹ bấm "Mẹ con mình làm được!" rồi khoe ngay.</p>
     <div class="nhomke daNhan"><div class="tdke">🏆 Huy chương đã nhận <small>· lên kệ</small> <span id="soNhan"></span></div>
-      <p class="goiy" id="chuaNhan">Chưa có huy chương nào. Khi con đạt mốc, mẹ bấm "Con đã đạt", hoặc tạo huy chương ở Bước 2 rồi bấm "Lưu vào kệ".</p>
+      <p class="goiy" id="chuaNhan">Chưa có huy chương nào. Khi con đạt mốc, mẹ bấm "Mẹ con mình làm được!", hoặc tạo huy chương ở Bước 2 rồi bấm "Lưu vào kệ".</p>
       <div class="ke"><div class="gop" id="keDat"></div><div class="gop" id="keCuaBe"></div></div></div>
     <div class="nhomke huongToi"><div class="tdke">🎯 Huy chương hướng tới <small>· mục tiêu tiếp theo</small> <span id="soToi"></span></div>
       <div class="tien" id="tien" hidden><div class="goiy" id="tienChu"></div><div class="thanh"><i id="tienThanh"></i></div></div>
@@ -405,10 +405,10 @@ function ve(){
     var im=document.createElement('canvas');im.width=im.height=360;im.setAttribute('role','img');im.setAttribute('aria-label','Huy chương '+h.moc);o.appendChild(im);veHuyChuong(im,Object.assign({},MAC_DINH[h.k],typeof TAO!=='undefined'?{ngoc:TAO.ngoc.slice(),gia:TAO.gia}:{ngoc:[]}));
         var m=document.createElement('div');m.className='moc';m.textContent=(dat?'✨ ':du?'🎁 ':'🔒 ')+h.moc;o.appendChild(m);
     var tt=document.createElement('div');tt.className='tt';
-    tt.textContent=dat?'✨ Đã đạt':t==null?'Nhập ngày sinh để mở':du?'Đủ tuổi, mẹ bấm nhận':'Còn '+(h.ngay-t)+' ngày';o.appendChild(tt);
+    tt.textContent=dat?'✨ Đã đạt':t==null?'Nhập ngày sinh để mở':du?'Đã đạt, mẹ bấm nhận':'Còn '+(h.ngay-t)+' ngày';o.appendChild(tt);
     var b=document.createElement('button');b.type='button';
     if(dat){b.className='bKhoe';b.textContent='🎉 Khoe';b.onclick=function(){moKhoe(Object.assign({},MAC_DINH[h.k],{ngoc:TAO.ngoc.slice(),gia:TAO.gia}))}}
-    else{b.className='bDat';b.textContent='Con đã đạt';b.disabled=!du;b.onclick=function(){S.dat[h.k]=Date.now();luu(S);ve();veCL();vui('🏅 Chúc mừng '+tenBe()+' '+h.khoe+'! +5 💎 Châu Lộc');setTimeout(function(){moKhoe(Object.assign({},MAC_DINH[h.k],{ngoc:TAO.ngoc.slice(),gia:TAO.gia}))},900)}}
+    else{b.className='bDat';b.textContent='Mẹ con mình làm được!';b.disabled=!du;b.onclick=function(){S.dat[h.k]=Date.now();luu(S);ve();veCL();vui('🏅 Chúc mừng '+tenBe()+' '+h.khoe+'! +5 💎 Châu Lộc');setTimeout(function(){moKhoe(Object.assign({},MAC_DINH[h.k],{ngoc:TAO.ngoc.slice(),gia:TAO.gia}))},900)}}
     o.appendChild(b);
     if(dat){var bo=document.createElement('button');bo.type='button';bo.className='goiy';bo.style.background='none';bo.textContent='Bỏ đánh dấu';bo.onclick=function(){delete S.dat[h.k];luu(S);ve();veCL()};o.appendChild(bo)}
     (dat?keD:ke).appendChild(o);
