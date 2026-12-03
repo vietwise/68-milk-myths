@@ -104,6 +104,10 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 @keyframes nhay{0%,100%{background:#FFFBEA;box-shadow:0 0 0 0 rgba(235,92,172,0)}50%{background:#FFE9A8;box-shadow:0 0 0 4px rgba(235,92,172,.35)}}
 @keyframes nhay2{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){.mmtai:not([open]) summary,.mmtai:not([open]) summary::after{animation:none}}
+.mmtnho{height:44px;width:auto;flex:none;border-radius:8px;animation:logoNhay 1.4s ease-in-out infinite}
+.mmtai[open] .mmtnho{animation:none}
+@keyframes logoNhay{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(212,160,23,0)}50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(212,160,23,.45)}}
+@media (prefers-reduced-motion:reduce){.mmtnho{animation:none}}
 .mmtai .ruot{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .mmtai .ruot p{margin:0;font-size:14px;line-height:1.5}
 .mmtai .goiy{color:#6B5A1E}
@@ -258,7 +262,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
         </div>
       </details>
       <details class="mmtai" id="mmtAi">
-        <summary data-i="whyTitle"></summary>
+        <summary><img class="mmtnho" src="img/mmt-logo.webp" alt="Mothers' Milk Tool" width="288" height="130"><span data-i="whyTitle"></span></summary>
         <div class="ruot">
           <div class="mmtlogo" role="group" aria-label="Mothers' Milk Tool">
             <img src="img/fhi.webp" alt="FHI Solutions" width="152" height="120" loading="lazy">
