@@ -99,6 +99,11 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 .mmtai summary::-webkit-details-marker{display:none}
 .mmtai summary::after{content:"▾";margin-inline-start:auto;font-size:14px;color:#7A6520}
 .mmtai[open] summary::after{content:"▴"}
+.mmtai:not([open]) summary{animation:nhay 1.6s ease-in-out infinite;border-radius:12px}
+.mmtai:not([open]) summary::after{animation:nhay2 1.6s ease-in-out infinite}
+@keyframes nhay{0%,100%{background:#FFFBEA;box-shadow:0 0 0 0 rgba(235,92,172,0)}50%{background:#FFE9A8;box-shadow:0 0 0 4px rgba(235,92,172,.35)}}
+@keyframes nhay2{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.mmtai:not([open]) summary,.mmtai:not([open]) summary::after{animation:none}}
 .mmtai .ruot{padding:0 12px 12px;display:flex;flex-direction:column;gap:8px}
 .mmtai .ruot p{margin:0;font-size:14px;line-height:1.5}
 .mmtai .goiy{color:#6B5A1E}
@@ -237,41 +242,41 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
         <div><b id="mmtUsd">0</b><span>USD</span></div>
         <div id="oLoc"><b id="mmtLoc">0</b><span id="tenTien"></span></div>
       </div>
+      <details class="mmtai" id="mmtCach">
+        <summary data-i="howTitle"></summary>
+        <div class="ruot">
+          <p class="congthuc"><span data-i="formula1"></span><br><span id="cf2"></span></p>
+          <p class="nguon">🔗 <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">Mothers' Milk Tool · mothersmilktool.org</a></p>
+          <div class="tygia" id="oTyGia"><label for="tyGia" id="nhanTyGia"></label><span><input type="number" id="tyGia" min="0.0001" step="any" inputmode="decimal"> <b id="maTien"></b></span><button type="button" class="nutnho" id="btnTyGiaGoc"></button></div>
+          <p><b data-i="volB"></b> <span data-i="vol"></span></p>
+          <table class="mmtbang"><thead><tr><th data-i="thPeriod"></th><th data-i="thPerDay"></th><th data-i="thTotal"></th></tr></thead><tbody id="bangLit"></tbody></table>
+          <p data-i="sameAll"></p>
+          <p><b data-i="valB"></b> <span data-i="valWhy"></span></p>
+          <p><b data-i="convB"></b> <span data-i="convNote"></span></p>
+          <p class="goiy" data-i="beyond"></p>
+          <p class="goiy">Smith JP, Iellamo A, Nguyen TT, Mathisen R. The volume and monetary value of human milk produced by the world's breastfeeding mothers: Results from a new tool. Frontiers in Public Health, 2023;11:1152659.</p>
+        </div>
+      </details>
+      <details class="mmtai" id="mmtAi">
+        <summary data-i="whyTitle"></summary>
+        <div class="ruot">
+          <div class="mmtlogo" role="group" aria-label="Mothers' Milk Tool">
+            <img src="img/fhi.webp" alt="FHI Solutions" width="152" height="120" loading="lazy">
+            <img src="img/incubator.webp" alt="Innovation Incubator" width="336" height="120" loading="lazy">
+            <img src="img/alive-thrive.webp" alt="Alive &amp; Thrive" width="440" height="120" loading="lazy">
+            <img src="img/anu.webp" alt="Australian National University" width="337" height="120" loading="lazy">
+          </div>
+          <h3 data-i="whyH1"></h3>
+          <ul><li data-ih="why1"></li><li data-ih="why2"></li><li data-ih="why3"></li></ul>
+          <h3 data-i="whoH"></h3>
+          <ul><li data-ih="who1"></li><li data-ih="who2"></li><li data-ih="who3"></li></ul>
+          <p class="goiy"><span data-i="logoNote"></span> <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">mothersmilktool.org</a></p>
+        </div>
+      </details>
       <p class="goiy" id="mmtUoc" hidden data-i="estNote"></p>
       <div class="tongme" id="tongMe" hidden></div>
       <p class="khauhieu" data-i="slogan"></p>
     </div>
-    <details class="mmtai" id="mmtCach">
-      <summary data-i="howTitle"></summary>
-      <div class="ruot">
-        <p class="congthuc"><span data-i="formula1"></span><br><span id="cf2"></span></p>
-        <p class="nguon">🔗 <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">Mothers' Milk Tool · mothersmilktool.org</a></p>
-        <div class="tygia" id="oTyGia"><label for="tyGia" id="nhanTyGia"></label><span><input type="number" id="tyGia" min="0.0001" step="any" inputmode="decimal"> <b id="maTien"></b></span><button type="button" class="nutnho" id="btnTyGiaGoc"></button></div>
-        <p><b data-i="volB"></b> <span data-i="vol"></span></p>
-        <table class="mmtbang"><thead><tr><th data-i="thPeriod"></th><th data-i="thPerDay"></th><th data-i="thTotal"></th></tr></thead><tbody id="bangLit"></tbody></table>
-        <p data-i="sameAll"></p>
-        <p><b data-i="valB"></b> <span data-i="valWhy"></span></p>
-        <p><b data-i="convB"></b> <span data-i="convNote"></span></p>
-        <p class="goiy" data-i="beyond"></p>
-        <p class="goiy">Smith JP, Iellamo A, Nguyen TT, Mathisen R. The volume and monetary value of human milk produced by the world's breastfeeding mothers: Results from a new tool. Frontiers in Public Health, 2023;11:1152659.</p>
-      </div>
-    </details>
-    <details class="mmtai" id="mmtAi">
-      <summary data-i="whyTitle"></summary>
-      <div class="ruot">
-        <div class="mmtlogo" role="group" aria-label="Mothers' Milk Tool">
-          <img src="img/fhi.webp" alt="FHI Solutions" width="152" height="120" loading="lazy">
-          <img src="img/incubator.webp" alt="Innovation Incubator" width="336" height="120" loading="lazy">
-          <img src="img/alive-thrive.webp" alt="Alive &amp; Thrive" width="440" height="120" loading="lazy">
-          <img src="img/anu.webp" alt="Australian National University" width="337" height="120" loading="lazy">
-        </div>
-        <h3 data-i="whyH1"></h3>
-        <ul><li data-ih="why1"></li><li data-ih="why2"></li><li data-ih="why3"></li></ul>
-        <h3 data-i="whoH"></h3>
-        <ul><li data-ih="who1"></li><li data-ih="who2"></li><li data-ih="who3"></li></ul>
-        <p class="goiy"><span data-i="logoNote"></span> <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">mothersmilktool.org</a></p>
-      </div>
-    </details>
     <label class="gopso"><input type="checkbox" id="gopSo"><span><b data-i="gopTitle"></b><br><span data-i="gopText"></span></span></label>
     <button type="button" class="nut hong lon" id="tiep1" data-i="next1"></button>
     </div>
