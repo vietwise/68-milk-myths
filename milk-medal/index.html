@@ -25,7 +25,12 @@ h1{font-size:22px;color:var(--xanh)}h2{font-size:18px}p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0}
 :focus-visible{outline:3px solid var(--hong);outline-offset:2px}
 .dau{display:flex;align-items:center;gap:12px}.dau img{height:44px;border-radius:10px;background:#D0FCFC;padding:3px 6px}
-.dau .phu{font-size:14px;color:var(--hong);font-weight:600;font-family:var(--f-tieude)}
+.the.caidat{padding:0;gap:0}.caidat summary{cursor:pointer;list-style:none;padding:14px 16px;font-family:var(--f-tieude);font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px;color:var(--xanh)}
+.caidat summary::-webkit-details-marker{display:none}.caidat summary::after{content:"▾";margin-inline-start:auto;color:var(--chu2)}.caidat[open] summary::after{content:"▴"}
+.caidat .ruot{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}.caidat .ruot p{margin:0}
+.gaph{cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.gaph::after{content:"▴";margin-inline-start:auto;font-size:15px;color:var(--chu2)}
+.the.gap>.gaph::after{content:"▾"}.the.gap>:not(.gaph){display:none!important}
+.dau .phu{font-size:12.5px;line-height:1.4;color:var(--hong);font-weight:500;font-style:italic;font-family:var(--f-tieude)}
 .nguon{margin:6px 0 10px;font-weight:700}.nguon a{color:#0B7FA6}
 .thanhngu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .thanhngu label{flex-direction:row;align-items:center;gap:6px;flex:1 1 200px}
@@ -203,6 +208,16 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
     <div id="gtBox" hidden><div id="google_translate_element"></div><p class="goiy" data-i="gtNote"></p></div>
   </div>
 
+  <details class="the caidat" id="caiApp">
+    <summary><span data-i="instTitle"></span></summary>
+    <div class="ruot">
+      <p data-i="instIntro"></p>
+      <p id="nutCaiBox" hidden><button type="button" class="nut hong" id="nutCai" data-i="instBtn"></button></p>
+      <p data-ih="instIos"></p>
+      <p data-ih="instAndroid"></p>
+    </div>
+  </details>
+
   <section class="the buocthe" id="b1" aria-labelledby="tdB1">
     <h2 class="tdbuoc" id="tdB1"><button type="button" class="daubuoc" data-b="1" aria-expanded="false" aria-controls="r1"><i class="so">1</i><span class="chu"><span class="nhanbuoc" data-i="step1"></span><b data-i="s1Title"></b><small id="tom1"></small></span><em class="mui" aria-hidden="true">▾</em></button></h2>
     <div class="ruotbuoc" id="r1">
@@ -299,7 +314,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
   </section>
 
   <section class="the" aria-labelledby="tdKe" id="theKe">
-    <h2 id="tdKe"><span data-i="shelfTitle"></span> <span class="goiy" id="soDat"></span></h2>
+    <h2 class="gaph" tabindex="0" role="button" aria-expanded="true" id="tdKe"><span data-i="shelfTitle"></span> <span class="goiy" id="soDat"></span></h2>
     <p class="goiy" id="keGoiY" data-i="shelfHint"></p>
     <div class="nhomke daNhan"><div class="tdke"><span data-i="received" style="font-size:16px;color:inherit;font-weight:600"></span> <small data-i="receivedSmall"></small> <span id="soNhan"></span></div>
       <p class="goiy" id="chuaNhan" data-i="none"></p>
@@ -310,7 +325,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
   </section>
 
   <section class="the" aria-labelledby="tdMap" id="theMap">
-    <h2 id="tdMap" data-i="mapTitle"></h2>
+    <h2 class="gaph" tabindex="0" role="button" aria-expanded="true" id="tdMap" data-i="mapTitle"></h2>
     <p class="goiy" data-i="mapHint"></p>
     <p class="nhap" id="mapLocal" data-i="mapLocal"></p>
     <div class="hientren">
@@ -334,7 +349,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
   </section>
 
   <section class="the" aria-labelledby="tdTK" id="theTK">
-    <h2 id="tdTK" data-i="statsTitle"></h2>
+    <h2 class="gaph" tabindex="0" role="button" aria-expanded="true" id="tdTK" data-i="statsTitle"></h2>
     <p class="goiy" data-i="statsHint"></p>
     <p class="nhap" id="tkLocal" data-i="statsLocal"></p>
     <div class="chon3 locchau" id="locChau" role="group" data-al="statsTitle"></div>
@@ -356,6 +371,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
 <script src="i18n-more.js"></script>
 <script src="i18n-asia.js"></script>
 <script src="i18n-stats.js"></script>
+<script src="i18n-install.js"></script>
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="app.js"></script>
 </body></html>
