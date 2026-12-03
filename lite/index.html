@@ -44,7 +44,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sp{flex:1}
 .langbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
 .langbtn svg{width:16px;height:16px}
-main{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{padding-block:20px 16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .col{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:20px;min-width:0}
 .note{font-size:14px;color:var(--muted);background:var(--pink-soft);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .note b{color:var(--pink-ink)}
@@ -297,9 +297,9 @@ img.ico{width:44px;height:44px;flex:none;object-fit:contain}
 .pathhero h2{margin:0;font-size:26px;line-height:1.2}
 .pathhero.plain{background:none;color:var(--ink);padding:0;border:0}
 .pathhero.plain h2{text-shadow:none;font-size:28px}
-.sitefoot{max-width:720px;margin:8px auto 0;padding:18px 16px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line, #eadfe3);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sitefoot{max-width:720px;margin:0 auto;padding:14px 16px calc(24px + env(safe-area-inset-bottom));text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
 .sitefoot p{margin:0;font-size:14px;color:var(--muted);letter-spacing:.02em}
-.sitefoot p a{color:var(--pink-ink);font-weight:600}
+.sitefoot a{color:var(--pink-ink);font-weight:600;font-size:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -320,8 +320,8 @@ img.ico{width:44px;height:44px;flex:none;object-fit:contain}
   <button class="langbtn notranslate" id="langbtn" aria-label="Ngôn ngữ / Language"><svg><use href="#globe"/></svg><span id="langname">Tiếng Việt</span></button>
 </div></header>
 <main><div class="col" id="view"><p class="foot">Đang mở sách…</p></div></main>
-<footer class="sitefoot"><p class="notranslate">Designed by Hong Le – <a href="https://vietwise.github.io/68-milk-myths/lite/">68 Milk Myths (Lite)</a></p>
-  <a class="btn ghost" id="bbtlink" href="https://vietwise.github.io/68-milk-myths/milk-medal/?lang=en" target="_blank" rel="noopener">Mở App Betibuti Lite</a></footer>
+<footer class="sitefoot"><p>© Chuyên gia Betibuti · <span class="notranslate">Designed by Hong Le</span></p>
+  <a id="bbtlink" href="https://vietwise.github.io/68-milk-myths/milk-medal/?lang=en" target="_blank" rel="noopener">Betibuti Lite: tính giá trị sữa mẹ của bạn →</a></footer>
 <div id="sheet" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <div id="gt"></div>
@@ -490,7 +490,6 @@ function vHome() {
       <span class="side">${locked ? LOCK : starsHtml(gs)}<span>${done}/${c.myths.length}</span></span></button>`;
   });
   h += `<button class="row" data-go="outro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.outro)}</b><small>${esc(UI.outroSub)}</small></span><span class="side">${unlocked() ? "" : LOCK}</span></button></div>`;
-  h += `<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng</p>`;
   return h;
 }
 function paywall(compact) {
