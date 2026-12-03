@@ -1,5 +1,5 @@
-const C = "mm68-lite-v5";
-const CORE = ["./", "index.html", "config.json", "manifest.webmanifest", "../book.json", "../mevabe.jpg", "../icon-192.png", "../icon-512.png"];
+const C = "mm68-lite-v6";
+const CORE = ["./", "index.html", "config.json", "manifest.webmanifest", "../book.json", "../mevabe.jpg", "../icon-192.png", "../icon-512.png", "logo-vuon-game-hoc.png"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(CORE))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("mm68-lite") && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
