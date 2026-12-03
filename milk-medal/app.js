@@ -245,7 +245,6 @@ var HC=[
  {k:'36',ngay:1095,o:{loai:'thang',thang:36,mau:'bac',nen:'hong'}},
  {k:'48',ngay:1461,o:{loai:'thang',thang:48,mau:'vang',nen:'xanh'}},
  {k:'60',ngay:1826,o:{loai:'thang',thang:60,mau:'la',nen:'xanh'}},
- {k:'120',ngay:3653,o:{loai:'thang',thang:120,mau:'tim',nen:'xanh'}},
  {k:'vc',ngay:3684,o:{loai:'vc',mau:'vang',nen:'xanh'}}
 ];
 function tenMoc(h){return h.k==='72h'?T('moc72'):h.k==='vc'?T('mocInf'):T('nMonths',{n:+h.k})}
