@@ -188,6 +188,7 @@ main{padding-block:20px 80px;padding-left:max(16px,env(safe-area-inset-left,0px)
 .keys ul{margin:6px 0 0;padding-left:1.1em}
 .keys li{margin:4px 0}
 .foot{font-size:13px;color:var(--muted);text-align:center}
+.gioithieu{line-height:1.55;margin-top:6px}.gioithieu a{color:inherit;font-weight:600;text-decoration:underline}
 [dir="rtl"] .row,[dir="rtl"] .opt,[dir="rtl"] .match button,[dir="rtl"] .lgrid button{text-align:right}
 .codebtn{border:1.5px solid var(--pink);background:transparent;color:var(--pink-ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
 .muted{color:var(--muted);font-size:14px;margin:0}
@@ -496,7 +497,7 @@ function vHome() {
       <span class="side">${locked ? LOCK : starsHtml(gs)}<span>${done}/${c.myths.length}</span></span></button>`;
   });
   h += `<button class="row" data-go="outro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.outro)}</b><small>${esc(UI.outroSub)}</small></span><span class="side">${unlocked() ? "" : LOCK}</span></button></div>`;
-  h += `${gardenCard(false)}${bookCard()}<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise</p>`;
+  h += `${gardenCard(false)}${bookCard()}<p class="foot">© Chuyên gia Betibuti · Lê Nhất Phương Hồng · Vietwise</p><p class="foot gioithieu">🌱 App được truyền cảm hứng từ khi gặp các team phụng sự quốc tế, làm việc xuyên quốc gia, và được nghe thuyết trình về <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">mothersmilktool.org</a>. App được làm bởi MA Hong Le (Lê Nhất Phương Hồng), Founder Vietwise.</p>`;
   return h;
 }
 function paywall(compact) {
