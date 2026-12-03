@@ -59,8 +59,8 @@ Giọt sữa viền vàng của chị Hồng; ghim tim vàng cho NCSM. Trang ch�
 
 1. Số tài khoản để thêm QR chuyển khoản.
 2. Kiểm Google Apps Script có trả về tên gói 6/12 tháng; nếu không, mọi mã tính 12 tháng.
-3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá) và 3 ô Sách đọc/nghe/Mini game (hồng chung hay hình riêng).
-4. NCSM và Huy chương có cần mã Pro hay không (hiện NCSM cần, Huy chương miễn phí).
+3. Chọn giọt cho Mẹ Sữa (xanh dương hay xanh lá). Ô Mini game đã dùng `bt/giot-nhieu-mau.png` (5 giọt nhiều màu, chị chốt 03/12).
+4. Chị chốt 03/12: bản Lite toàn cầu (`milk-medal/`) miễn phí hoàn toàn. Trong app chính, NCSM và Quạt Thần vẫn cần Pro.
 5. Bổ sung 3 file audio thiếu.
 
 ## Lưu ý
