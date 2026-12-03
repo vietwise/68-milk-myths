@@ -26,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 :focus-visible{outline:3px solid var(--hong);outline-offset:2px}
 .dau{display:flex;align-items:center;gap:12px}.dau img{height:44px;border-radius:10px;background:#D0FCFC;padding:3px 6px}
 .dau .phu{font-size:14px;color:var(--hong);font-weight:600;font-family:var(--f-tieude)}
-.dau .nhan{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0AA044}
+.nguon{margin:6px 0 10px;font-weight:700}.nguon a{color:#0B7FA6}
 .thanhngu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .thanhngu label{flex-direction:row;align-items:center;gap:6px;flex:1 1 200px}
 .thanhngu select{flex:1;min-width:0}
@@ -105,10 +105,10 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 @media (min-width:520px){.mmtlogo{grid-template-columns:repeat(4,auto);justify-content:space-around}}
 .congthuc{background:#FFF6D6;border-radius:12px;padding:8px 12px;font-family:var(--f-tieude);font-weight:600;color:#4A3A00}
 .khauhieu{font-family:var(--f-tieude);font-weight:600;color:#8A5A00;text-align:center;font-size:14px}
-.nhanbuoc{display:block;font-size:12px;font-weight:600;color:var(--hong);font-family:var(--f-tieude);letter-spacing:.3px;text-transform:uppercase}
+.nhanbuoc{display:block;font-size:16px;font-weight:800;color:var(--hong);font-family:var(--f-tieude);letter-spacing:.3px;text-transform:uppercase}
 .tdbuoc{margin:0}
 .daubuoc{display:flex;align-items:center;gap:12px;width:100%;background:none;padding:0;text-align:start;color:inherit}
-.daubuoc .so{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cyan);color:var(--xanh);font-size:18px;font-family:var(--f-tieude);font-weight:600}
+.daubuoc .so{font-style:normal;flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cyan);color:var(--xanh);font-size:23px;font-family:var(--f-tieude);font-weight:600}
 .daubuoc .chu{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .daubuoc b{font-size:18px;font-weight:600;font-family:var(--f-tieude)}
 .daubuoc small{font-size:13px;color:var(--chu2);font-family:var(--f-chu);font-weight:400}
@@ -196,7 +196,7 @@ input[type=text],input[type=date],input[type=number],select,textarea{background:
 body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!important}
 </style></head><body>
 <div id="app">
-  <header class="dau"><img src="img/logo-betibuti.png" alt="Betibuti"><div><div class="nhan">Betibuti Lite</div><h1 data-i="h1"></h1><div class="phu" data-i="sub"></div></div></header>
+  <header class="dau"><img src="img/logo-betibuti.png" alt="Betibuti"><div><h1 data-i="h1"></h1><div class="phu" data-i="sub"></div></div></header>
 
   <div class="thanhngu">
     <label><span aria-hidden="true">🌐</span><span class="sr" data-i="langLabel" hidden></span><select id="chonNgu" aria-label="Language"></select></label>
@@ -230,6 +230,7 @@ body{top:0!important}.goog-te-banner-frame,.skiptranslate>iframe{display:none!im
       <summary data-i="howTitle"></summary>
       <div class="ruot">
         <p class="congthuc"><span data-i="formula1"></span><br><span id="cf2"></span></p>
+        <p class="nguon">🔗 <a href="https://www.mothersmilktool.org/" target="_blank" rel="noopener">Mothers' Milk Tool · mothersmilktool.org</a></p>
         <div class="tygia" id="oTyGia"><label for="tyGia" id="nhanTyGia"></label><span><input type="number" id="tyGia" min="0.0001" step="any" inputmode="decimal"> <b id="maTien"></b></span><button type="button" class="nutnho" id="btnTyGiaGoc"></button></div>
         <p><b data-i="volB"></b> <span data-i="vol"></span></p>
         <table class="mmtbang"><thead><tr><th data-i="thPeriod"></th><th data-i="thPerDay"></th><th data-i="thTotal"></th></tr></thead><tbody id="bangLit"></tbody></table>
