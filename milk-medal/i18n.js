@@ -2,7 +2,7 @@
    {x} là chỗ điền số hoặc tên. Giá trị dạng {one,other,few,many} là số ít / số nhiều theo Intl.PluralRules. */
 window.I18N={};
 I18N.en={name:'English',dir:'ltr',s:{
-docTitle:"Breast Milk Medal · Betibuti Lite",
+docTitle:"Breast Milk Medal · Wise-GDP-Calculator",
 h1:"Mother's milk is more than a miracle",sub:"Milestones reached together, so proud!",
 langLabel:"Language",otherLang:"Other languages (Google Translate)",gtNote:"Automatic translation by Google. Pick your language in the box above.",
 step1:"Step 1",step2:"Step 2",step3:"Step 3",
@@ -85,7 +85,7 @@ pickFirst:"Choose your spot first: use your location or tap the map.",saveFail:"
 setName:"Betibuti Mothers' Milk Club medal set",footBy:"A learning game by",footLink:"🌱 Vietwise Learning-Game Garden · vietwise.edu.vn"
 }};
 I18N.vi={name:'Tiếng Việt',dir:'ltr',s:{
-docTitle:"Huy chương sữa mẹ · Betibuti Lite",
+docTitle:"Huy chương sữa mẹ · Wise-GDP-Calculator",
 h1:"Sữa Mẹ hơn cả phép màu",sub:"Cột mốc cùng đạt, tự hào biết bao!",
 langLabel:"Ngôn ngữ",otherLang:"Ngôn ngữ khác (Google Dịch)",gtNote:"Google dịch tự động. Mẹ chọn ngôn ngữ ở ô phía trên.",
 step1:"Bước 1",step2:"Bước 2",step3:"Bước 3",

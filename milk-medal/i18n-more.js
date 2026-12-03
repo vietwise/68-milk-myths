@@ -1,6 +1,6 @@
 /* Bản dịch: Tây Ban Nha, Pháp, Bồ Đào Nha, Đức, Ý, Nga, Thổ Nhĩ Kỳ, Ả Rập, Hindi, Bengal. Thiếu chữ nào thì dùng tiếng Anh. */
 I18N.es={name:'Español',dir:'ltr',s:{
-docTitle:"Medalla de la leche materna · Betibuti Lite",h1:"La leche materna es más que un milagro",sub:"¡Metas logradas juntos, qué orgullo!",
+docTitle:"Medalla de la leche materna · Wise-GDP-Calculator",h1:"La leche materna es más que un milagro",sub:"¡Metas logradas juntos, qué orgullo!",
 langLabel:"Idioma",otherLang:"Otros idiomas (Google Traductor)",gtNote:"Traducción automática de Google. Elige tu idioma arriba.",
 step1:"Paso 1",step2:"Paso 2",step3:"Paso 3",
 s1Title:"🧮 El valor de tu leche materna",s1Hint:"Introduce tus datos; la app calcula los litros y su valor",
@@ -67,7 +67,7 @@ pickFirst:"Primero elige tu punto: usa tu ubicación o toca el mapa.",saveFail:"
 setName:"Colección de medallas del Club de Leche Materna Betibuti",footBy:"Un juego educativo de",footLink:"🌱 Jardín de Juegos Educativos Vietwise · vietwise.edu.vn"}};
 
 I18N.fr={name:'Français',dir:'ltr',s:{
-docTitle:"Médaille du lait maternel · Betibuti Lite",h1:"Le lait maternel, plus qu'un miracle",sub:"Des étapes franchies ensemble, quelle fierté !",
+docTitle:"Médaille du lait maternel · Wise-GDP-Calculator",h1:"Le lait maternel, plus qu'un miracle",sub:"Des étapes franchies ensemble, quelle fierté !",
 langLabel:"Langue",otherLang:"Autres langues (Google Traduction)",gtNote:"Traduction automatique par Google. Choisissez votre langue ci-dessus.",
 step1:"Étape 1",step2:"Étape 2",step3:"Étape 3",
 s1Title:"🧮 La valeur de votre lait",s1Hint:"Saisissez vos infos ; l'app calcule les litres et leur valeur",
@@ -133,7 +133,7 @@ pickFirst:"Choisissez d'abord votre point : position ou toucher la carte.",saveF
 setName:"Collection de médailles du Club du lait maternel Betibuti",footBy:"Un jeu éducatif de",footLink:"🌱 Jardin des jeux éducatifs Vietwise · vietwise.edu.vn"}};
 
 I18N.pt={name:'Português',dir:'ltr',s:{
-docTitle:"Medalha do leite materno · Betibuti Lite",h1:"O leite materno é mais que um milagre",sub:"Marcos alcançados juntos, que orgulho!",
+docTitle:"Medalha do leite materno · Wise-GDP-Calculator",h1:"O leite materno é mais que um milagre",sub:"Marcos alcançados juntos, que orgulho!",
 langLabel:"Idioma",otherLang:"Outros idiomas (Google Tradutor)",gtNote:"Tradução automática do Google. Escolha seu idioma acima.",
 step1:"Passo 1",step2:"Passo 2",step3:"Passo 3",
 s1Title:"🧮 O valor do seu leite materno",s1Hint:"Informe seus dados; o app calcula os litros e o valor",
@@ -199,7 +199,7 @@ pickFirst:"Escolha seu ponto primeiro: localização ou toque no mapa.",saveFail
 setName:"Coleção de medalhas do Clube do Leite Materno Betibuti",footBy:"Um jogo educativo de",footLink:"🌱 Jardim de Jogos Educativos Vietwise · vietwise.edu.vn"}};
 
 I18N.de={name:'Deutsch',dir:'ltr',s:{
-docTitle:"Muttermilch-Medaille · Betibuti Lite",h1:"Muttermilch ist mehr als ein Wunder",sub:"Gemeinsam Meilensteine erreicht – so stolz!",
+docTitle:"Muttermilch-Medaille · Wise-GDP-Calculator",h1:"Muttermilch ist mehr als ein Wunder",sub:"Gemeinsam Meilensteine erreicht – so stolz!",
 langLabel:"Sprache",otherLang:"Weitere Sprachen (Google Übersetzer)",gtNote:"Automatische Übersetzung von Google. Wähle oben deine Sprache.",
 step1:"Schritt 1",step2:"Schritt 2",step3:"Schritt 3",
 s1Title:"🧮 Der Wert deiner Muttermilch",s1Hint:"Angaben eingeben; die App berechnet Liter und Geldwert",
@@ -265,7 +265,7 @@ pickFirst:"Wähle zuerst deinen Ort: Standort oder auf die Karte tippen.",saveFa
 setName:"Medaillenset des Betibuti-Muttermilch-Clubs",footBy:"Ein Lernspiel von",footLink:"🌱 Vietwise Lernspiel-Garten · vietwise.edu.vn"}};
 
 I18N.it={name:'Italiano',dir:'ltr',s:{
-docTitle:"Medaglia del latte materno · Betibuti Lite",h1:"Il latte materno è più di un miracolo",sub:"Traguardi raggiunti insieme, che orgoglio!",
+docTitle:"Medaglia del latte materno · Wise-GDP-Calculator",h1:"Il latte materno è più di un miracolo",sub:"Traguardi raggiunti insieme, che orgoglio!",
 langLabel:"Lingua",otherLang:"Altre lingue (Google Traduttore)",gtNote:"Traduzione automatica di Google. Scegli la lingua qui sopra.",
 step1:"Passo 1",step2:"Passo 2",step3:"Passo 3",
 s1Title:"🧮 Il valore del tuo latte",s1Hint:"Inserisci i dati; l'app calcola litri e valore",
@@ -331,7 +331,7 @@ pickFirst:"Prima scegli il tuo punto: posizione o tocca la mappa.",saveFail:"Sal
 setName:"Collezione di medaglie del Club del latte materno Betibuti",footBy:"Un gioco educativo di",footLink:"🌱 Giardino dei giochi educativi Vietwise · vietwise.edu.vn"}};
 
 I18N.ru={name:'Русский',dir:'ltr',s:{
-docTitle:"Медаль грудного молока · Betibuti Lite",h1:"Грудное молоко больше, чем чудо",sub:"Вместе к новым рубежам — какая гордость!",
+docTitle:"Медаль грудного молока · Wise-GDP-Calculator",h1:"Грудное молоко больше, чем чудо",sub:"Вместе к новым рубежам — какая гордость!",
 langLabel:"Язык",otherLang:"Другие языки (Google Переводчик)",gtNote:"Автоматический перевод Google. Выберите язык выше.",
 step1:"Шаг 1",step2:"Шаг 2",step3:"Шаг 3",
 s1Title:"🧮 Ценность вашего молока",s1Hint:"Введите данные — приложение посчитает литры и стоимость",
@@ -397,7 +397,7 @@ pickFirst:"Сначала выберите место: геолокация ил
 setName:"Набор медалей Клуба грудного молока Betibuti",footBy:"Обучающая игра от",footLink:"🌱 Сад обучающих игр Vietwise · vietwise.edu.vn"}};
 
 I18N.tr={name:'Türkçe',dir:'ltr',s:{
-docTitle:"Anne Sütü Madalyası · Betibuti Lite",h1:"Anne sütü bir mucizeden fazlası",sub:"Birlikte ulaşılan dönüm noktaları, ne gurur!",
+docTitle:"Anne Sütü Madalyası · Wise-GDP-Calculator",h1:"Anne sütü bir mucizeden fazlası",sub:"Birlikte ulaşılan dönüm noktaları, ne gurur!",
 langLabel:"Dil",otherLang:"Diğer diller (Google Çeviri)",gtNote:"Google otomatik çeviri. Dilinizi yukarıdan seçin.",
 step1:"Adım 1",step2:"Adım 2",step3:"Adım 3",
 s1Title:"🧮 Anne sütünüzün değeri",s1Hint:"Bilgilerinizi girin; uygulama litreyi ve değeri hesaplar",
@@ -463,7 +463,7 @@ pickFirst:"Önce yerinizi seçin: konum ya da haritaya dokunun.",saveFail:"Kayde
 setName:"Betibuti Anne Sütü Kulübü madalya seti",footBy:"Bir eğitici oyun:",footLink:"🌱 Vietwise Eğitici Oyun Bahçesi · vietwise.edu.vn"}};
 
 I18N.ar={name:'العربية',dir:'rtl',s:{
-docTitle:"ميدالية حليب الأم · Betibuti Lite",h1:"حليب الأم أكثر من معجزة",sub:"إنجازات حققناها معًا، يا للفخر!",
+docTitle:"ميدالية حليب الأم · Wise-GDP-Calculator",h1:"حليب الأم أكثر من معجزة",sub:"إنجازات حققناها معًا، يا للفخر!",
 langLabel:"اللغة",otherLang:"لغات أخرى (ترجمة Google)",gtNote:"ترجمة آلية من Google. اختاري لغتك في الأعلى.",
 step1:"الخطوة 1",step2:"الخطوة 2",step3:"الخطوة 3",
 s1Title:"🧮 قيمة حليبك",s1Hint:"أدخلي بياناتك، ويحسب التطبيق اللترات والقيمة",
@@ -529,7 +529,7 @@ pickFirst:"اختاري مكانك أولًا: الموقع أو لمس الخر
 setName:"مجموعة ميداليات نادي حليب الأم Betibuti",footBy:"لعبة تعليمية من",footLink:"🌱 حديقة الألعاب التعليمية Vietwise · vietwise.edu.vn"}};
 
 I18N.hi={name:'हिन्दी',dir:'ltr',s:{
-docTitle:"माँ के दूध का पदक · Betibuti Lite",h1:"माँ का दूध किसी चमत्कार से बढ़कर है",sub:"साथ मिलकर पाए पड़ाव, कितना गर्व!",
+docTitle:"माँ के दूध का पदक · Wise-GDP-Calculator",h1:"माँ का दूध किसी चमत्कार से बढ़कर है",sub:"साथ मिलकर पाए पड़ाव, कितना गर्व!",
 langLabel:"भाषा",otherLang:"अन्य भाषाएँ (Google अनुवाद)",gtNote:"Google का स्वचालित अनुवाद। ऊपर अपनी भाषा चुनें।",
 step1:"चरण 1",step2:"चरण 2",step3:"चरण 3",
 s1Title:"🧮 आपके दूध का मूल्य",s1Hint:"जानकारी भरें; ऐप लीटर और मूल्य निकालता है",
@@ -595,7 +595,7 @@ pickFirst:"पहले अपनी जगह चुनें: स्थान 
 setName:"Betibuti माँ का दूध क्लब पदक सेट",footBy:"एक शैक्षिक खेल",footLink:"🌱 Vietwise शैक्षिक खेल उद्यान · vietwise.edu.vn"}};
 
 I18N.bn={name:'বাংলা',dir:'ltr',s:{
-docTitle:"মায়ের দুধের পদক · Betibuti Lite",h1:"মায়ের দুধ অলৌকিকের চেয়েও বেশি",sub:"একসাথে পৌঁছানো মাইলফলক, কত গর্বের!",
+docTitle:"মায়ের দুধের পদক · Wise-GDP-Calculator",h1:"মায়ের দুধ অলৌকিকের চেয়েও বেশি",sub:"একসাথে পৌঁছানো মাইলফলক, কত গর্বের!",
 langLabel:"ভাষা",otherLang:"অন্যান্য ভাষা (Google অনুবাদ)",gtNote:"Google-এর স্বয়ংক্রিয় অনুবাদ। উপরে ভাষা বেছে নিন।",
 step1:"ধাপ ১",step2:"ধাপ ২",step3:"ধাপ ৩",
 s1Title:"🧮 আপনার দুধের মূল্য",s1Hint:"তথ্য দিন; অ্যাপ লিটার ও মূল্য হিসাব করবে",

@@ -1,6 +1,6 @@
 /* Bản dịch: Indonesia, Malaysia, Thái, Khmer, Trung giản thể, Trung phồn thể, Nhật, Hàn, Philippines, Swahili. Thiếu chữ nào thì dùng tiếng Anh. */
 I18N.id={name:'Bahasa Indonesia',dir:'ltr',s:{
-docTitle:"Medali ASI · Betibuti Lite",h1:"ASI lebih dari sekadar keajaiban",sub:"Tonggak dicapai bersama, sungguh bangga!",
+docTitle:"Medali ASI · Wise-GDP-Calculator",h1:"ASI lebih dari sekadar keajaiban",sub:"Tonggak dicapai bersama, sungguh bangga!",
 langLabel:"Bahasa",otherLang:"Bahasa lain (Google Terjemahan)",gtNote:"Terjemahan otomatis Google. Pilih bahasa di atas.",
 step1:"Langkah 1",step2:"Langkah 2",step3:"Langkah 3",
 s1Title:"🧮 Nilai ASI Anda",s1Hint:"Isi data; aplikasi menghitung liter dan nilainya",
@@ -66,7 +66,7 @@ pickFirst:"Pilih titik dulu: pakai lokasi atau ketuk peta.",saveFail:"Gagal meny
 setName:"Set medali Klub ASI Betibuti",footBy:"Permainan edukatif dari",footLink:"🌱 Taman Permainan Edukatif Vietwise · vietwise.edu.vn"}};
 
 I18N.ms={name:'Bahasa Melayu',dir:'ltr',s:Object.assign({},I18N.id.s,{
-docTitle:"Pingat Susu Ibu · Betibuti Lite",h1:"Susu ibu lebih daripada keajaiban",sub:"Pencapaian bersama, sungguh bangga!",
+docTitle:"Pingat Susu Ibu · Wise-GDP-Calculator",h1:"Susu ibu lebih daripada keajaiban",sub:"Pencapaian bersama, sungguh bangga!",
 langLabel:"Bahasa",otherLang:"Bahasa lain (Google Terjemah)",gtNote:"Terjemahan automatik Google. Pilih bahasa di atas.",
 step1:"Langkah 1",step2:"Langkah 2",step3:"Langkah 3",
 s1Title:"🧮 Nilai susu ibu anda",s1Hint:"Isi maklumat; aplikasi mengira liter dan nilainya",
@@ -131,7 +131,7 @@ pickFirst:"Pilih titik dahulu: guna lokasi atau ketik peta.",saveFail:"Gagal men
 setName:"Set pingat Kelab Susu Ibu Betibuti",footBy:"Permainan pendidikan oleh",footLink:"🌱 Taman Permainan Pendidikan Vietwise · vietwise.edu.vn"})};
 
 I18N.th={name:'ไทย',dir:'ltr',s:{
-docTitle:"เหรียญนมแม่ · Betibuti Lite",h1:"นมแม่ยิ่งกว่าปาฏิหาริย์",sub:"ถึงหลักไปด้วยกัน ภูมิใจเหลือเกิน!",
+docTitle:"เหรียญนมแม่ · Wise-GDP-Calculator",h1:"นมแม่ยิ่งกว่าปาฏิหาริย์",sub:"ถึงหลักไปด้วยกัน ภูมิใจเหลือเกิน!",
 langLabel:"ภาษา",otherLang:"ภาษาอื่น (Google แปลภาษา)",gtNote:"แปลอัตโนมัติโดย Google เลือกภาษาด้านบน",
 step1:"ขั้นที่ 1",step2:"ขั้นที่ 2",step3:"ขั้นที่ 3",
 s1Title:"🧮 มูลค่านมแม่ของคุณ",s1Hint:"กรอกข้อมูล แอปคำนวณลิตรและมูลค่าให้",
@@ -197,7 +197,7 @@ pickFirst:"เลือกจุดก่อน: ใช้ตำแหน่ง�
 setName:"ชุดเหรียญชมรมนมแม่ Betibuti",footBy:"เกมเพื่อการเรียนรู้โดย",footLink:"🌱 สวนเกมการเรียนรู้ Vietwise · vietwise.edu.vn"}};
 
 I18N.km={name:'ខ្មែរ',dir:'ltr',s:{
-docTitle:"មេដាយទឹកដោះម្ដាយ · Betibuti Lite",h1:"ទឹកដោះម្ដាយលើសពីអព្ភូតហេតុ",sub:"សម្រេចគោលដៅជាមួយគ្នា មោទនភាពណាស់!",
+docTitle:"មេដាយទឹកដោះម្ដាយ · Wise-GDP-Calculator",h1:"ទឹកដោះម្ដាយលើសពីអព្ភូតហេតុ",sub:"សម្រេចគោលដៅជាមួយគ្នា មោទនភាពណាស់!",
 langLabel:"ភាសា",otherLang:"ភាសាផ្សេងទៀត (Google បកប្រែ)",gtNote:"បកប្រែស្វ័យប្រវត្តិដោយ Google។ ជ្រើសភាសាខាងលើ។",
 step1:"ជំហាន 1",step2:"ជំហាន 2",step3:"ជំហាន 3",
 s1Title:"🧮 តម្លៃទឹកដោះម្ដាយរបស់អ្នក",s1Hint:"បញ្ចូលព័ត៌មាន កម្មវិធីគណនាលីត្រ និងតម្លៃ",
@@ -263,7 +263,7 @@ pickFirst:"ជ្រើសកន្លែងសិន: ប្រើទីតា�
 setName:"ឈុតមេដាយក្លឹបទឹកដោះម្ដាយ Betibuti",footBy:"ល្បែងសិក្សាដោយ",footLink:"🌱 សួនល្បែងសិក្សា Vietwise · vietwise.edu.vn"}};
 
 I18N['zh-CN']={name:'简体中文',dir:'ltr',s:{
-docTitle:"母乳奖牌 · Betibuti Lite",h1:"母乳胜过奇迹",sub:"一起达成的里程碑，多么自豪！",
+docTitle:"母乳奖牌 · Wise-GDP-Calculator",h1:"母乳胜过奇迹",sub:"一起达成的里程碑，多么自豪！",
 langLabel:"语言",otherLang:"其他语言（Google 翻译）",gtNote:"Google 自动翻译。请在上方选择语言。",
 step1:"第 1 步",step2:"第 2 步",step3:"第 3 步",
 s1Title:"🧮 你的母乳价值",s1Hint:"填写信息，应用计算升数和价值",
@@ -329,7 +329,7 @@ pickFirst:"请先选地点：使用位置或点击地图。",saveFail:"保存失
 setName:"Betibuti 母乳俱乐部奖牌系列",footBy:"游戏化学习出品",footLink:"🌱 Vietwise 游戏学习园 · vietwise.edu.vn"}};
 
 I18N['zh-TW']={name:'繁體中文',dir:'ltr',s:{
-docTitle:"母乳獎牌 · Betibuti Lite",h1:"母乳勝過奇蹟",sub:"一起達成的里程碑，多麼驕傲！",
+docTitle:"母乳獎牌 · Wise-GDP-Calculator",h1:"母乳勝過奇蹟",sub:"一起達成的里程碑，多麼驕傲！",
 langLabel:"語言",otherLang:"其他語言（Google 翻譯）",gtNote:"Google 自動翻譯。請在上方選擇語言。",
 step1:"第 1 步",step2:"第 2 步",step3:"第 3 步",
 s1Title:"🧮 妳的母乳價值",s1Hint:"填寫資料，App 計算公升數和價值",
@@ -395,7 +395,7 @@ pickFirst:"請先選地點：使用位置或點地圖。",saveFail:"儲存失敗
 setName:"Betibuti 母乳俱樂部獎牌系列",footBy:"遊戲化學習出品",footLink:"🌱 Vietwise 遊戲學習園 · vietwise.edu.vn"}};
 
 I18N.ja={name:'日本語',dir:'ltr',s:{
-docTitle:"母乳メダル · Betibuti Lite",h1:"母乳は奇跡以上のもの",sub:"一緒に迎えた節目、誇らしい！",
+docTitle:"母乳メダル · Wise-GDP-Calculator",h1:"母乳は奇跡以上のもの",sub:"一緒に迎えた節目、誇らしい！",
 langLabel:"言語",otherLang:"その他の言語（Google 翻訳）",gtNote:"Google による自動翻訳です。上で言語を選んでください。",
 step1:"ステップ 1",step2:"ステップ 2",step3:"ステップ 3",
 s1Title:"🧮 あなたの母乳の価値",s1Hint:"情報を入れると、リットルと金額を計算します",
@@ -461,7 +461,7 @@ pickFirst:"先に場所を選んでください：現在地か地図をタップ
 setName:"Betibuti 母乳クラブ メダルシリーズ",footBy:"学びのゲーム",footLink:"🌱 Vietwise 学びのゲーム園 · vietwise.edu.vn"}};
 
 I18N.ko={name:'한국어',dir:'ltr',s:{
-docTitle:"모유 메달 · Betibuti Lite",h1:"모유는 기적 그 이상",sub:"함께 이룬 이정표, 정말 자랑스러워요!",
+docTitle:"모유 메달 · Wise-GDP-Calculator",h1:"모유는 기적 그 이상",sub:"함께 이룬 이정표, 정말 자랑스러워요!",
 langLabel:"언어",otherLang:"다른 언어 (Google 번역)",gtNote:"Google 자동 번역입니다. 위에서 언어를 고르세요.",
 step1:"1단계",step2:"2단계",step3:"3단계",
 s1Title:"🧮 내 모유의 가치",s1Hint:"정보를 넣으면 리터와 금액을 계산해요",
@@ -527,7 +527,7 @@ pickFirst:"먼저 장소를 고르세요: 내 위치 또는 지도 누르기.",s
 setName:"Betibuti 모유 클럽 메달 시리즈",footBy:"배움 게임 제작",footLink:"🌱 Vietwise 배움 게임 정원 · vietwise.edu.vn"}};
 
 I18N.fil={name:'Filipino',dir:'ltr',s:{
-docTitle:"Medalya ng Gatas ng Ina · Betibuti Lite",h1:"Ang gatas ng ina ay higit pa sa himala",sub:"Mga yugtong naabot nang magkasama, nakakaproud!",
+docTitle:"Medalya ng Gatas ng Ina · Wise-GDP-Calculator",h1:"Ang gatas ng ina ay higit pa sa himala",sub:"Mga yugtong naabot nang magkasama, nakakaproud!",
 langLabel:"Wika",otherLang:"Ibang wika (Google Translate)",gtNote:"Awtomatikong salin ng Google. Piliin ang wika sa itaas.",
 step1:"Hakbang 1",step2:"Hakbang 2",step3:"Hakbang 3",
 s1Title:"🧮 Halaga ng iyong gatas",s1Hint:"Ilagay ang detalye; kinukuwenta ng app ang litro at halaga",
@@ -593,7 +593,7 @@ pickFirst:"Pumili muna ng pwesto: lokasyon o i-tap ang mapa.",saveFail:"Hindi ma
 setName:"Set ng medalya ng Betibuti Mothers' Milk Club",footBy:"Isang larong pang-aral ng",footLink:"🌱 Hardin ng Larong Pang-aral ng Vietwise · vietwise.edu.vn"}};
 
 I18N.sw={name:'Kiswahili',dir:'ltr',s:{
-docTitle:"Medali ya Maziwa ya Mama · Betibuti Lite",h1:"Maziwa ya mama ni zaidi ya muujiza",sub:"Hatua tulizofikia pamoja, fahari kubwa!",
+docTitle:"Medali ya Maziwa ya Mama · Wise-GDP-Calculator",h1:"Maziwa ya mama ni zaidi ya muujiza",sub:"Hatua tulizofikia pamoja, fahari kubwa!",
 langLabel:"Lugha",otherLang:"Lugha nyingine (Google Tafsiri)",gtNote:"Tafsiri ya kiotomatiki ya Google. Chagua lugha hapo juu.",
 step1:"Hatua 1",step2:"Hatua 2",step3:"Hatua 3",
 s1Title:"🧮 Thamani ya maziwa yako",s1Hint:"Weka taarifa; programu inahesabu lita na thamani",
