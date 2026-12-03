@@ -723,7 +723,7 @@ if (RTL.includes(curLang())) { view.dir = "rtl"; view.lang = curLang(); document
    Tiếng Việt: phát bản thu có sẵn (sach-noi/vi/*.mp3).
    Ngôn ngữ khác: giọng đọc của máy, chọn giọng đúng ngôn ngữ đang dịch, đọc chữ đã dịch trên trang. */
 const AudioDL = (() => {
-  const C = "mm68-audio", GOC = "sach-noi/vi/", SKIP = [35, 52, 58];
+  const C = "mm68-audio", GOC = "sach-noi/vi/", SKIP = [];
   const FILES = ["loi-noi-dau", ...Array.from({ length: 68 }, (_, i) => i + 1).filter(n => !SKIP.includes(n)).map(n => "nn-" + String(n).padStart(2, "0")), "phu-luc"];
   let busy = false, done = 0;
   const label = () => busy ? `⏳ Đang tải sách nói ${done}/${FILES.length}…` : store.get("audioOK", 0) ? "✓ Sách nói đã tải về máy, nghe được khi không có mạng" : "⬇️ Tải sách nói về máy (90MB, một lần)";
