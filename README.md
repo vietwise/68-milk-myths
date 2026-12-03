@@ -10,4 +10,4 @@ App web cài được cho sách *68 Ngộ Nhận & Giác Ngộ Về Nuôi Con S�
 
 ## Bản lite (`lite/`)
 
-https://vietwise.github.io/68-milk-myths/lite/ — đọc sách đa ngôn ngữ, mini game, tìm kiếm, con số, lộ trình; không có sách nói, không link Vườn Game-học, không link cửa hàng sách. Chân trang "Design by Hong Le" + nút mở App Betibuti (link ở `lite/config.json`, khóa `betibuti`). Dùng chung `book.json`, ảnh, icon ở thư mục gốc. Dựng từ `index.html` gốc: khi sửa bản đầy đủ, nhớ sửa tương ứng ở `lite/index.html`.
+https://vietwise.github.io/68-milk-myths/lite/ — đọc sách đa ngôn ngữ, mini game, tìm kiếm, con số, lộ trình; không có sách nói, không link Vườn Game-học, không link cửa hàng sách. Chân trang "Design by Hong Le" + nút mở App Betibuti Lite (milk-medal/, tiếng Anh) (link ở `lite/config.json`, khóa `betibuti`). Dùng chung `book.json`, ảnh, icon ở thư mục gốc. Dựng từ `index.html` gốc: khi sửa bản đầy đủ, nhớ sửa tương ứng ở `lite/index.html`.
