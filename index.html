@@ -287,6 +287,7 @@ img.ico{width:44px;height:44px;flex:none;object-fit:contain}
 .stage{grid-template-columns:auto 1fr;column-gap:14px;align-items:center}
 .stage img.ico{grid-row:span 2;width:52px;height:52px}
 .pathcard img.ico{width:48px;height:48px}
+.gamecard{margin-top:14px}
 .pathnext{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
 .pathnext img.ico{grid-row:span 2;width:36px;height:36px}
 .playcard img.ico{width:52px;height:52px}
@@ -485,7 +486,7 @@ function vHome() {
       ${true ? `<button class="btn ghost" data-go="nghe">🎧 Nghe sách nói</button>` : ""}</div>
     <div class="cta"><button class="btn ghost" id="dlaudio" data-act="dlaudio">${AudioDL.label()}</button></div>
   </div></section>`;
-  h += pathCard() + tools() + courseCard();
+  h += pathCard() + tools() + gameCard() + courseCard();
   h += `<div class="sect">${esc(UI.contents)}</div><div class="list">`;
   h += `<button class="row" data-go="intro"><span class="num">✦</span><span class="row-t"><b>${esc(UI.intro)}</b><small>${esc(UI.introSub)}</small></span><span class="side"></span></button>`;
   BOOK.chapters.forEach((c, i) => {
@@ -985,6 +986,10 @@ const tools = () => `<div class="tools">
   <button class="tool" data-go="tim">${ico("giot-xanh-troi")}<b>Tìm trong sách</b><small>Gõ điều bạn đang lo</small></button>
   <button class="tool" data-go="so">${ico("giot-vang")}<b>Con số cần nhớ</b><small>Cữ bú, trữ sữa, các mốc</small></button>
   <button class="tool" data-go="lotrinh">${ico("ghim-tim")}<b>Lộ trình của tôi</b><small>Đọc theo giai đoạn</small></button></div>`;
+
+// Game lật thẻ 68 ngộ nhận (từ Vườn Game-học), trang riêng trong tro-choi/68-ngo-nhan/.
+const gameCard = () => `<div class="pathcard gamecard">${ico("ghim-quat")}<div><b>Game lật thẻ 68 ngộ nhận</b><small>Lật từng thẻ, xem bạn từng tin bao nhiêu điều, gom châu lộc và 11 huy chương.</small></div>
+    <a class="btn" href="tro-choi/68-ngo-nhan/">Chơi ngay</a></div>`;
 
 // Phiếu trước–sau: trước khi đọc chương, hỏi bạn tin gì; sau mini game hỏi lại. Chỉ lưu trên máy.
 const polls = () => store.get("poll", {});
