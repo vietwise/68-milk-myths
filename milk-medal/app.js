@@ -7,7 +7,7 @@
 var $=function(id){return document.getElementById(id)};
 var LINK_APP='https://vietwise.github.io/68-milk-myths/milk-medal/';
 /* Kho chung cho bản đồ toàn cầu: dán URL /exec của Apps Script (apps-script/ban-do-toan-cau.gs). Trống = chỉ lưu trên máy. */
-var SHARED_MAP_URL='';  // cùng một URL dùng cho bản đồ và thống kê toàn cầu
+var SHARED_MAP_URL='';  // cùng một URL cho bản đồ và thống kê toàn cầu; là kho chung với app Betibuti (betibuti/apps-script/huy-chuong.gs), dán giống APPS_SCRIPT_URL trong betibuti/huy-chuong.html
 
 /* ---------- Ngôn ngữ ---------- */
 var I=window.I18N||{};
@@ -377,8 +377,8 @@ function veLocChau(){var o=$('locChau');o.textContent='';[['','world'],['AF','cA
   var s=$('locQG');s.textContent='';var o0=document.createElement('option');o0.value='';o0.textContent=T('allCountries');s.appendChild(o0);
   dsQGXep(LOC.chau?CHAU[LOC.chau].split(' '):null).forEach(function(x){var o=document.createElement('option');o.value=x.q;o.textContent=x.t;s.appendChild(o)});s.value=LOC.qg}
 function veTK(){if(!$('theTK'))return;veLocChau();
-  var r=TK.filter(function(d){return d&&d.qg&&(!LOC.chau||QG_CHAU[d.qg]===LOC.chau)&&(!LOC.qg||d.qg===LOC.qg)});
-  var me=r.length,be=0,lit=0,usd=0,theoQG={};r.forEach(function(d){be+=+d.be||0;lit+=+d.lit||0;usd+=+d.usd||0;var x=theoQG[d.qg]=theoQG[d.qg]||{me:0,lit:0};x.me++;x.lit+=+d.lit||0});
+  var r=TK.filter(function(d){return d&&(d.qg?(!LOC.chau||QG_CHAU[d.qg]===LOC.chau)&&(!LOC.qg||d.qg===LOC.qg):!LOC.chau&&!LOC.qg)});
+  var me=r.length,be=0,lit=0,usd=0,theoQG={};r.forEach(function(d){be+=+d.be||0;lit+=+d.lit||0;usd+=+d.usd||0;if(!d.qg)return;var x=theoQG[d.qg]=theoQG[d.qg]||{me:0,lit:0};x.me++;x.lit+=+d.lit||0});
   $('tkMe').textContent=nf(me);$('tkBe').textContent=nf(be);$('tkLit').textContent=nf(lit);$('tkTien').textContent=tien(usd,null,true);
   var o=$('dsQG');o.textContent='';var ds=Object.keys(theoQG).map(function(q){return {q:q,me:theoQG[q].me,lit:theoQG[q].lit}}).sort(function(a,b){return b.lit-a.lit}).slice(0,10);
   if(!ds.length){var p=document.createElement('p');p.className='goiy';p.textContent=T('noStats');o.appendChild(p);return}
