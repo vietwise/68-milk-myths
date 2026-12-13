@@ -38,7 +38,8 @@ Thứ tự: Sách 68, NCSM, Huy chương, Quạt Thần, Bài giảng Chuyên gi
 - Mẹ nuôi bú nhiều bé (chị chốt 30/11): nút "➕ Thêm bé" ở Bước 1 (tối đa 6 bé, lưu `S.beKhac`), mỗi bé tính riêng rồi cộng thành "Tổng của mẹ". Bước 2: chọn bé để làm huy chương riêng, hoặc loại "👩 Của mẹ" (MẸ ĐÃ NUÔI N BÉ BẰNG SỮA MẸ, ghi tổng lít và tiền).
 - Số tháng tính tới 120 tháng (`MAX_THANG`, chị Hồng 01/12): tháng 1–36 theo bảng Mothers' Milk Tool, từ tháng 37 trở đi app nối tiếp nhịp năm thứ ba (≈ 7,2 lít, 720 USD mỗi tháng).
 - Góp số liệu ẩn danh: ô "Góp số liệu cho cộng đồng sữa mẹ" ở Bước 1 (mặc định bật, đổi `GOP_MAC_DINH`). Gửi khi bấm "Tiếp: Tạo huy chương" và khi khoe. Không gửi tên, ngày sinh; mỗi máy một dòng (mã ngẫu nhiên `bbt-hc-id`).
-- Sheet "Betibuti - Thống kê sữa mẹ" id `1uEhF8R47oioys_dtcAI38dkBx-O86Jk1gSQR3emMuUE`, mã `apps-script/huy-chuong.gs` (tự tạo tab Số liệu và Tổng hợp theo tỉnh). Khi triển khai xong, dán URL /exec vào `APPS_SCRIPT_URL` trong `huy-chuong.html`; chưa dán thì không gửi gì.
+- KHO SỐ LIỆU CHUNG (04/12): Sheet "Betibuti - Thống kê sữa mẹ" id `1uEhF8R47oioys_dtcAI38dkBx-O86Jk1gSQR3emMuUE` nhận số của CẢ bản đầy đủ (huy-chuong.html) VÀ Wise-GDP-Calculator (milk-medal/: thống kê toàn cầu + bản đồ). Mã duy nhất: `apps-script/huy-chuong.gs` (chạy `caiDat` một lần: tạo tab Số liệu bản đầy đủ, Số liệu Lite, Bản đồ Lite, Tổng hợp, Lịch sử thống kê + hẹn giờ chụp số mỗi ngày 23h). Một URL /exec dán vào `APPS_SCRIPT_URL` (huy-chuong.html) và `SHARED_MAP_URL` (milk-medal/app.js); chưa dán thì chỉ hiện số của máy.
+- Mục "📊 Thống kê tập thể sữa mẹ" cuối huy-chuong.html: đọc `?a=tk` (cả hai bản), lọc Toàn bộ / Việt Nam (theo tỉnh).
 
 ## Giá
 
